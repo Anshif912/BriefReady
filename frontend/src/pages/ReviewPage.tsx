@@ -7,6 +7,7 @@ import { OriginalRequestPane } from '../features/review/OriginalRequestPane'
 import { RequirementCard } from '../features/review/RequirementCard'
 import { useWorkspace } from '../hooks/useWorkspace'
 import { useDocumentTitle } from '../hooks/useDocumentTitle'
+import { useI18n } from '../i18n/useI18n'
 import {
   CATEGORY_LABELS,
   type RequirementCategory,
@@ -19,6 +20,7 @@ type CategoryFilter = 'all' | RequirementCategory
 export function ReviewPage() {
   useDocumentTitle('Requirement review')
   const { analysis, activeRequirementId, setActiveRequirementId } = useWorkspace()
+  const { t } = useI18n()
   const [statusFilter, setStatusFilter] = useState<StatusFilter>('all')
   const [categoryFilter, setCategoryFilter] = useState<CategoryFilter>('all')
   const [mobilePane, setMobilePane] = useState<'requirements' | 'source'>('requirements')
@@ -41,8 +43,8 @@ export function ReviewPage() {
     return (
       <div className="mx-auto max-w-[1440px] px-4 py-14 sm:px-6 lg:px-8">
         <WorkspaceEmptyState
-          title="No requirement review active"
-          description="Submit a client request or load the Briar & Crumb Bakery demonstration project to inspect evidence-linked requirements."
+          title={t.review.emptyTitle}
+          description={t.review.emptyBody}
         />
       </div>
     )
@@ -58,11 +60,11 @@ export function ReviewPage() {
     <div className="mx-auto max-w-[1440px] px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
       <div className="mb-5 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
         <div>
-          <h1 className="editorial-title text-[clamp(1.75rem,2.6vw,2.15rem)] font-medium leading-[1.15] tracking-[-0.015em] text-ink">
-            Requirement review
+          <h1 className="editorial-title text-[clamp(1.75rem,2.6vw,2.15rem)] font-medium leading-[1.2] tracking-[-0.015em] text-ink">
+            {t.review.title}
           </h1>
           <p className="mt-1.5 text-[14px] text-ink-secondary">
-            Click any requirement or underlined phrase to inspect the exact supporting quotation.
+            {t.review.subtitle}
           </p>
         </div>
 
@@ -70,7 +72,7 @@ export function ReviewPage() {
           to="/intelligence"
           className="inline-flex h-10 items-center gap-2 self-start rounded-[8px] bg-olive px-4 text-[13.5px] font-medium text-surface transition-[background-color,transform] duration-150 hover:bg-olive-hover active:scale-[0.98] lg:self-auto"
         >
-          <span>Open BriefReady Resolve</span>
+          <span>{t.review.openResolve}</span>
           <ArrowRight className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
         </Link>
       </div>
@@ -88,7 +90,7 @@ export function ReviewPage() {
             role="note"
             className="rounded-[8px] border border-border bg-surface px-4 py-2.5 text-[12.5px] text-ink-secondary"
           >
-            <span className="font-semibold text-ink">Extraction notes: </span>
+            <span className="font-semibold text-ink">{t.review.extractionNotes} </span>
             {analysis.warnings.join(' · ')}
           </div>
         ) : null}
@@ -124,7 +126,7 @@ export function ReviewPage() {
               : 'text-ink-secondary'
           }`}
         >
-          Original request
+          {t.review.originalHeading}
         </button>
       </div>
 
@@ -161,10 +163,10 @@ export function ReviewPage() {
               <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filter by status">
                 {(
                   [
-                    { key: 'all', label: `All (${counts.total})` },
-                    { key: 'confirmed', label: `Confirmed (${counts.confirmed})` },
-                    { key: 'unclear', label: `Unclear (${counts.unclear})` },
-                    { key: 'missing', label: `Missing (${counts.missing})` },
+                    { key: 'all', label: `${t.review.filterAll} (${counts.total})` },
+                    { key: 'confirmed', label: `${t.status.confirmed} (${counts.confirmed})` },
+                    { key: 'unclear', label: `${t.status.unclear} (${counts.unclear})` },
+                    { key: 'missing', label: `${t.status.missing} (${counts.missing})` },
                   ] as const
                 ).map((tab) => {
                   const active = statusFilter === tab.key
@@ -197,7 +199,7 @@ export function ReviewPage() {
                   onChange={(e) => setCategoryFilter(e.target.value as CategoryFilter)}
                   className="h-8 rounded-[7px] border border-border-strong bg-surface pl-2.5 pr-7 text-[12.5px] font-medium text-ink focus:border-olive focus:outline-none"
                 >
-                  <option value="all">All categories</option>
+                  <option value="all">{t.review.filterAllCategories}</option>
                   {categories.map((cat) => (
                     <option key={cat} value={cat}>
                       {CATEGORY_LABELS[cat]}

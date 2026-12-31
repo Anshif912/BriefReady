@@ -11,12 +11,15 @@ import {
 import { useNavigate } from 'react-router-dom'
 import { useWorkspace } from '../hooks/useWorkspace'
 import { useDocumentTitle } from '../hooks/useDocumentTitle'
+import { useI18n } from '../i18n/useI18n'
+import { INPUT_LANGUAGE_OPTIONS, type InputLanguageHint } from '../i18n/types'
 
 const MAX_RECOMMENDED_CHARS = 12000
 
 export function RequestPage() {
   useDocumentTitle('Project request workspace')
   const navigate = useNavigate()
+  const { t, inputLangHint, setInputLangHint } = useI18n()
   const errorSummaryRef = useRef<HTMLDivElement>(null)
   const [confirmClearDraft, setConfirmClearDraft] = useState(false)
   const [showColdStartHint, setShowColdStartHint] = useState(false)
@@ -82,12 +85,11 @@ export function RequestPage() {
         {/* Main document editor */}
         <div className="lg:col-span-8">
           <div className="mb-6">
-            <h1 className="editorial-title text-[clamp(1.75rem,2.6vw,2.25rem)] font-medium leading-[1.15] tracking-[-0.015em] text-ink">
-              Submit client project request
+            <h1 className="editorial-title text-[clamp(1.75rem,2.6vw,2.25rem)] font-medium leading-[1.2] tracking-[-0.015em] text-ink">
+              {t.request.title}
             </h1>
             <p className="mt-2 max-w-2xl text-[14.5px] leading-relaxed text-ink-secondary">
-              Paste the client&rsquo;s email, message, or discovery notes verbatim. BriefReady
-              preserves the original text unchanged so every extracted requirement stays traceable.
+              {t.request.subtitle}
             </p>
           </div>
 
@@ -110,14 +112,14 @@ export function RequestPage() {
                   aria-hidden="true"
                 />
                 <div className="min-w-0 flex-1">
-                  <p className="font-semibold text-missing-ink">Unable to analyse request</p>
+                  <p className="font-semibold text-missing-ink">{t.request.errorHeading}</p>
                   <p className="mt-0.5 leading-relaxed text-ink-secondary">
                     {analyzeError}{' '}
                     <a
                       href="#client-request-input"
                       className="font-medium text-missing-ink underline underline-offset-2"
                     >
-                      Go to request field
+                      {t.request.goToField}
                     </a>
                   </p>
                   <div className="mt-2.5 flex flex-wrap items-center gap-2">
@@ -125,7 +127,7 @@ export function RequestPage() {
                       type="submit"
                       className="inline-flex h-8 items-center rounded-[7px] border border-missing-border bg-surface px-3 text-[12.5px] font-medium text-missing-ink hover:bg-cream"
                     >
-                      Retry analysis
+                      {t.request.retryBtn}
                     </button>
                   </div>
                 </div>
@@ -146,11 +148,10 @@ export function RequestPage() {
                     aria-hidden="true"
                   />
                   <span>
-                    Contacting BriefReady extraction engine (Gemini → Groq → rule-based fallback
-                    as needed)...
+                    {t.request.analyzingStatus}
                     {showColdStartHint ? (
                       <span className="mt-1 block text-[12px] text-ink-secondary">
-                        First request after idle can take 30–60 seconds while the server wakes up. Your original text is preserved.
+                        {t.request.coldStartHint}
                       </span>
                     ) : null}
                   </span>
@@ -160,27 +161,49 @@ export function RequestPage() {
                   onClick={cancelAnalysis}
                   className="inline-flex h-8 items-center rounded-[7px] border border-border-strong bg-surface px-3 text-[12.5px] font-medium text-ink hover:bg-cream"
                 >
-                  Cancel request
+                  {t.request.cancelBtn}
                 </button>
               </div>
             ) : null}
 
-            {/* Optional project name */}
-            <div>
-              <label
-                htmlFor="project-name-input"
-                className="block text-[13px] font-medium text-ink"
-              >
-                Project name <span className="font-normal text-ink-muted">(optional)</span>
-              </label>
-              <input
-                id="project-name-input"
-                type="text"
-                value={projectName}
-                onChange={(e) => setProjectName(e.target.value)}
-                placeholder="Briar & Crumb Bakery — Online Ordering Site"
-                className="mt-1.5 h-10 w-full rounded-[8px] border border-border-strong bg-surface px-3.5 text-[14px] text-ink placeholder:text-ink-muted/75 focus:border-olive focus:outline-none focus:ring-2 focus:ring-olive/20"
-              />
+            {/* Optional project name + input language hint */}
+            <div className="grid gap-4 sm:grid-cols-12">
+              <div className="sm:col-span-8">
+                <label
+                  htmlFor="project-name-input"
+                  className="block text-[13px] font-medium text-ink"
+                >
+                  {t.request.projectNameLabel}
+                </label>
+                <input
+                  id="project-name-input"
+                  type="text"
+                  value={projectName}
+                  onChange={(e) => setProjectName(e.target.value)}
+                  placeholder="Briar & Crumb Bakery — Online Ordering Site"
+                  className="mt-1.5 h-10 w-full rounded-[8px] border border-border-strong bg-surface px-3.5 text-[14px] text-ink placeholder:text-ink-muted/75 focus:border-olive focus:outline-none focus:ring-2 focus:ring-olive/20"
+                />
+              </div>
+              <div className="sm:col-span-4">
+                <label
+                  htmlFor="request-input-lang"
+                  className="block text-[13px] font-medium text-ink"
+                >
+                  {t.request.inputLangRow}
+                </label>
+                <select
+                  id="request-input-lang"
+                  value={inputLangHint}
+                  onChange={(e) => setInputLangHint(e.target.value as InputLanguageHint)}
+                  className="mt-1.5 h-10 w-full rounded-[8px] border border-border-strong bg-surface px-3 text-[13.5px] text-ink focus:border-olive focus:outline-none focus:ring-2 focus:ring-olive/20"
+                >
+                  {INPUT_LANGUAGE_OPTIONS.map((opt) => (
+                    <option key={opt.code} value={opt.code}>
+                      {opt.label}
+                    </option>
+                  ))}
+                </select>
+              </div>
             </div>
 
             {/* Raw request editor */}
@@ -190,7 +213,7 @@ export function RequestPage() {
                   htmlFor="client-request-input"
                   className="text-[13px] font-medium text-ink"
                 >
-                  Original client request
+                  {t.request.requestLabel}
                 </label>
                 <span
                   aria-live="polite"
@@ -198,8 +221,8 @@ export function RequestPage() {
                     charCount > MAX_RECOMMENDED_CHARS ? 'text-unclear-ink font-medium' : 'text-ink-muted'
                   }`}
                 >
-                  {charCount.toLocaleString()} / {MAX_RECOMMENDED_CHARS.toLocaleString()} characters
-                  {trimmedLength > 0 && trimmedLength < 20 ? ' (minimum 20)' : ''}
+                  {charCount.toLocaleString()} / {MAX_RECOMMENDED_CHARS.toLocaleString()} {t.request.charCounterSuffix}
+                  {trimmedLength > 0 && trimmedLength < 20 ? ` ${t.request.minHint}` : ''}
                 </span>
               </div>
 
@@ -219,9 +242,7 @@ export function RequestPage() {
               />
 
               <p id="request-input-instructions" className="mt-2 text-[12.5px] text-ink-muted">
-                Keep informal wording, deadlines, and adjectives intact so ambiguity detection can
-                flag terms like &ldquo;modern&rdquo;, &ldquo;fast&rdquo;, or &ldquo;ASAP&rdquo;.
-                User-supplied text is always rendered safely as plain text.
+                {t.request.instructions}
               </p>
             </div>
 
@@ -238,7 +259,7 @@ export function RequestPage() {
                     strokeWidth={1.75}
                     aria-hidden="true"
                   />
-                  <span>Load sample request</span>
+                  <span>{t.request.loadSample}</span>
                 </button>
                 <button
                   type="button"
@@ -247,7 +268,7 @@ export function RequestPage() {
                   className="inline-flex h-10 items-center gap-1.5 rounded-[8px] border border-transparent px-3 text-[13.5px] font-medium text-ink-secondary transition-colors duration-150 hover:bg-sage-soft hover:text-ink disabled:cursor-not-allowed disabled:opacity-45"
                 >
                   <Trash2 className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
-                  <span>Clear request</span>
+                  <span>{t.request.clearRequest}</span>
                 </button>
               </div>
 
@@ -259,11 +280,11 @@ export function RequestPage() {
                 {isAnalyzing ? (
                   <>
                     <Loader2 className="h-4 w-4 animate-spin" strokeWidth={1.75} aria-hidden="true" />
-                    <span>Analysing...</span>
+                    <span>{t.request.analysingBtn}</span>
                   </>
                 ) : (
                   <>
-                    <span>Analyse request</span>
+                    <span>{t.request.analyseBtn}</span>
                     <ArrowRight className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
                   </>
                 )}
@@ -278,24 +299,17 @@ export function RequestPage() {
             <div className="flex items-center gap-2">
               <Lock className="h-4 w-4 text-olive" strokeWidth={1.75} aria-hidden="true" />
               <h2 className="text-[14px] font-semibold text-ink">
-                Privacy &amp; external AI disclosure
+                {t.request.privacyTitle}
               </h2>
             </div>
             <p className="mt-2.5 text-[13px] leading-relaxed text-ink-secondary">
-              Submitting a request sends its text to BriefReady&rsquo;s FastAPI backend, which
-              forwards it to <strong>Google Gemini</strong> (primary) or <strong>Groq Cloud</strong>{' '}
-              (secondary) when server API keys are configured. BriefReady never logs or stores raw
-              requests on the server, and never exposes API keys to the browser.
+              {t.request.privacyBody1}
             </p>
             <p className="mt-2 text-[12.5px] leading-relaxed text-ink-secondary">
-              Note on provider retention: Google states Gemini API Free Tier inputs may be used to
-              improve products; Groq states standard inference inputs are transient by default
-              unless retention features are enabled. If providers are unavailable or unconfigured,
-              BriefReady falls back to local deterministic Python rules.
+              {t.request.privacyBody2}
             </p>
             <p className="mt-2 text-[12.5px] font-medium leading-relaxed text-unclear-ink">
-              Do not submit passwords, API keys, personal identity records, or confidential client
-              contracts.
+              {t.request.privacyWarn}
             </p>
           </section>
 
@@ -303,13 +317,12 @@ export function RequestPage() {
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2">
                 <Save className="h-4 w-4 text-olive" strokeWidth={1.75} aria-hidden="true" />
-                <h2 className="text-[14px] font-semibold text-ink">Browser draft persistence</h2>
+                <h2 className="text-[14px] font-semibold text-ink">{t.request.draftTitle}</h2>
               </div>
-              <span className="text-[11.5px] font-medium text-ink-muted">Opt-in</span>
+              <span className="text-[11.5px] font-medium text-ink-muted">{t.request.optIn}</span>
             </div>
             <p className="mt-2 text-[13px] leading-relaxed text-ink-secondary">
-              BriefReady never stores client requests in <code className="text-[12px]">localStorage</code>{' '}
-              automatically. Enable local saving only if you want this draft kept in this browser.
+              {t.request.draftBody}
             </p>
 
             <label className="mt-4 flex cursor-pointer items-start gap-2.5 rounded-[8px] border border-border bg-cream/60 p-3 text-[13px] text-ink">
@@ -320,7 +333,7 @@ export function RequestPage() {
                 className="mt-0.5 h-4 w-4 accent-[#3D4B2D]"
               />
               <span>
-                Save draft locally in this browser
+                {t.request.saveLocalLabel}
                 {formattedSavedTime ? (
                   <span className="mt-0.5 block text-[12px] text-ink-muted">
                     Last saved at {formattedSavedTime}
@@ -336,7 +349,7 @@ export function RequestPage() {
                   onClick={saveDraftNow}
                   className="inline-flex h-8 items-center gap-1.5 rounded-[7px] border border-border-strong bg-surface px-3 text-[12.5px] font-medium text-ink transition-colors hover:bg-sage-soft"
                 >
-                  Save now
+                  {t.request.saveNow}
                 </button>
               ) : null}
               {hasSavedDraft ? (
@@ -347,14 +360,14 @@ export function RequestPage() {
                       onClick={handleClearSavedDraft}
                       className="inline-flex h-8 items-center rounded-[7px] border border-missing-border bg-missing-bg px-3 text-[12.5px] font-medium text-missing-ink"
                     >
-                      Confirm delete
+                      {t.request.confirmDelete}
                     </button>
                     <button
                       type="button"
                       onClick={() => setConfirmClearDraft(false)}
                       className="inline-flex h-8 items-center rounded-[7px] px-2 text-[12.5px] text-ink-muted hover:text-ink"
                     >
-                      Cancel
+                      {t.request.cancel}
                     </button>
                   </div>
                 ) : (
@@ -364,7 +377,7 @@ export function RequestPage() {
                     className="inline-flex h-8 items-center gap-1.5 rounded-[7px] border border-missing-border bg-surface px-3 text-[12.5px] font-medium text-missing-ink transition-colors hover:bg-missing-bg"
                   >
                     <Trash2 className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
-                    Remove saved draft
+                    {t.request.removeDraft}
                   </button>
                 )
               ) : null}
@@ -372,12 +385,9 @@ export function RequestPage() {
           </section>
 
           <section className="rounded-[10px] border border-border bg-sage-soft/60 p-5">
-            <h2 className="text-[13.5px] font-semibold text-ink">Live extraction &amp; sample mode</h2>
+            <h2 className="text-[13.5px] font-semibold text-ink">{t.request.sampleCardTitle}</h2>
             <p className="mt-1.5 text-[13px] leading-relaxed text-ink-secondary">
-              Paste any custom client project request to run the live backend extraction pipeline.
-              Use <strong>Explore a sample project</strong> from the landing screen to view the
-              pre-authored Briar &amp; Crumb Bakery demonstration. Sample data is never substituted
-              for custom text.
+              {t.request.sampleCardBody}
             </p>
             {isSampleTextLoaded ? (
               <p className="mt-2.5 text-[12px] font-medium text-confirmed-ink">

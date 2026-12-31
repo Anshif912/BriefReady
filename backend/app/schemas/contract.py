@@ -50,6 +50,7 @@ class AnalyzeRequestPayload(BaseModel):
 
     projectName: str = Field(default="", max_length=160)
     rawText: str = Field(..., max_length=50000)
+    inputLanguage: Optional[str] = Field(default=None, max_length=16)
 
 
 class ProjectRequest(BaseModel):

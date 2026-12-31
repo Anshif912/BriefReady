@@ -7,6 +7,7 @@ import { PriorityBadge } from '../components/StatusBadge'
 import { WorkspaceEmptyState } from '../components/WorkspaceEmptyState'
 import { useWorkspace } from '../hooks/useWorkspace'
 import { useDocumentTitle } from '../hooks/useDocumentTitle'
+import { useI18n } from '../i18n/useI18n'
 import {
   formatAllQuestionsForCopy,
   formatQuestionForCopy,
@@ -15,6 +16,7 @@ import {
 export function ClarificationPage() {
   useDocumentTitle('Adaptive clarification')
   const { hash } = useLocation()
+  const { t } = useI18n()
   const {
     analysis,
     answers,
@@ -42,8 +44,8 @@ export function ClarificationPage() {
     return (
       <div className="mx-auto max-w-[1440px] px-4 py-14 sm:px-6 lg:px-8">
         <WorkspaceEmptyState
-          title="No clarification queue active"
-          description="Load the sample bakery request or submit a project request to review prioritised client clarification questions."
+          title={t.clarification.emptyTitle}
+          description={t.clarification.emptyBody}
           targetRouteAfterSample="/clarification"
         />
       </div>
@@ -88,23 +90,21 @@ export function ClarificationPage() {
     <div className="mx-auto max-w-[1440px] px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
       <div className="mb-5 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
         <div>
-          <h1 className="editorial-title text-[clamp(1.75rem,2.6vw,2.15rem)] font-medium leading-[1.15] tracking-[-0.015em] text-ink">
-            Adaptive clarification
+          <h1 className="editorial-title text-[clamp(1.75rem,2.6vw,2.15rem)] font-medium leading-[1.2] tracking-[-0.015em] text-ink">
+            {t.clarification.title}
           </h1>
           <p className="mt-1.5 max-w-2xl text-[14px] text-ink-secondary">
-            Work through questions in RRPA priority order. Client answers are stored separately
-            from the unchanged original request; vague answers remain Unclear and trigger
-            follow-up questions.
+            {t.clarification.subtitle}
           </p>
         </div>
 
         <div className="flex shrink-0 flex-wrap items-center gap-2.5">
-          <CopyButton text={copyAllPayload} label="Copy all questions" size="md" />
+          <CopyButton text={copyAllPayload} label={t.clarification.copyAll} size="md" />
           <Link
             to="/brief"
             className="inline-flex h-9 items-center gap-2 rounded-[8px] bg-olive px-4 text-[13px] font-medium text-surface transition-[background-color,transform] duration-150 hover:bg-olive-hover active:scale-[0.98]"
           >
-            <span>Open project brief</span>
+            <span>{t.clarification.openBrief}</span>
             <ArrowRight className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
           </Link>
         </div>
@@ -170,16 +170,16 @@ export function ClarificationPage() {
               ) : (
                 <RefreshCw className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
               )}
-              <span>{isRecalculating ? 'Recalculating...' : 'Recalculate readiness'}</span>
+              <span>{isRecalculating ? t.clarification.recalculating : t.clarification.recalculate}</span>
             </button>
           ) : null}
 
           <div className="flex items-center gap-1.5" role="group" aria-label="Filter questions">
             {(
               [
-                { key: 'all', label: 'All' },
-                { key: 'unanswered', label: 'Unanswered' },
-                { key: 'answered', label: 'Recorded' },
+                { key: 'all', label: t.clarification.filterAll },
+                { key: 'unanswered', label: t.clarification.filterUnanswered },
+                { key: 'answered', label: t.clarification.filterRecorded },
               ] as const
             ).map((tab) => (
               <button
@@ -204,7 +204,7 @@ export function ClarificationPage() {
         <div className="rounded-[10px] border border-border bg-surface p-8 text-center">
           <p className="text-[14px] font-medium text-ink">
             {sortedQuestions.length === 0
-              ? 'No unresolved clarification questions remain'
+              ? t.clarification.noRemaining
               : 'No questions in this view'}
           </p>
           {sortedQuestions.length > 0 ? (
@@ -266,12 +266,12 @@ export function ClarificationPage() {
                       {currentStatus === 'accepted_sample'
                         ? 'Marked resolved (sample)'
                         : currentStatus === 'answered'
-                          ? 'Answer recorded'
-                          : 'Unanswered'}
+                          ? t.clarification.answeredBadge
+                          : t.clarification.unansweredBadge}
                     </span>
                   </div>
 
-                  <CopyButton text={singleCopy} label="Copy question" />
+                  <CopyButton text={singleCopy} label={t.clarification.copyQuestion} />
                 </div>
 
                 <h2 className="mt-3 text-[16px] font-semibold leading-snug text-ink">
@@ -281,7 +281,7 @@ export function ClarificationPage() {
                 <div className="mt-3 grid gap-3 rounded-[8px] border border-border bg-cream/55 p-3.5 text-[13px] md:grid-cols-12">
                   <div className="md:col-span-6">
                     <p className="text-[12px] font-semibold text-ink-secondary">
-                      Why this question matters
+                      {t.clarification.whyMatters}
                     </p>
                     <p className="mt-1 leading-relaxed text-ink-secondary">{q.whyItMatters}</p>
                     {q.rrpaExplanation ? (
@@ -292,7 +292,7 @@ export function ClarificationPage() {
                   </div>
                   <div className="md:col-span-3">
                     <p className="text-[12px] font-semibold text-ink-secondary">
-                      Related requirement
+                      {t.clarification.relatedReq}
                     </p>
                     {relatedReq ? (
                       <Link
@@ -314,7 +314,7 @@ export function ClarificationPage() {
                   </div>
                   <div className="md:col-span-3">
                     <p className="text-[12px] font-semibold text-ink-secondary">
-                      Blocked dependents
+                      {t.clarification.blockedDependents}
                     </p>
                     {q.affectedRequirementIds.length > 0 ? (
                       <div className="mt-1 flex flex-wrap gap-1.5">
@@ -330,7 +330,7 @@ export function ClarificationPage() {
                         ))}
                       </div>
                     ) : (
-                      <p className="mt-1 text-[12px] text-ink-muted">No downstream dependents</p>
+                      <p className="mt-1 text-[12px] text-ink-muted">{t.clarification.noDependents}</p>
                     )}
                   </div>
                 </div>
@@ -358,34 +358,39 @@ export function ClarificationPage() {
                     htmlFor={`answer-${q.id}`}
                     className="block text-[12.5px] font-medium text-ink"
                   >
-                    Client answer <span className="font-normal text-ink-muted">(stored separately from original request)</span>
+                    {t.clarification.answerLabel}
                   </label>
                   <textarea
                     id={`answer-${q.id}`}
                     rows={3}
                     value={currentAnswer}
                     onChange={(e) => updateQuestionAnswer(q.id, e.target.value)}
-                    placeholder="Record the client's specific answer here (e.g., exact date, budget range, payment choice)..."
+                    placeholder={t.clarification.answerPlaceholder}
                     className="mt-1.5 w-full rounded-[8px] border border-border-strong bg-surface p-3 text-[13.5px] leading-relaxed text-ink placeholder:text-ink-muted/75 focus:border-olive focus:outline-none focus:ring-2 focus:ring-olive/20"
                   />
                 </div>
 
                 <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-border/80 pt-3">
                   {!isSample ? (
-                    <label className="inline-flex cursor-pointer items-center gap-2 text-[12.5px] text-ink">
-                      <input
-                        type="checkbox"
-                        checked={Boolean(confirmChecks[checkKey(q.requirementId)])}
-                        onChange={(e) =>
-                          setConfirmChecks((prev) => ({
-                            ...prev,
-                            [checkKey(q.requirementId)]: e.target.checked,
-                          }))
-                        }
-                        className="h-4 w-4 accent-[#3D4B2D]"
-                      />
-                      <span>Confirm answer is specific &amp; verified by reviewer</span>
-                    </label>
+                    <div className="min-w-0">
+                      <label className="inline-flex cursor-pointer items-center gap-2 text-[12.5px] text-ink">
+                        <input
+                          type="checkbox"
+                          checked={Boolean(confirmChecks[checkKey(q.requirementId)])}
+                          onChange={(e) =>
+                            setConfirmChecks((prev) => ({
+                              ...prev,
+                              [checkKey(q.requirementId)]: e.target.checked,
+                            }))
+                          }
+                          className="h-4 w-4 accent-[#3D4B2D]"
+                        />
+                        <span>{t.clarification.confirmCheck}</span>
+                      </label>
+                      <p className="mt-0.5 pl-6 text-[11px] text-ink-muted">
+                        {t.clarification.nonAuthDisclaimer}
+                      </p>
+                    </div>
                   ) : (
                     <span className="text-[12px] text-ink-muted">
                       {draft?.updatedAt

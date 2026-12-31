@@ -7,13 +7,11 @@ import {
   ShieldAlert,
 } from 'lucide-react'
 import {
-  ANALYSIS_MODE_LABELS,
-  PRIORITY_LABELS,
-  STATUS_LABELS,
   type AnalysisMode,
   type PriorityTier,
   type RequirementStatus,
 } from '../types/briefready'
+import { useI18n } from '../i18n/useI18n'
 
 export function StatusBadge({
   status,
@@ -22,6 +20,12 @@ export function StatusBadge({
   status: RequirementStatus
   compact?: boolean
 }) {
+  const { t } = useI18n()
+  const labels: Record<RequirementStatus, string> = {
+    confirmed: t.status.confirmed,
+    unclear: t.status.unclear,
+    missing: t.status.missing,
+  }
   const styles: Record<RequirementStatus, string> = {
     confirmed: 'bg-confirmed-bg text-confirmed-ink border-confirmed-border',
     unclear: 'bg-unclear-bg text-unclear-ink border-unclear-border',
@@ -42,12 +46,19 @@ export function StatusBadge({
       } ${styles[status]}`}
     >
       <Icon className="h-3.5 w-3.5 shrink-0" strokeWidth={1.75} aria-hidden="true" />
-      <span>{STATUS_LABELS[status]}</span>
+      <span>{labels[status]}</span>
     </span>
   )
 }
 
 export function PriorityBadge({ tier }: { tier: PriorityTier }) {
+  const { t } = useI18n()
+  const labels: Record<PriorityTier, string> = {
+    critical: t.status.critical,
+    high: t.status.high,
+    medium: t.status.medium,
+    low: t.status.low,
+  }
   const styles: Record<PriorityTier, string> = {
     critical: 'bg-missing-bg text-missing-ink border-missing-border',
     high: 'bg-unclear-bg text-unclear-ink border-unclear-border',
@@ -59,12 +70,18 @@ export function PriorityBadge({ tier }: { tier: PriorityTier }) {
     <span
       className={`inline-flex shrink-0 items-center rounded-[5px] border px-2 py-1 text-[11px] font-medium leading-none whitespace-nowrap ${styles[tier]}`}
     >
-      {PRIORITY_LABELS[tier]} priority
+      {labels[tier]}
     </span>
   )
 }
 
 export function AnalysisModeBadge({ mode }: { mode: AnalysisMode }) {
+  const { t } = useI18n()
+  const labels: Record<AnalysisMode, string> = {
+    sample: t.status.modeSample,
+    ai_assisted: t.status.modeAi,
+    rule_based: t.status.modeRule,
+  }
   const styles: Record<AnalysisMode, string> = {
     sample: 'bg-sage-soft text-ink-secondary border-border-strong',
     ai_assisted: 'bg-confirmed-bg text-confirmed-ink border-confirmed-border',
@@ -79,7 +96,7 @@ export function AnalysisModeBadge({ mode }: { mode: AnalysisMode }) {
       className={`inline-flex shrink-0 items-center gap-1.5 rounded-[5px] border px-2.5 py-1 text-[12px] font-medium leading-none whitespace-nowrap ${styles[mode]}`}
     >
       <Icon className="h-3.5 w-3.5 shrink-0" strokeWidth={1.75} aria-hidden="true" />
-      <span>{ANALYSIS_MODE_LABELS[mode]}</span>
+      <span>{labels[mode]}</span>
     </span>
   )
 }

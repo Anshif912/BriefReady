@@ -41,6 +41,7 @@ def assess_importance(
     title: str,
     description: str,
     category: RequirementCategory,
+    domain_id: str | None = None,
     rule_weight: int | None = None,
     rule_reason: str | None = None,
     is_critical_gate: bool = False,
@@ -56,14 +57,42 @@ def assess_importance(
             reason=rule_reason or "Assigned by domain-aware requirement rule.",
         )
 
-    topic = infer_topic_key(f"{title} {description}", category=category)
+    combined = f"{title} {description}".lower()
+
+    # Context-aware mandatory cross-cutting requirements (never underweighted to w=2!)
+    if any(
+        kw in combined
+        for kw in (
+            "bilingual", "multilingual", "english and tamil", "hindi and english",
+            "english and hindi", "tamil and english", "தமிழ் மற்றும்", "हिंदी और",
+            "i18n", "localization", "localisation",
+        )
+    ):
+        return ImportanceAssessment(
+            weight=4,
+            reason="Mandatory multilingual support affects UI copy, fonts, layouts, and QA across the application.",
+        )
+    if any(kw in combined for kw in ("wcag", "accessibility", "accessible", "screen reader", "aria")):
+        return ImportanceAssessment(
+            weight=4,
+            reason="Accessibility requirement governs semantic markup, contrast, and keyboard navigation.",
+        )
+    if any(
+        kw in combined
+        for kw in ("role-based", "rbac", "access control", "authentication and authorization", "permissions matrix")
+    ):
+        return ImportanceAssessment(
+            weight=5,
+            reason="Role-based authentication and authorization govern data access across every protected screen.",
+        )
+
+    topic = infer_topic_key(f"{title} {description}", category=category, domain_id=domain_id)
     if is_critical_gate or topic in CRITICAL_TOPICS:
         return ImportanceAssessment(
             weight=5,
             reason=f"Critical project decision ({(topic or category).replace('_', ' ')}) with broad architectural or scope impact.",
         )
 
-    combined = f"{title} {description}".lower()
     if category == "design" and any(kw in combined for kw in ("instagram link", "social link", "icon", "favicon", "font")):
         return ImportanceAssessment(
             weight=1,

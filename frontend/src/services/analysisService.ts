@@ -3,6 +3,8 @@ import type {
   AnalysisResult,
   AnalyzeRequestInput,
   ClarificationAnswerUpdate,
+  TranslateRequestPayload,
+  TranslateResponsePayload,
 } from '../types/briefready'
 
 export class AnalysisApiError extends Error {
@@ -27,6 +29,7 @@ export interface AnalysisService {
     analysis: AnalysisResult,
     answerUpdates: ClarificationAnswerUpdate[],
   ): Promise<AnalysisResult>
+  translateBrief(payload: TranslateRequestPayload): Promise<TranslateResponsePayload>
 }
 
 function getApiBaseUrl(): string {
@@ -85,6 +88,9 @@ export const httpAnalysisService: AnalysisService = {
         body: JSON.stringify({
           projectName: input.projectName,
           rawText: input.rawText,
+          ...(input.inputLanguage && input.inputLanguage !== 'auto'
+            ? { inputLanguage: input.inputLanguage }
+            : {}),
         }),
         signal: timeoutController.signal,
       })
@@ -174,6 +180,41 @@ export const httpAnalysisService: AnalysisService = {
     }
 
     return (await response.json()) as AnalysisResult
+  },
+
+  async translateBrief(payload: TranslateRequestPayload): Promise<TranslateResponsePayload> {
+    const endpoint = `${getApiBaseUrl()}/api/v1/translate`
+    const passthrough = (notice: string): TranslateResponsePayload => ({
+      targetLanguage: payload.targetLanguage,
+      provider: 'none_fallback',
+      modelUsed: null,
+      isFallback: true,
+      notice,
+      projectTitle: payload.projectTitle,
+      overview: payload.overview,
+      timeline: payload.timeline,
+      requirements: payload.requirements,
+      questions: payload.questions,
+      excludedItems: payload.excludedItems,
+    })
+
+    try {
+      const response = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      })
+      if (!response.ok) {
+        return passthrough(
+          `Translation endpoint returned status ${response.status}; showing original canonical text unchanged.`,
+        )
+      }
+      return (await response.json()) as TranslateResponsePayload
+    } catch {
+      return passthrough(
+        'Translation service is unreachable right now; showing original canonical text unchanged.',
+      )
+    }
   },
 }
 

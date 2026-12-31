@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { FileText } from 'lucide-react'
+import { useI18n } from '../../i18n/useI18n'
 import type { Requirement } from '../../types/briefready'
 import { buildTextSegments } from '../../utils/evidence'
 
@@ -18,6 +19,7 @@ export function OriginalRequestPane({
   activeRequirementId,
   onSelectRequirement,
 }: OriginalRequestPaneProps) {
+  const { t } = useI18n()
   const containerRef = useRef<HTMLDivElement>(null)
   const segments = buildTextSegments(rawText, requirements, activeRequirementId)
   const activeReq = requirements.find((r) => r.id === activeRequirementId) ?? null
@@ -41,10 +43,10 @@ export function OriginalRequestPane({
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border bg-sage-soft/60 px-5 py-3.5">
         <div className="flex min-w-0 items-center gap-2">
           <FileText className="h-4 w-4 shrink-0 text-olive" strokeWidth={1.75} aria-hidden="true" />
-          <h2 className="truncate text-[14px] font-semibold text-ink">Original client request</h2>
+          <h2 className="truncate text-[14px] font-semibold text-ink">{t.review.originalHeading}</h2>
         </div>
         <span className="tabular-nums text-[12px] text-ink-muted">
-          Unchanged · {rawText.length.toLocaleString()} chars
+          {t.review.unchanged} · {rawText.length.toLocaleString()} chars
         </span>
       </div>
 

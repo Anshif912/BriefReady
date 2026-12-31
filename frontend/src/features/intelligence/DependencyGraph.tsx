@@ -12,12 +12,15 @@ import {
 } from '@xyflow/react'
 import '@xyflow/react/dist/style.css'
 import { AlertTriangle, CheckCircle2, CircleSlash } from 'lucide-react'
+import { useI18n } from '../../i18n/useI18n'
 import type { Dependency, Requirement } from '../../types/briefready'
 
 interface ReqNodeData extends Record<string, unknown> {
   reqId: string
   title: string
   status: Requirement['status']
+  statusLabel: string
+  blockerLabel: string
   isCriticalBlocker: boolean
   isSelected: boolean
   weight?: number
@@ -69,7 +72,7 @@ function RequirementNode({ data }: NodeProps<Node<ReqNodeData>>) {
         </span>
         <span className={`inline-flex items-center gap-1 text-[11px] font-medium ${badgeTone}`}>
           <Icon className="h-3 w-3" strokeWidth={2} aria-hidden="true" />
-          {statusText}
+          {data.statusLabel || statusText}
         </span>
       </div>
       <p className="mt-1 line-clamp-2 text-[12px] font-medium leading-snug text-ink">
@@ -77,7 +80,7 @@ function RequirementNode({ data }: NodeProps<Node<ReqNodeData>>) {
       </p>
       {data.isCriticalBlocker ? (
         <span className="mt-1.5 inline-block rounded-[4px] bg-missing-bg px-1.5 py-0.5 text-[10.5px] font-medium text-missing-ink">
-          Critical blocker
+          {data.blockerLabel || 'Critical blocker'}
         </span>
       ) : null}
       <Handle
@@ -168,6 +171,7 @@ export function DependencyGraph({
   selectedId,
   onSelectNode,
 }: DependencyGraphProps) {
+  const { t } = useI18n()
   const connectedReqs = useMemo(() => {
     const ids = new Set<string>()
     for (const d of dependencies) {
@@ -196,12 +200,19 @@ export function DependencyGraph({
           reqId: req.id,
           title: req.title,
           status: req.status,
+          statusLabel:
+            req.status === 'missing'
+              ? t.status.missing
+              : req.status === 'unclear'
+                ? t.status.unclear
+                : t.status.confirmed,
+          blockerLabel: t.intelligence.blockerLabel,
           isCriticalBlocker: req.isCriticalBlocker,
           isSelected: req.id === selectedId,
           weight: req.importanceWeight,
         },
       })),
-    [connectedReqs, positions, selectedId],
+    [connectedReqs, positions, selectedId, t],
   )
 
   const edges: Edge[] = useMemo(

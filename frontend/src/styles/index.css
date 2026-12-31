@@ -35,9 +35,9 @@
   --color-ev-unclear-active: #f4dfaf;
   --color-ev-unclear-line: #b28232;
 
-  /* Typography (strictly 2 families) */
-  --font-sans: "Manrope", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-serif: "Newsreader", Georgia, Cambria, "Times New Roman", serif;
+  /* Typography (2 editorial Latin families + script fallbacks for Devanagari/Tamil) */
+  --font-sans: "Manrope", "Noto Sans Devanagari", "Noto Sans Tamil", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-serif: "Newsreader", "Noto Sans Devanagari", "Noto Sans Tamil", Georgia, Cambria, "Times New Roman", serif;
 
   /* Motion */
   --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);

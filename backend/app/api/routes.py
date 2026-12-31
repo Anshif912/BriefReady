@@ -7,6 +7,7 @@ from app.intelligence.recalculate import recalculate_analysis
 from app.providers.base import ProviderError, ProviderErrorCode
 from app.schemas.contract import AnalyzeRequestPayload, RecalculateRequestPayload
 from app.services.analysis_service import AnalysisValidationError
+from app.services.translation_service import TranslateRequestPayload, translate_brief_content
 
 router = APIRouter(prefix="/api/v1")
 
@@ -146,3 +147,21 @@ async def resolve_recalculate(payload: RecalculateRequestPayload, request: Reque
 
     recalculated = recalculate_analysis(payload.analysis, payload.answerUpdates)
     return recalculated.model_dump()
+
+
+@router.post("/translate")
+async def translate_brief(payload: TranslateRequestPayload, request: Request):
+    """Translate structured brief output fields without altering canonical data or scores."""
+    rate_limiter = request.app.state.rate_limiter
+    client_ip = _resolve_client_ip(request)
+    if not rate_limiter.allow(client_ip):
+        return _error_response(
+            status_code=429,
+            code="RATE_LIMITED",
+            message="Too many translation requests. Wait a moment and try again.",
+            recoverable=True,
+        )
+
+    settings = request.app.state.settings
+    result = await translate_brief_content(payload, settings)
+    return result.model_dump()

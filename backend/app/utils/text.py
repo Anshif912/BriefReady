@@ -5,7 +5,8 @@ from dataclasses import dataclass
 from typing import List, Set
 
 _TAMIL_RANGE = re.compile(r"[\u0B80-\u0BFF]")
-_WORD_RE = re.compile(r"[\w\u0B80-\u0BFF]+", re.UNICODE)
+_DEVANAGARI_RANGE = re.compile(r"[\u0900-\u097F]")
+_WORD_RE = re.compile(r"[\w\u0900-\u097F\u0B80-\u0BFF]+", re.UNICODE)
 
 # Basic English stopwords excluded from lexical support checks
 _STOPWORDS: Set[str] = {
@@ -21,27 +22,28 @@ DOMAIN_KEYWORDS = {
     "ecommerce": [
         "shop", "store", "cart", "checkout", "payment", "order", "bakery", "cake",
         "menu", "product", "catalog", "catalogue", "delivery", "pickup", "ecommerce",
-        "e-commerce", "ஆர்டர்", "கடை", "பொருள்", "கட்டணம்",
+        "e-commerce", "ஆர்டர்", "கடை", "பொருள்", "கட்டணம்", "दुकान", "ऑनलाइन स्टोर", "उत्पाद", "ऑर्डर",
     ],
     "restaurant_booking": [
         "restaurant", "table booking", "reservation", "dine-in", "menu", "kitchen",
-        "seating", "cafe", "உணவகம்", "முன்பதிவு",
+        "seating", "cafe", "உணவகம்", "முன்பதிவு", "रेस्तरां", "टेबल बुकिंग",
     ],
     "education_platform": [
         "course", "student", "teacher", "lms", "quiz", "lesson", "classroom", "exam",
-        "school", "college", "certificate", "enrollment", "மாணவர்", "பாடம்",
+        "school", "college", "certificate", "enrollment", "மாணவர்", "பாடம்", "கல்லூரி",
+        "छात्र", "कोर्स", "कॉलेज", "इवेंट", "कार्यक्रम",
     ],
     "portfolio": [
         "portfolio", "case study", "resume", "cv", "freelance", "designer",
-        "photographer", "showcase", "gallery",
+        "photographer", "showcase", "gallery", "पोर्टफोलियो", "फोटोग्राफर",
     ],
     "inventory_management": [
         "inventory", "warehouse", "stock", "sku", "supplier", "barcode", "pos",
-        "restock", "purchase order", "இருப்பு", "கிட்டங்கி",
+        "restock", "purchase order", "இருப்பு", "கிட்டங்கி", "इन्वेंटरी", "गोदाम", "स्टॉक",
     ],
     "mobile_app": [
         "mobile app", "android", "ios", "react native", "flutter", "play store",
-        "app store", "push notification", "offline mode", "செயலி", "மொபைல்",
+        "app store", "push notification", "offline mode", "செயலி", "மொபைல்", "मोबाइल ऐप",
     ],
 }
 
@@ -55,7 +57,12 @@ class TextClause:
 
 def detect_language(text: str) -> str:
     has_tamil = bool(_TAMIL_RANGE.search(text))
+    has_hindi = bool(_DEVANAGARI_RANGE.search(text))
     has_latin = bool(re.search(r"[A-Za-z]", text))
+    if has_hindi and has_latin:
+        return "hi-en"
+    if has_hindi:
+        return "hi"
     if has_tamil and has_latin:
         return "ta-en"
     if has_tamil:

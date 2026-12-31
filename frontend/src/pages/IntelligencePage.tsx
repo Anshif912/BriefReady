@@ -8,11 +8,13 @@ import { DependencyGraph } from '../features/intelligence/DependencyGraph'
 import { DependencyList } from '../features/intelligence/DependencyList'
 import { useWorkspace } from '../hooks/useWorkspace'
 import { useDocumentTitle } from '../hooks/useDocumentTitle'
+import { useI18n } from '../i18n/useI18n'
 import { CATEGORY_LABELS } from '../types/briefready'
 
 export function IntelligencePage() {
   useDocumentTitle('Readiness & dependency intelligence')
   const { analysis, simulateDegradedBanner, setSimulateDegradedBanner } = useWorkspace()
+  const { t } = useI18n()
   const [graphView, setGraphView] = useState<'graph' | 'list'>('graph')
   const [selectedReqId, setSelectedReqId] = useState<string | null>(null)
 
@@ -20,8 +22,8 @@ export function IntelligencePage() {
     return (
       <div className="mx-auto max-w-[1440px] px-4 py-14 sm:px-6 lg:px-8">
         <WorkspaceEmptyState
-          title="No intelligence report yet"
-          description="Open the sample project or submit a client request to inspect requirement readiness, critical blockers, dependency paths, and RRPA prioritisation."
+          title={t.intelligence.emptyTitle}
+          description={t.intelligence.emptyBody}
           targetRouteAfterSample="/intelligence"
         />
       </div>
@@ -48,11 +50,11 @@ export function IntelligencePage() {
     <div className="mx-auto max-w-[1440px] px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
       <div className="mb-5 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
         <div>
-          <h1 className="editorial-title text-[clamp(1.75rem,2.6vw,2.15rem)] font-medium leading-[1.15] tracking-[-0.015em] text-ink">
-            Readiness and dependency intelligence
+          <h1 className="editorial-title text-[clamp(1.75rem,2.6vw,2.15rem)] font-medium leading-[1.2] tracking-[-0.015em] text-ink">
+            {t.intelligence.title}
           </h1>
           <p className="mt-1.5 text-[14px] text-ink-secondary">
-            BriefReady Resolve deterministic scoring ({isSample ? 'sample preview' : 'live computation'}), dependency blocker mapping, and RRPA ranking.
+            {t.intelligence.subtitle}
           </p>
         </div>
 
@@ -60,7 +62,7 @@ export function IntelligencePage() {
           to="/clarification"
           className="inline-flex h-10 shrink-0 items-center gap-2 self-start rounded-[8px] bg-olive px-4 text-[13.5px] font-medium text-surface transition-[background-color,transform] duration-150 hover:bg-olive-hover active:scale-[0.98] lg:self-auto"
         >
-          <span>Resolve questions</span>
+          <span>{t.intelligence.resolveQuestionsCta}</span>
           <ArrowRight className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
         </Link>
       </div>
@@ -116,7 +118,7 @@ export function IntelligencePage() {
         <div className="rounded-[12px] border border-border-strong bg-surface p-6 shadow-[var(--shadow-sheet)] lg:col-span-5">
           <div className="flex items-start justify-between gap-3">
             <div>
-              <p className="text-[13px] font-medium text-ink-secondary">Project Readiness Score</p>
+              <p className="text-[13px] font-medium text-ink-secondary">{t.intelligence.prsTitle}</p>
               {isScoreUnavailable ? (
                 <p className="editorial-title mt-2 text-[26px] font-medium leading-tight text-ink">
                   Unavailable
@@ -195,7 +197,7 @@ export function IntelligencePage() {
 
         <div className="grid gap-4 sm:grid-cols-3 lg:col-span-7">
           <div className="flex flex-col justify-between rounded-[10px] border border-border bg-surface p-5 shadow-[var(--shadow-sheet)]">
-            <span className="text-[13px] font-medium text-confirmed-ink">Confirmed</span>
+            <span className="text-[13px] font-medium text-confirmed-ink">{t.intelligence.confirmedLabel}</span>
             <p className="mt-3 tabular-nums text-[32px] font-medium leading-none text-ink">
               {counts.confirmed}
             </p>
@@ -205,7 +207,7 @@ export function IntelligencePage() {
           </div>
 
           <div className="flex flex-col justify-between rounded-[10px] border border-border bg-surface p-5 shadow-[var(--shadow-sheet)]">
-            <span className="text-[13px] font-medium text-unclear-ink">Unclear</span>
+            <span className="text-[13px] font-medium text-unclear-ink">{t.intelligence.unclearLabel}</span>
             <p className="mt-3 tabular-nums text-[32px] font-medium leading-none text-ink">
               {counts.unclear}
             </p>
@@ -215,7 +217,7 @@ export function IntelligencePage() {
           </div>
 
           <div className="flex flex-col justify-between rounded-[10px] border border-border bg-surface p-5 shadow-[var(--shadow-sheet)]">
-            <span className="text-[13px] font-medium text-missing-ink">Missing</span>
+            <span className="text-[13px] font-medium text-missing-ink">{t.intelligence.missingLabel}</span>
             <p className="mt-3 tabular-nums text-[32px] font-medium leading-none text-ink">
               {counts.missing}
             </p>
@@ -229,7 +231,7 @@ export function IntelligencePage() {
           {/* Category-level readiness breakdown */}
           {categoryScores.length > 0 ? (
             <div className="rounded-[10px] border border-border bg-surface p-4 shadow-[var(--shadow-sheet)] sm:col-span-3">
-              <h2 className="text-[13.5px] font-semibold text-ink">Category-level readiness</h2>
+              <h2 className="text-[13.5px] font-semibold text-ink">{t.intelligence.categoryTitle}</h2>
               <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                 {categoryScores.map((cs) => (
                   <div key={cs.category} className="text-[12.5px]">
@@ -269,11 +271,10 @@ export function IntelligencePage() {
           <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
             <div>
               <h2 id="dependency-heading" className="text-[17px] font-semibold text-ink">
-                Requirement dependency map
+                {t.intelligence.graphTitle}
               </h2>
               <p className="text-[13px] text-ink-secondary">
-                Edge A → B means B depends on A. Select a node to inspect direct and transitive
-                impacts.
+                {t.intelligence.graphConvention}
               </p>
             </div>
 
@@ -293,7 +294,7 @@ export function IntelligencePage() {
                 }`}
               >
                 <GitBranch className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
-                Graph view
+                {t.intelligence.graphView}
               </button>
               <button
                 type="button"
@@ -306,7 +307,7 @@ export function IntelligencePage() {
                 }`}
               >
                 <List className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
-                Readable list
+                {t.intelligence.listView}
               </button>
             </div>
           </div>
@@ -340,18 +341,18 @@ export function IntelligencePage() {
           <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 text-[12px] text-ink-muted">
             <span className="inline-flex items-center gap-2">
               <span className="inline-block h-0.5 w-5 bg-[#842922]" aria-hidden="true" />
-              Critical blocker edge
+              {t.intelligence.blockerLabel}
             </span>
             <span className="inline-flex items-center gap-2">
               <span className="inline-block h-0.5 w-5 bg-[#8F9B87]" aria-hidden="true" />
-              Verified/domain edge
+              {t.intelligence.confirmedDep}
             </span>
             <span className="inline-flex items-center gap-2">
               <span
                 className="inline-block w-5 border-b-2 border-dashed border-[#8F9B87]"
                 aria-hidden="true"
               />
-              Inferred candidate / clarifies
+              {t.intelligence.potentialDep}
             </span>
             {dependencyAnalysis ? (
               <span className="tabular-nums">
@@ -368,7 +369,7 @@ export function IntelligencePage() {
             <div className="flex items-center gap-2">
               <ShieldAlert className="h-4 w-4 text-missing-ink" strokeWidth={1.75} aria-hidden="true" />
               <h2 className="text-[15px] font-semibold text-ink">
-                Critical development blockers ({blockers.length})
+                {t.intelligence.blockersTitle} ({blockers.length})
               </h2>
             </div>
             <p className="mt-1.5 text-[13px] leading-relaxed text-ink-secondary">
@@ -378,7 +379,7 @@ export function IntelligencePage() {
 
             {blockers.length === 0 ? (
               <p className="mt-4 rounded-[8px] border border-confirmed-border bg-confirmed-bg/50 p-3 text-[13px] text-confirmed-ink">
-                No critical unresolved blockers detected.
+                {t.intelligence.noBlockers}
               </p>
             ) : (
               <ul className="mt-4 flex flex-col gap-2.5">
@@ -478,7 +479,7 @@ export function IntelligencePage() {
       <section className="mt-10" aria-labelledby="rrpa-heading">
         <div className="mb-3">
           <h2 id="rrpa-heading" className="text-[17px] font-semibold text-ink">
-            Requirement priority breakdown (RRPA: P = 0.4C + 0.35D + 0.25R)
+            {t.intelligence.rrpaTitle} (P = 0.4C + 0.35D + 0.25R)
           </h2>
           <p className="text-[13px] text-ink-secondary">
             {isSample

@@ -5,57 +5,33 @@ import {
   FileSearch,
   FlaskConical,
   GitBranch,
-  MessageSquareText,
 } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
 import { ProductPreview } from '../features/landing/ProductPreview'
 import { useWorkspace } from '../hooks/useWorkspace'
 import { useDocumentTitle } from '../hooks/useDocumentTitle'
-
-const CAPABILITIES = [
-  {
-    number: '01',
-    icon: FileSearch,
-    title: 'Evidence-linked extraction',
-    description:
-      'Every Confirmed and Unclear item quotes the exact phrase and character offsets in the unchanged client text. Missing essentials never invent quotes.',
-  },
-  {
-    number: '02',
-    icon: GitBranch,
-    title: 'BriefReady Resolve intelligence',
-    description:
-      'Deterministic dependency mapping, blocker detection, RRPA prioritisation (P = 0.4C + 0.35D + 0.25R), and weighted readiness scoring.',
-  },
-  {
-    number: '03',
-    icon: MessageSquareText,
-    title: 'Adaptive clarification queue',
-    description:
-      'Prioritised client questions explain why each decision matters and which downstream deliverables are waiting on the answer.',
-  },
-  {
-    number: '04',
-    icon: ClipboardList,
-    title: 'Honest, editable project briefs',
-    description:
-      'Confirmed requirements flow into the brief while unresolved fields stay marked "To be confirmed" until verified with the client.',
-  },
-]
-
-const STAGES = [
-  { step: '1', label: 'Client request submission' },
-  { step: '2', label: 'Requirement extraction' },
-  { step: '3', label: 'Evidence verification & ambiguity detection' },
-  { step: '4', label: 'BriefReady Resolve engine' },
-  { step: '5', label: 'Adaptive clarification' },
-  { step: '6', label: 'Editable project brief & export' },
-]
+import { useI18n } from '../i18n/useI18n'
 
 export function LandingPage() {
   useDocumentTitle('From vague requests to clear project briefs')
   const navigate = useNavigate()
   const { openSampleWorkspace, isAnalyzing } = useWorkspace()
+  const { t } = useI18n()
+
+  const capabilities = [
+    { number: '01', icon: FileSearch, title: t.landing.cap1Title, description: t.landing.cap1Body },
+    { number: '02', icon: GitBranch, title: t.landing.cap2Title, description: t.landing.cap2Body },
+    { number: '03', icon: ClipboardList, title: t.landing.cap3Title, description: t.landing.cap3Body },
+  ]
+
+  const stages = [
+    { step: '1', label: t.stages.s1 },
+    { step: '2', label: t.stages.s2 },
+    { step: '3', label: t.stages.s3 },
+    { step: '4', label: t.stages.s4 },
+    { step: '5', label: t.stages.s5 },
+    { step: '6', label: t.stages.s6 },
+  ]
 
   const handleExploreSample = async () => {
     await openSampleWorkspace()
@@ -67,14 +43,11 @@ export function LandingPage() {
       {/* Asymmetric hero split */}
       <section className="animate-subtle-rise grid items-center gap-10 py-12 md:py-16 lg:grid-cols-12 lg:gap-12 lg:py-20">
         <div className="min-w-0 lg:col-span-5">
-          <h1 className="editorial-title text-[clamp(2rem,4.4vw,3.5rem)] font-medium leading-[1.06] tracking-[-0.02em] text-ink">
-            From vague requests to clear project briefs
+          <h1 className="editorial-title break-words text-[clamp(1.65rem,4.4vw,3.5rem)] font-medium leading-[1.16] tracking-[-0.02em] text-ink [overflow-wrap:anywhere]">
+            {t.landing.heroTitle}
           </h1>
-          <p className="mt-5 max-w-[34rem] text-[16px] leading-[1.65] text-ink-secondary">
-            BriefReady helps freelancers, small engineering teams, and project managers review
-            incomplete client requests before committing to scope, deadlines, or deliverables.
-            The original text stays intact while every requirement is classified as Confirmed,
-            Unclear, or Missing.
+          <p className="mt-5 max-w-[34rem] text-[16px] leading-[1.68] text-ink-secondary">
+            {t.landing.heroBody}
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-3">
@@ -83,7 +56,7 @@ export function LandingPage() {
               onClick={() => navigate('/request')}
               className="inline-flex h-11 items-center gap-2 rounded-[8px] bg-olive px-5 text-[14px] font-medium text-surface transition-[background-color,transform] duration-150 hover:bg-olive-hover active:scale-[0.98]"
             >
-              <span>Review a project request</span>
+              <span>{t.landing.primaryCta}</span>
               <ArrowRight className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
             </button>
             <button
@@ -97,22 +70,22 @@ export function LandingPage() {
                 strokeWidth={1.75}
                 aria-hidden="true"
               />
-              <span>{isAnalyzing ? 'Opening sample...' : 'Explore a sample project'}</span>
+              <span>{isAnalyzing ? '...' : t.landing.secondaryCta}</span>
             </button>
           </div>
 
           <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-border pt-5 text-[13px] text-ink-muted">
             <span className="inline-flex items-center gap-1.5">
               <CheckCircle2 className="h-3.5 w-3.5 text-olive" strokeWidth={1.75} aria-hidden="true" />
-              No account required
+              {t.landing.trustNoAccount}
             </span>
             <span className="inline-flex items-center gap-1.5">
               <CheckCircle2 className="h-3.5 w-3.5 text-olive" strokeWidth={1.75} aria-hidden="true" />
-              Original request unchanged
+              {t.landing.trustUnchanged}
             </span>
             <span className="inline-flex items-center gap-1.5">
               <CheckCircle2 className="h-3.5 w-3.5 text-olive" strokeWidth={1.75} aria-hidden="true" />
-              AI extraction + rule fallback
+              {t.landing.trustFallback}
             </span>
           </div>
         </div>
@@ -128,25 +101,24 @@ export function LandingPage() {
           <div className="lg:col-span-4">
             <h2
               id="capabilities-heading"
-              className="editorial-title text-[28px] font-medium leading-[1.18] tracking-[-0.015em] text-ink"
+              className="editorial-title text-[28px] font-medium leading-[1.22] tracking-[-0.015em] text-ink"
             >
-              Designed for verification, not guesswork
+              {t.landing.sectionTitle}
             </h2>
             <p className="mt-3 max-w-sm text-[14px] leading-relaxed text-ink-secondary">
-              Instead of asking a chatbot to rewrite a messy email, BriefReady separates what the
-              client actually said from what remains uncertain or absent.
+              {t.landing.sectionBody}
             </p>
           </div>
 
-          <div className="grid gap-4 sm:grid-cols-2 lg:col-span-8">
-            {CAPABILITIES.map(({ number, icon: Icon, title, description }) => (
+          <div className="grid gap-4 sm:grid-cols-3 lg:col-span-8">
+            {capabilities.map(({ number, icon: Icon, title, description }, idx) => (
               <article
-                key={number}
+                key={number + idx}
                 className="flex flex-col rounded-[10px] border border-border bg-surface p-5 shadow-[var(--shadow-sheet)]"
               >
                 <div className="flex items-center justify-between">
                   <Icon className="h-4.5 w-4.5 text-olive" strokeWidth={1.75} aria-hidden="true" />
-                  <span className="tabular-nums text-[12px] text-ink-muted">{number}</span>
+                  <span className="tabular-nums text-[12px] text-ink-muted">0{idx + 1}</span>
                 </div>
                 <h3 className="mt-4 text-[15px] font-semibold text-ink">{title}</h3>
                 <p className="mt-2 text-[14px] leading-relaxed text-ink-secondary">{description}</p>
@@ -182,7 +154,7 @@ export function LandingPage() {
         </div>
 
         <ol className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {STAGES.map((stage) => (
+          {stages.map((stage) => (
             <li
               key={stage.step}
               className="flex items-start gap-3 rounded-[10px] border border-border bg-surface px-4 py-3.5"

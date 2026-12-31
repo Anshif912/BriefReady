@@ -1,0 +1,107 @@
+[
+  {
+    "id": "ML-01",
+    "label": "English e-commerce (parallel trio)",
+    "language": "en",
+    "expectedDomain": "ecommerce",
+    "rawText": "We need an online store for handmade furniture with 300 products, guest checkout, and Razorpay payments. Delivery charges depend on size. Our build budget is approximately ₹1.5 lakh. Launch in six weeks. No mobile app in phase one."
+  },
+  {
+    "id": "ML-02",
+    "label": "Hindi e-commerce (parallel trio)",
+    "language": "hi",
+    "expectedDomain": "ecommerce",
+    "rawText": "हमें हस्तनिर्मित फर्नीचर के लिए एक ऑनलाइन स्टोर चाहिए जिसमें 300 उत्पाद, गेस्ट चेकआउट और Razorpay भुगतान हो। डिलीवरी चार्ज आकार पर निर्भर करेगा। हमारा बजट लगभग ₹1.5 लाख है। छह सप्ताह में लॉन्च चाहिए।"
+  },
+  {
+    "id": "ML-03",
+    "label": "Hindi healthcare booking",
+    "language": "hi",
+    "expectedDomain": "general_software",
+    "rawText": "हमें पाँच विभागों वाले क्लिनिक के लिए अपॉइंटमेंट बुकिंग वेबसाइट चाहिए। मरीज़ बिना अकाउंट बनाए फोन नंबर से बुक करें। डॉक्टर और रिसेप्शनिस्ट डैशबोर्ड चाहिए।"
+  },
+  {
+    "id": "ML-04",
+    "label": "Hinglish restaurant booking",
+    "language": "hi-en",
+    "expectedDomain": "restaurant_booking",
+    "rawText": "Humein ek restaurant website chahiye with digital menu aur table booking form. Dine-in seating capacity 40 seats hai. Online ordering phase two mein hoga."
+  },
+  {
+    "id": "ML-05",
+    "label": "Hindi event registration",
+    "language": "hi",
+    "expectedDomain": "education_platform",
+    "rawText": "हमारे कॉलेज के लिए एक इवेंट रजिस्ट्रेशन वेबसाइट चाहिए। छात्रों का पंजीकरण शुल्क ₹100 है। भुगतान विधि अभी तय नहीं हुई है। एडमिन पार्टिसिपेंट डेटा एक्सपोर्ट कर सके।"
+  },
+  {
+    "id": "ML-06",
+    "label": "Tamil event registration (parallel trio)",
+    "language": "ta-en",
+    "expectedDomain": "education_platform",
+    "rawText": "எங்கள் கல்லூரிக்கு ஒரு event registration website வேண்டும். பதிவு கட்டணம் ₹100. Payment method இன்னும் முடிவு செய்யவில்லை. Admin participant details export பண்ணணும். தமிழ் மற்றும் English இரண்டிலும் இருக்க வேண்டும். Event February 20, 2027. QR check-in optional. 😊"
+  },
+  {
+    "id": "ML-07",
+    "label": "Tanglish inventory management",
+    "language": "ta-en",
+    "expectedDomain": "inventory_management",
+    "rawText": "Moonu warehouse-ku inventory management system venum. Stock transfer manager approval venum. Barcode scanning supplier catalogue ready illa. March 2027 pilot."
+  },
+  {
+    "id": "ML-08",
+    "label": "Multilingual portfolio request",
+    "language": "hi-en",
+    "expectedDomain": "portfolio",
+    "rawText": "Ek photographer ke liye one-page portfolio website chahiye in English and Hindi. 20 photographs gallery aur contact form. No login, database or payment."
+  },
+  {
+    "id": "ML-09",
+    "label": "Multiple unrelated financial amounts",
+    "language": "en",
+    "expectedDomain": "education_platform",
+    "rawText": "Build a college workshop portal with student signup. Registration fee ₹100 per student. Optional certificate printing costs ₹50. Payment gateway transaction fee is 2%. Monthly hosting subscription fee is ₹1,200. Delivery charge for kits is ₹80. Project budget has not been decided yet."
+  },
+  {
+    "id": "ML-10",
+    "label": "Mandatory multilingual & accessibility",
+    "language": "en",
+    "expectedDomain": "general_software",
+    "rawText": "Build a municipal citizen portal with mandatory bilingual English and Hindi support, WCAG 2.1 AA accessibility compliance, and role-based access control for clerks and supervisors."
+  },
+  {
+    "id": "ML-11",
+    "label": "Explicitly excluded features",
+    "language": "en",
+    "expectedDomain": "general_software",
+    "rawText": "Build a public library information website showing opening hours and events. Do not implement user accounts, book borrowing, payment processing, or chatbot functionality."
+  },
+  {
+    "id": "ML-12",
+    "label": "Conflicting requirements",
+    "language": "en",
+    "expectedDomain": "education_platform",
+    "rawText": "Students must access all lessons without logging in. However, every student must log in before accessing any lesson. All courses are free, yet students must pay ₹499."
+  },
+  {
+    "id": "ML-13",
+    "label": "Relative deadline without anchor",
+    "language": "en",
+    "expectedDomain": "general_software",
+    "rawText": "We need a vendor directory website completed within six weeks, ideally ASAP before our exhibition."
+  },
+  {
+    "id": "ML-14",
+    "label": "Devanagari combining marks + Tamil + emoji",
+    "language": "hi-en",
+    "expectedDomain": "general_software",
+    "rawText": "निर्माण प्रबंधन पोर्टल 🚀 — सुरक्षा और गोपनीयता अनिवार्य है। தமிழ் ஆதரவு மற்றும் ₹2.5 लाख – ₹3.0 लाख range।"
+  },
+  {
+    "id": "ML-15",
+    "label": "Clarification recalculation invariance",
+    "language": "en",
+    "expectedDomain": "ecommerce",
+    "rawText": "We need an online store for handmade wooden tables with Razorpay checkout and delivery across India. Budget is undecided."
+  }
+]

@@ -9,7 +9,7 @@
 **Round:** Final Round (Round 2 — no Round 3)  
 **Submission Deadline:** January 2, 2027, 10:00 AM IST  
 **Proposal Verified Against:** [docs/BuildWithBold.pdf](BuildWithBold.pdf) (all 12 slides read visually)  
-**Last Updated:** Stage 6B live production verification (December 31, 2026)  
+**Last Updated:** Stage 6C (`develop/v2` branch; protected `v1.0.0` at `ae1b082` — December 31, 2026)  
 **Live URLs:** [Web App](https://brief-ready-sepia-six.vercel.app/) · [Backend API](https://briefready-backend-o47a.onrender.com) · [Health](https://briefready-backend-o47a.onrender.com/api/v1/health) · [GitHub](https://github.com/Anshif912/BriefReady)
 
 ## 1. Formula Alignment Audit (Round 1 PDF vs. Stage 4 Prompt Fallbacks)
@@ -54,7 +54,19 @@
 | **Completion and reliability** | Verified live (manual team check pending) | Public HTTPS Vercel + Render + GitHub live; **`68 passed, 2 skipped`** backend tests + clean Python `3.11.7` `pip check` (`httpx==0.28.1`) + `2/2` live smoke + `24/24` Playwright E2E + live **`0` `axe-core` WCAG 2A/2AA violations across 6 routes** + **`0 px` overflow across 5 viewports** + exact-origin CORS + `0` secret/localhost leaks. Full evidence in [PRODUCTION_SMOKE_REPORT.md](qa/PRODUCTION_SMOKE_REPORT.md). | Separate-device/network team check, measure genuine idle cold start if observed, and upload updated Round 2 PDF before Jan 2, 2027 10 AM IST. |
 | **Practical value and future potential** | Strong | 7 conditional project domains + Tamil/English mixed input + 10-case eval regression suite; clear Round-1 future roadmap (collaboration, broader rules, tracker integrations). | Finalize hackathon presentation PDF before Jan 2, 2027 10 AM IST. |
 
-## 5. Explicit Non-Claims
+## 5. Stage 6C Additions (`develop/v2` Only — Not Yet Merged to `main`)
 
-- Public deployment (Vercel frontend + Render backend + public GitHub repo) is **completed and smoke-tested**; **independent separate-device human verification**, **genuine idle cold-start measurement**, and **updated Round 2 submission PDF** (Stage 7) remain pending.
+| Area | Status on `develop/v2` | Evidence |
+|---|---|---|
+| **Protected `v1.0.0` stable release + backup** | **Completed** | Tag `v1.0.0` pushed; verified bundle `C:\BriefReady-backups\briefready-v1.0.0.bundle`; [V1_STABLE_RELEASE.md](releases/V1_STABLE_RELEASE.md), [ROLLBACK_GUIDE.md](releases/ROLLBACK_GUIDE.md) |
+| **Cross-domain terminology, financial semantics & context-aware weights** | **Completed & Live-Verified** | `financial.py`, domain-scoped `infer_topic_key()`, bilingual/WCAG `w=4` & RBAC `w=5`; see [STAGE6C_LIMITATION_RESOLUTION_REPORT.md](qa/STAGE6C_LIMITATION_RESOLUTION_REPORT.md) |
+| **EN / HI / TA (+ Hinglish/Tanglish) multilingual architecture** | **Completed & Live-Verified** | Zero-dep static dictionaries (`frontend/src/i18n/`), 3 independent language settings, `POST /api/v1/translate`, Noto Sans Devanagari/Tamil fonts, verbatim source PDF appendix, visually verified 4-page EN/HI/TA A4 PDFs; see [STAGE6C_MULTILINGUAL_REPORT.md](qa/STAGE6C_MULTILINGUAL_REPORT.md) |
+| **Stage 6C Regression & E2E verification** | **Completed** | `73 passed, 2 skipped` backend pytest; `30/30` Playwright E2E across Chrome & Edge (incl. HI/TA overflow + `axe-core`); see [STAGE6C_REGRESSION_REPORT.md](qa/STAGE6C_REGRESSION_REPORT.md) |
+| **Stage 6D innovations (`VoiceTrace`, `Recommend`, `What-If Lab`, `ScopeGuard`)** | **Design only (next stage)** | Architecture plan in [INNOVATION_ARCHITECTURE_PLAN.md](INNOVATION_ARCHITECTURE_PLAN.md) |
+
+## 6. Explicit Non-Claims
+
+- Protected `v1.0.0` public deployment (Vercel frontend + Render backend + public GitHub repo) is **completed and smoke-tested**; Stage 6C runs exclusively on **`develop/v2`** and has **not** replaced the live v1.0.0 deployment.
+- **Independent separate-device human verification**, **genuine idle cold-start measurement**, **GitHub Release UI page publication** (tag `v1.0.0` is pushed; `gh` CLI not installed locally), and **updated Round 2 submission PDF** (Stage 7) remain pending.
 - RRPA and Readiness thresholds are transparent engineering heuristics, not scientifically validated predictive models or patented algorithms.
+- Cross-script lexical verification on pure Devanagari quotes (`ML-02`) conservatively flags `weak_lexical_match` for human review rather than claiming universal cross-lingual accuracy.

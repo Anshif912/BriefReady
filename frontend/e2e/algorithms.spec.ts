@@ -20,5 +20,5 @@ test('displays exact Slide-6 PRS score, blocker override, and RRPA factors', asy
   // Toggle accessible readable list alternative and inspect provenance
   await page.getByRole('button', { name: 'Readable list' }).click()
   await expect(page.getByRole('table').first()).toBeVisible()
-  await expect(page.getByText('domain rule')).toBeVisible()
+  await expect(page.getByText('Confirmed dependency').first()).toBeVisible()
 })

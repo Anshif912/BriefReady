@@ -1,6 +1,7 @@
 import { FileText, ArrowRight, FlaskConical } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
 import { useWorkspace } from '../hooks/useWorkspace'
+import { useI18n } from '../i18n/useI18n'
 
 interface WorkspaceEmptyStateProps {
   title: string
@@ -15,6 +16,7 @@ export function WorkspaceEmptyState({
 }: WorkspaceEmptyStateProps) {
   const navigate = useNavigate()
   const { openSampleWorkspace, isAnalyzing } = useWorkspace()
+  const { t } = useI18n()
 
   const handleLoadSample = async () => {
     await openSampleWorkspace()
@@ -34,7 +36,7 @@ export function WorkspaceEmptyState({
           onClick={() => navigate('/request')}
           className="inline-flex h-10 items-center gap-2 rounded-[8px] bg-olive px-4 text-[14px] font-medium text-surface transition-[background-color,transform] duration-150 hover:bg-olive-hover active:scale-[0.98]"
         >
-          <span>Review a project request</span>
+          <span>{t.landing.primaryCta}</span>
           <ArrowRight className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
         </button>
         <button
@@ -44,7 +46,7 @@ export function WorkspaceEmptyState({
           className="inline-flex h-10 items-center gap-2 rounded-[8px] border border-border-strong bg-surface px-4 text-[14px] font-medium text-ink transition-[background-color,transform] duration-150 hover:bg-sage-soft active:scale-[0.98] disabled:opacity-60"
         >
           <FlaskConical className="h-4 w-4 text-ink-secondary" strokeWidth={1.75} aria-hidden="true" />
-          <span>{isAnalyzing ? 'Loading sample...' : 'Explore sample project'}</span>
+          <span>{isAnalyzing ? '...' : t.landing.secondaryCta}</span>
         </button>
       </div>
     </section>

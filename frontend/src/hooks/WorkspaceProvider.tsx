@@ -1,5 +1,6 @@
 import { useEffect, useState, useCallback, useMemo, useRef, type ReactNode } from 'react'
 import { createSampleBakeryAnalysis, SAMPLE_PROJECT_REQUEST } from '../data/sampleBakeryProject'
+import { useI18n } from '../i18n/useI18n'
 import { AnalysisApiError, getAnalysisService } from '../services/analysisService'
 import type {
   AnalysisResult,
@@ -63,6 +64,7 @@ function writeStoredDraft(payload: {
 
 export function WorkspaceProvider({ children }: { children: ReactNode }) {
   const service = useMemo(() => getAnalysisService(), [])
+  const { inputLangHint } = useI18n()
 
   const initialOptIn = useMemo(() => readStoredOptIn(), [])
   const initialDraft = useMemo(() => (initialOptIn ? readStoredDraft() : null), [initialOptIn])
@@ -205,7 +207,14 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
     setCustomNotice(null)
 
     try {
-      const result = await service.analyzeRequest({ projectName, rawText }, controller.signal)
+      const result = await service.analyzeRequest(
+        {
+          projectName,
+          rawText,
+          inputLanguage: inputLangHint !== 'auto' ? inputLangHint : undefined,
+        },
+        controller.signal,
+      )
       setAnalysis(result)
       setIsSampleTextLoaded(result.mode === 'sample')
       setActiveRequirementId(result.requirements[0]?.id ?? null)
@@ -231,7 +240,7 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
       }
       setIsAnalyzing(false)
     }
-  }, [projectName, rawText, service])
+  }, [projectName, rawText, inputLangHint, service])
 
   const updateQuestionAnswer = useCallback((questionId: string, text: string) => {
     const updatedAt = new Date().toISOString()

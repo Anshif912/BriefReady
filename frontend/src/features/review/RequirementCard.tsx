@@ -1,6 +1,7 @@
 import { AlertTriangle, ArrowUpRight, Quote } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { StatusBadge } from '../../components/StatusBadge'
+import { useI18n } from '../../i18n/useI18n'
 import { CATEGORY_LABELS, type Requirement } from '../../types/briefready'
 
 interface RequirementCardProps {
@@ -10,6 +11,7 @@ interface RequirementCardProps {
 }
 
 export function RequirementCard({ requirement, isActive, onSelect }: RequirementCardProps) {
+  const { t } = useI18n()
   const hasEvidence = requirement.status !== 'missing' && requirement.evidence.length > 0
 
   return (
@@ -68,7 +70,7 @@ export function RequirementCard({ requirement, isActive, onSelect }: Requirement
             <div className="flex flex-wrap items-center justify-between gap-2 text-[11.5px] text-ink-muted">
               <span className="inline-flex items-center gap-1.5 font-medium text-ink-secondary">
                 <Quote className="h-3.5 w-3.5 text-olive" strokeWidth={1.75} aria-hidden="true" />
-                Supporting phrase
+                {t.review.supportingPhrase}
               </span>
               <span className="tabular-nums">
                 Offsets {requirement.evidence[0]!.startOffset}–{requirement.evidence[0]!.endOffset}
@@ -87,11 +89,11 @@ export function RequirementCard({ requirement, isActive, onSelect }: Requirement
           </div>
         ) : requirement.status === 'missing' ? (
           <div className="mt-3.5 rounded-[8px] border border-dashed border-missing-border bg-missing-bg/45 px-3.5 py-2.5 text-[12.5px] text-ink-secondary">
-            <span className="font-medium text-missing-ink">No supporting evidence in request.</span>{' '}
+            <span className="font-medium text-missing-ink">{t.review.noEvidenceMissing}</span>{' '}
             {requirement.origin === 'ai_gap'
-              ? `Flagged as an AI-identified gap (${requirement.missingRuleSource ?? 'absent from source text'}).`
+              ? `${t.review.aiGapNote} (${requirement.missingRuleSource ?? 'absent from source text'}).`
               : requirement.missingRuleSource
-                ? `Flagged by domain rule (${requirement.missingRuleSource}).`
+                ? `${t.review.domainRuleNote} (${requirement.missingRuleSource}).`
                 : 'Essential detail absent from source text.'}
           </div>
         ) : null}
@@ -100,12 +102,12 @@ export function RequirementCard({ requirement, isActive, onSelect }: Requirement
         {requirement.clarificationAnswer ? (
           <div className="mt-3 rounded-[8px] border border-confirmed-border bg-confirmed-bg/45 px-3.5 py-2.5 text-[12.5px]">
             <div className="flex flex-wrap items-center justify-between gap-2 text-[11.5px] text-confirmed-ink">
-              <span className="font-semibold">Client clarification (separate from original request)</span>
+              <span className="font-semibold">{t.review.clientClarificationTitle}</span>
               <span>
                 {requirement.clarificationAnswer.humanConfirmed &&
                 requirement.clarificationAnswer.specificEnough
-                  ? 'Verified'
-                  : 'Pending confirmation'}
+                  ? t.review.verified
+                  : t.review.pendingConfirmation}
               </span>
             </div>
             <p className="mt-1 text-ink">{requirement.clarificationAnswer.text}</p>
@@ -117,7 +119,7 @@ export function RequirementCard({ requirement, isActive, onSelect }: Requirement
           <div className="mt-3 flex flex-wrap items-center gap-1.5">
             <span className="inline-flex items-center gap-1 text-[11.5px] font-medium text-unclear-ink">
               <AlertTriangle className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
-              Ambiguous wording:
+              {t.review.ambiguousWording}
             </span>
             {requirement.ambiguityFlags.map((term) => (
               <span
@@ -131,7 +133,7 @@ export function RequirementCard({ requirement, isActive, onSelect }: Requirement
         ) : null}
 
         <p className="mt-3 text-[13px] leading-relaxed text-ink-muted">
-          <span className="font-medium text-ink-secondary">Review note: </span>
+          <span className="font-medium text-ink-secondary">{t.review.reviewNote} </span>
           {requirement.explanation}
         </p>
 
@@ -143,11 +145,11 @@ export function RequirementCard({ requirement, isActive, onSelect }: Requirement
           >
             {isActive
               ? hasEvidence
-                ? 'Highlighted in request'
-                : 'Selected (no source quote)'
+                ? t.review.highlightedState
+                : t.review.selectedNoQuote
               : hasEvidence
-                ? 'Highlight in request'
-                : 'Inspect requirement'}
+                ? t.review.highlightAction
+                : t.review.inspectAction}
           </button>
 
           {requirement.relatedQuestionId ? (
@@ -155,11 +157,11 @@ export function RequirementCard({ requirement, isActive, onSelect }: Requirement
               to={`/clarification#${requirement.relatedQuestionId}`}
               className="inline-flex items-center gap-1 text-[12.5px] font-medium text-ink-secondary hover:text-ink hover:underline hover:underline-offset-2"
             >
-              <span>Related question {requirement.relatedQuestionId}</span>
+              <span>{t.review.relatedQuestion} {requirement.relatedQuestionId}</span>
               <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
             </Link>
           ) : (
-            <span className="text-[12px] text-ink-muted">No clarification required</span>
+            <span className="text-[12px] text-ink-muted">{t.review.noQuestion}</span>
           )}
         </div>
       </div>

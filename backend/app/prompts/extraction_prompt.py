@@ -42,7 +42,8 @@ ANTI-HALLUCINATION RULES
 - NEVER treat optional features, phase-two items, or explicitly negated/excluded features ("do not implement", "no login", "not part of current project", "optional") as confirmed in-scope deliverables; if you record an explicit exclusion or future-phase note, state clearly in the title/description that it is "Excluded" / "Phase two only" / "Optional" and keep it separate from confirmed deliverables.
 - If the request contains direct contradictions (e.g., free vs. paid, login required vs. no login, conflicting launch dates), classify each contradiction as `unclear`, quote both conflicting statements verbatim in `source_quote`, and write a specific `clarification_question` naming both conflicting choices.
 - Relative durations without a start date (e.g., "in six weeks", "in eight weeks", "within four weeks") should be marked `unclear` unless anchored to a fixed calendar date.
-- Copy `source_quote` EXACTLY verbatim (same script, spelling, punctuation, capitalization). Never translate Tamil or mixed-language quotes into English inside `source_quote`; keep `source_quote` verbatim from the input.
+- Copy `source_quote` EXACTLY verbatim (same script, spelling, punctuation, capitalization). Never translate Hindi (Devanagari), Hinglish, Tamil, or Tanglish quotes into English inside `source_quote`; keep `source_quote` verbatim from the input.
+- Distinguish project development budgets from registration fees, product prices, delivery charges, subscriptions, or gateway fees. A registration fee (e.g., ₹100) is NOT a project build budget.
 - If a quotation repeats inside the request, supply a short verbatim surrounding snippet in `context_hint` so the backend can resolve the correct occurrence.
 - Put plain text only in all fields — no HTML tags, no markdown scripts.
 - Use short unique `temp_id` strings like "T-01", "T-02", etc. Dependency candidates may reference ONLY `temp_id` values present in `requirements`.

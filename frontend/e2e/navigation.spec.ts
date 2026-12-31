@@ -24,7 +24,7 @@ test('verifies full navigation, back/forward, direct route refresh, opt-in draft
 
   // Direct route navigation & browser back/forward
   await page.goto('/intelligence')
-  await expect(page.getByText('No intelligence report yet')).toBeVisible()
+  await expect(page.getByText('No intelligence view active')).toBeVisible()
   await page.goBack()
   await expect(page).toHaveURL(/\/request/)
   await page.goForward()

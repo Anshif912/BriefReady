@@ -1,5 +1,6 @@
 import { ArrowRight } from 'lucide-react'
 import { StatusBadge } from '../../components/StatusBadge'
+import { useI18n } from '../../i18n/useI18n'
 import type { Dependency, Requirement } from '../../types/briefready'
 
 interface DependencyListProps {
@@ -15,6 +16,7 @@ export function DependencyList({
   selectedId,
   onSelectNode,
 }: DependencyListProps) {
+  const { t } = useI18n()
   const reqMap = new Map(requirements.map((r) => [r.id, r]))
 
   return (
@@ -22,9 +24,9 @@ export function DependencyList({
       <table className="w-full min-w-[640px] border-collapse text-left text-[13.5px]">
         <thead>
           <tr className="border-b border-border bg-sage-soft/60 text-[12px] font-semibold text-ink-secondary">
-            <th scope="col" className="px-4 py-3">Source requirement</th>
+            <th scope="col" className="px-4 py-3">{t.intelligence.prerequisiteLabel}</th>
             <th scope="col" className="px-3 py-3">Relation</th>
-            <th scope="col" className="px-4 py-3">Affected requirement</th>
+            <th scope="col" className="px-4 py-3">{t.intelligence.dependentLabel}</th>
             <th scope="col" className="px-4 py-3">Impact note</th>
           </tr>
         </thead>
@@ -91,12 +93,14 @@ export function DependencyList({
                   <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
                     {dep.provenance ? (
                       <span className="rounded-[4px] border border-border bg-cream px-1.5 py-0.5 text-[11px] text-ink-muted">
-                        {dep.provenance.replaceAll('_', ' ')}
+                        {dep.provenance === 'inferred_candidate'
+                          ? t.intelligence.potentialDep
+                          : t.intelligence.confirmedDep}
                       </span>
                     ) : null}
                     {dep.isCritical ? (
                       <span className="text-[11.5px] font-medium text-missing-ink">
-                        Critical dependency path
+                        {t.intelligence.blockerLabel}
                       </span>
                     ) : null}
                   </div>

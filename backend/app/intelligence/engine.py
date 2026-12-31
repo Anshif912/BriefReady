@@ -12,6 +12,7 @@ from app.intelligence.domain_rules import (
     infer_topic_key,
     matches_keyword,
 )
+from app.intelligence.financial import has_project_development_budget
 from app.intelligence.importance import assess_importance
 from app.intelligence.questions import generate_prioritised_questions
 from app.intelligence.readiness import calculate_readiness
@@ -89,21 +90,37 @@ class ResolveEngine:
                 ):
                     continue
 
-                # Skip if already covered by existing requirement topic/keywords or client text
+                # Skip if already covered by existing requirement topic/keywords or client text.
+                # Financial intelligence guard: registration fees (e.g. ₹100) NEVER satisfy GEN-BUDGET!
                 already_covered = False
-                for r in working_reqs:
-                    r_topic = infer_topic_key(f"{r.title} {r.description}")
-                    if r_topic == rule.topic_key:
+                if rule.rule_id == "GEN-BUDGET":
+                    if has_project_development_budget(raw_text) or any(
+                        has_project_development_budget(
+                            f"{r.title} {r.description} {r.clarificationAnswer.text if r.clarificationAnswer else ''}"
+                        )
+                        for r in working_reqs
+                    ):
                         already_covered = True
-                        matched_rules_by_id.setdefault(r.id, rule)
-                        if rule.is_critical_gate:
-                            critical_gate_ids.add(r.id)
-                        break
+                else:
+                    for r in working_reqs:
+                        r_topic = infer_topic_key(
+                            f"{r.title} {r.description}",
+                            category=r.category,
+                            domain_id=domain_cfg.domain_id,
+                        )
+                        if r_topic == rule.topic_key:
+                            already_covered = True
+                            matched_rules_by_id.setdefault(r.id, rule)
+                            if rule.is_critical_gate:
+                                critical_gate_ids.add(r.id)
+                            break
 
                 if already_covered:
                     continue
 
-                if any(matches_keyword(combined_coverage, kw) for kw in rule.covered_keywords):
+                if rule.rule_id != "GEN-BUDGET" and any(
+                    matches_keyword(combined_coverage, kw) for kw in rule.covered_keywords
+                ):
                     continue
 
                 # Check if an existing missing item with very similar phrasing already exists
@@ -150,7 +167,11 @@ class ResolveEngine:
                     if pinned_rule.is_critical_gate:
                         critical_gate_ids.add(r.id)
                     continue
-                r_topic = infer_topic_key(f"{r.title} {r.description}", category=r.category)
+                r_topic = infer_topic_key(
+                    f"{r.title} {r.description}",
+                    category=r.category,
+                    domain_id=domain_cfg.domain_id,
+                )
                 for rule in all_rules:
                     if r_topic == rule.topic_key:
                         matched_rules_by_id.setdefault(r.id, rule)
@@ -209,6 +230,7 @@ class ResolveEngine:
                 title=r.title,
                 description=r.description,
                 category=r.category,
+                domain_id=domain_cfg.domain_id,
                 rule_weight=rule.importance_weight if rule else None,
                 rule_reason=rule.weight_reason if rule else None,
                 is_critical_gate=r.id in new_critical_gates,

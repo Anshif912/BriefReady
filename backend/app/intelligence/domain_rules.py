@@ -175,16 +175,16 @@ DOMAIN_REGISTRY: Dict[str, DomainConfig] = {
             ConditionalGapRule(
                 rule_id="ECO-FULFIL",
                 topic_key="fulfilment",
-                title="Fulfilment rules, lead times, and cancellation policy",
-                description="Order fulfilment limits (pickup slot caps, delivery areas if any, advance notice, cancellations) are unstated.",
+                title="Fulfilment, shipping zones, lead times, and cancellation policy",
+                description="Order fulfilment rules (delivery vs. pickup scope, shipping zones, lead times, returns, or cancellations) are unstated.",
                 category="operations",
                 importance_weight=5,
-                weight_reason="Critical operational rule required to prevent overbooking and clarify pickup vs. delivery scope.",
-                covered_keywords=("cancellation", "cancel", "lead time", "advance notice", "slot limit", "blackout", "delivery radius", "shipping rate", "max orders"),
-                activation_keywords=("order", "pre-order", "pickup", "delivery", "shipping", "cake", "food", "sweets", "ஆர்டர்"),
+                weight_reason="Critical operational rule governing delivery scope, lead times, and returns/cancellations.",
+                covered_keywords=("cancellation", "cancel", "lead time", "advance notice", "slot limit", "blackout", "delivery radius", "shipping rate", "shipping fee", "return policy", "max orders"),
+                activation_keywords=("order", "pre-order", "pickup", "delivery", "shipping", "cake", "food", "sweets", "furniture", "ஆர்டர்", "डिलीवरी"),
                 is_critical_gate=True,
-                question_template="What are your fulfilment rules (pickup vs. delivery), minimum advance notice, slot capacity limits, and cancellation policy?",
-                why_it_matters="Controls form validation, scheduling rules, and prevents accepting orders you cannot fulfil.",
+                question_template="What are your fulfilment rules (shipping/delivery vs. pickup), service zones, expected lead times, and return or cancellation policy?",
+                why_it_matters="Controls checkout validation, delivery fee logic, and post-order return/cancellation handling.",
                 answer_type="text",
             ),
             ConditionalGapRule(
@@ -236,7 +236,7 @@ DOMAIN_REGISTRY: Dict[str, DomainConfig] = {
         ),
         dependency_rules=(
             DomainDependencyRule("ECO-DEP-1", "payment", ("pre-order", "order form", "checkout", "order", "cart"), "blocks", "Defines checkout flow", "Payment choice determines whether online checkout, deposit, or pay-on-pickup is built."),
-            DomainDependencyRule("ECO-DEP-2", "fulfilment", ("pre-order", "order form", "pickup", "delivery", "slot"), "blocks", "Sets valid fulfilment slots", "Capacity, lead time, and pickup/delivery rules control booking validation."),
+            DomainDependencyRule("ECO-DEP-2", "fulfilment", ("pre-order", "order form", "pickup", "delivery", "shipping", "slot"), "blocks", "Sets fulfilment & delivery rules", "Delivery zones, lead times, and return/cancellation policies govern checkout validation."),
             DomainDependencyRule("ECO-DEP-3", "order_notifications", ("pre-order", "order form", "order tracking", "order intake", "admin dashboard"), "blocks", "Captures submitted orders", "Order intake channel decides where submitted orders are stored and routed."),
             DomainDependencyRule("ECO-DEP-4", "payment", ("budget", "cost", "affordable"), "impacts", "Gateway fees & build effort", "Online payment integration adds gateway fees and engineering effort."),
             DomainDependencyRule("ECO-DEP-5", "allergens", ("menu", "catalogue", "catalog", "product"), "impacts", "Adds dietary disclosure fields", "Allergen tags extend product data schema and listing UI."),
@@ -538,17 +538,47 @@ def get_domain_config(domain_id: str, *, raw_text: str = "") -> DomainConfig:
     return DOMAIN_REGISTRY["general_software"]
 
 
-def infer_topic_key(text: str, *, category: Optional[str] = None) -> Optional[str]:
+def infer_topic_key(
+    text: str,
+    *,
+    category: Optional[str] = None,
+    domain_id: Optional[str] = None,
+) -> Optional[str]:
     # Negated / explicitly excluded phrasing must not trigger authoritative topic rules
     if _NEGATED_SCOPE_RE.search(text):
         return None
+    norm_domain = (domain_id or "").strip().lower()
+    lower = text.lower()
+    # Non-budget monetary phrases (registration fee, product price) must NOT classify as 'budget'
+    is_fee_not_budget = bool(
+        re.search(
+            r"\b(registration fee|entry fee|ticket price|course fee|per course|product price|unlock every course)\b|"
+            r"पंजीकरण\s+शुल्क|பதிவு\s+கட்டணம்",
+            lower,
+        )
+    )
     for topic, keywords in TOPIC_KEYWORDS.items():
-        # Prevent "delivery timeline" (category=timeline) from matching fulfilment,
-        # and prevent "online store deliverable" from matching deadline via "launch".
         if category == "timeline" and topic == "fulfilment":
             continue
         if category == "deliverable" and topic == "deadline":
             continue
+        if topic == "budget" and is_fee_not_budget and "project budget" not in lower and "build budget" not in lower:
+            continue
+        # Domain-scoped guards preventing cross-domain terminology leakage
+        if topic == "inventory_schema" and norm_domain and norm_domain != "inventory_management":
+            if not any(matches_keyword(text, k) for k in ("sku", "barcode", "inventory", "warehouse", "stock")):
+                continue
+        if topic == "allergens" and norm_domain and norm_domain != "ecommerce":
+            continue
+        if topic in ("table_capacity", "booking_cancellation") and norm_domain and norm_domain != "restaurant_booking":
+            continue
+        if topic == "payment" and norm_domain == "general_software" and not any(
+            matches_keyword(text, k) for k in ("razorpay", "stripe", "upi", "cod", "paypal", "payment gateway", "checkout")
+        ):
+            continue
+        if topic == "mobile_platform" and norm_domain and norm_domain != "mobile_app":
+            if not any(matches_keyword(text, k) for k in ("ios", "android", "flutter", "react native", "cross-platform")):
+                continue
         if any(matches_keyword(text, kw) for kw in keywords):
             return topic
     return None

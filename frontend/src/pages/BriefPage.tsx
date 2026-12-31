@@ -1,12 +1,18 @@
-import { CheckCircle2, Edit3, Printer, RotateCcw } from 'lucide-react'
+import { useMemo, useRef, useState } from 'react'
+import { CheckCircle2, Edit3, Languages, Loader2, Printer, RotateCcw } from 'lucide-react'
 import { CopyButton } from '../components/CopyButton'
 import { ModeBanner } from '../components/ModeBanner'
 import { StatusBadge } from '../components/StatusBadge'
 import { WorkspaceEmptyState } from '../components/WorkspaceEmptyState'
 import { useWorkspace } from '../hooks/useWorkspace'
 import { useDocumentTitle } from '../hooks/useDocumentTitle'
-import type { BriefListItem } from '../types/briefready'
+import { useI18n } from '../i18n/useI18n'
+import { OUTPUT_LANGUAGE_OPTIONS, type OutputLanguage } from '../i18n/types'
+import { getAnalysisService } from '../services/analysisService'
+import type { BriefListItem, TranslateResponsePayload } from '../types/briefready'
 import { formatProjectBriefForCopy } from '../utils/briefFormatters'
+
+const NON_LATIN_SCRIPT_RE = /[\u0900-\u097F\u0B80-\u0BFF]/
 
 function ProvenanceTag({
   isConfirmed,
@@ -19,11 +25,12 @@ function ProvenanceTag({
   isUserEdited: boolean
   derivedNote?: string | null
 }) {
+  const { t } = useI18n()
   if (isUserEdited) {
     return (
       <span className="inline-flex items-center gap-1 rounded-[5px] border border-border-strong bg-sage-soft px-2 py-0.5 text-[11px] font-medium text-olive whitespace-nowrap">
         <Edit3 className="h-3 w-3" strokeWidth={1.75} aria-hidden="true" />
-        User edited
+        {t.brief.userEdited}
       </span>
     )
   }
@@ -31,7 +38,7 @@ function ProvenanceTag({
   if (derivedNote) {
     return (
       <span className="inline-flex items-center rounded-[5px] border border-unclear-border bg-unclear-bg px-2 py-0.5 text-[11px] font-medium text-unclear-ink whitespace-nowrap">
-        Calculated / inferred
+        {t.brief.calculatedInferred}
       </span>
     )
   }
@@ -40,7 +47,7 @@ function ProvenanceTag({
     return (
       <span className="inline-flex items-center gap-1 rounded-[5px] border border-confirmed-border bg-sage-soft px-2 py-0.5 text-[11px] font-medium text-confirmed-ink whitespace-nowrap">
         <CheckCircle2 className="h-3 w-3" strokeWidth={1.75} aria-hidden="true" />
-        Client clarified
+        {t.brief.clientClarified}
       </span>
     )
   }
@@ -49,14 +56,14 @@ function ProvenanceTag({
     return (
       <span className="inline-flex items-center gap-1 rounded-[5px] border border-confirmed-border bg-confirmed-bg px-2 py-0.5 text-[11px] font-medium text-confirmed-ink whitespace-nowrap">
         <CheckCircle2 className="h-3 w-3" strokeWidth={1.75} aria-hidden="true" />
-        Confirmed source
+        {t.brief.confirmedSource}
       </span>
     )
   }
 
   return (
     <span className="inline-flex items-center rounded-[5px] border border-unclear-border bg-unclear-bg px-2 py-0.5 text-[11px] font-medium text-unclear-ink whitespace-nowrap">
-      To be confirmed
+      {t.brief.toBeConfirmed}
     </span>
   )
 }
@@ -64,15 +71,17 @@ function ProvenanceTag({
 function BriefSectionList({
   title,
   items,
+  emptyLabel,
 }: {
   title: string
   items: BriefListItem[]
+  emptyLabel: string
 }) {
   return (
     <section className="border-t border-border py-6">
       <h2 className="editorial-title break-after-avoid text-[21px] font-medium text-ink">{title}</h2>
       {items.length === 0 ? (
-        <p className="mt-2.5 text-[14px] text-unclear-ink">To be confirmed</p>
+        <p className="mt-2.5 text-[14px] text-unclear-ink">{emptyLabel}</p>
       ) : (
         <ul className="mt-3 flex flex-col gap-3">
           {items.map((item) => (
@@ -108,6 +117,7 @@ function BriefSectionList({
 
 export function BriefPage() {
   useDocumentTitle('Final project brief')
+  const { t, outputLang, setOutputLang } = useI18n()
   const {
     analysis,
     answers,
@@ -118,12 +128,23 @@ export function BriefPage() {
     toggleChecklistItem,
   } = useWorkspace()
 
+  const translationCacheRef = useRef<Map<string, TranslateResponsePayload>>(new Map())
+  const [activeTranslation, setActiveTranslation] = useState<TranslateResponsePayload | null>(null)
+  const [isTranslating, setIsTranslating] = useState(false)
+  const [includeAppendixOverride, setIncludeAppendixOverride] = useState<boolean | null>(null)
+
+  const hasNonLatinInput = useMemo(
+    () => Boolean(analysis && NON_LATIN_SCRIPT_RE.test(analysis.projectRequest.rawText)),
+    [analysis],
+  )
+  const includeOriginalAppendix = includeAppendixOverride ?? hasNonLatinInput
+
   if (!analysis) {
     return (
       <div className="mx-auto max-w-[1440px] px-4 py-14 sm:px-6 lg:px-8">
         <WorkspaceEmptyState
-          title="No project brief generated yet"
-          description="Load the Briar & Crumb Bakery demonstration request to inspect an editable, source-grounded project brief and print-to-PDF layout."
+          title={t.brief.emptyTitle}
+          description={t.brief.emptyBody}
           targetRouteAfterSample="/brief"
         />
       </div>
@@ -132,9 +153,75 @@ export function BriefPage() {
 
   const { brief, questions } = analysis
 
-  const currentTitle = briefEdits.projectTitle ?? brief.projectTitle
-  const currentOverview = briefEdits.overview ?? brief.overview.value
-  const currentTimeline = briefEdits.timeline ?? brief.timeline.value
+  const reqTranslationMap = new Map(
+    (activeTranslation?.requirements ?? []).map((r) => [r.id, r]),
+  )
+  const qTranslationMap = new Map(
+    (activeTranslation?.questions ?? []).map((q) => [q.id, q]),
+  )
+  const exclTranslationMap = new Map(
+    (activeTranslation?.excludedItems ?? []).map((e) => [e.id, e]),
+  )
+
+  const mapTranslatedItems = (items: BriefListItem[]): BriefListItem[] => {
+    if (!activeTranslation) return items
+    return items.map((item) => {
+      const tr = item.sourceRequirementIds
+        .map((id) => reqTranslationMap.get(id))
+        .find(Boolean)
+      if (!tr) return item
+      return {
+        ...item,
+        label: tr.title,
+        detail: item.isConfirmed && !item.isClarified ? tr.description : item.detail,
+      }
+    })
+  }
+
+  const handleTranslateBrief = async () => {
+    const cacheKey = `${analysis.analysisId}:${outputLang}:${analysis.readiness.score ?? 'na'}:${brief.projectTitle}`
+    const cached = translationCacheRef.current.get(cacheKey)
+    if (cached) {
+      setActiveTranslation(cached)
+      return
+    }
+    setIsTranslating(true)
+    try {
+      const payload = {
+        targetLanguage: outputLang,
+        projectTitle: briefEdits.projectTitle ?? brief.projectTitle,
+        overview: briefEdits.overview ?? brief.overview.value,
+        timeline: briefEdits.timeline ?? brief.timeline.value,
+        requirements: analysis.requirements.slice(0, 45).map((r) => ({
+          id: r.id,
+          title: r.title,
+          description: r.description,
+          explanation: r.explanation,
+        })),
+        questions: analysis.questions.slice(0, 35).map((q) => ({
+          id: q.id,
+          question: q.question,
+          whyItMatters: q.whyItMatters,
+        })),
+        excludedItems: (brief.excludedScope ?? []).slice(0, 20).map((e) => ({
+          id: e.id,
+          label: e.label,
+          detail: e.detail,
+        })),
+      }
+      const res = await getAnalysisService().translateBrief(payload)
+      if (!res.isFallback) {
+        translationCacheRef.current.set(cacheKey, res)
+      }
+      setActiveTranslation(res)
+    } finally {
+      setIsTranslating(false)
+    }
+  }
+
+  const currentTitle = briefEdits.projectTitle ?? activeTranslation?.projectTitle ?? brief.projectTitle
+  const currentOverview = briefEdits.overview ?? activeTranslation?.overview ?? brief.overview.value
+  const currentTimeline = briefEdits.timeline ?? activeTranslation?.timeline ?? brief.timeline.value
 
   const titleEdited = briefEdits.projectTitle !== undefined && briefEdits.projectTitle !== brief.projectTitle
   const overviewEdited = briefEdits.overview !== undefined && briefEdits.overview !== brief.overview.defaultValue
@@ -162,27 +249,94 @@ export function BriefPage() {
     <div className="mx-auto max-w-[1040px] px-4 py-6 print:p-0 sm:px-6 lg:px-8 lg:py-8">
       <div className="no-print mb-5 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h1 className="editorial-title text-[clamp(1.75rem,2.6vw,2.15rem)] font-medium leading-[1.15] tracking-[-0.015em] text-ink">
-            Final project brief
+          <h1 className="editorial-title text-[clamp(1.75rem,2.6vw,2.15rem)] font-medium leading-[1.2] tracking-[-0.015em] text-ink">
+            {t.brief.title}
           </h1>
           <p className="mt-1.5 text-[14px] text-ink-secondary">
-            Only confirmed requirements enter scope. Unresolved fields stay marked &ldquo;To be
-            confirmed&rdquo;, and your manual edits are visually separated from verified sources.
+            {t.brief.subtitle}
           </p>
         </div>
 
         <div className="flex shrink-0 flex-wrap items-center gap-2.5">
-          <CopyButton text={fullBriefText} label="Copy brief" size="md" />
+          <CopyButton text={fullBriefText} label={t.brief.copyBrief} size="md" />
           <button
             type="button"
             onClick={() => window.print()}
             className="inline-flex h-9 items-center gap-2 rounded-[8px] bg-olive px-4 text-[13px] font-medium text-surface transition-[background-color,transform] duration-150 hover:bg-olive-hover active:scale-[0.98]"
           >
             <Printer className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
-            <span>Print / Save PDF</span>
+            <span>{t.brief.printPdf}</span>
           </button>
         </div>
       </div>
+
+      {/* Brief Output Language & Original Appendix Controls */}
+      <div className="no-print mb-4 flex flex-wrap items-center justify-between gap-3 rounded-[10px] border border-border bg-surface px-4 py-3 text-[13px]">
+        <div className="flex flex-wrap items-center gap-2.5">
+          <Languages className="h-4 w-4 text-olive" strokeWidth={1.75} aria-hidden="true" />
+          <label htmlFor="brief-output-lang" className="font-medium text-ink">
+            {t.brief.outputLangLabel}
+          </label>
+          <select
+            id="brief-output-lang"
+            value={outputLang}
+            onChange={(e) => {
+              setOutputLang(e.target.value as OutputLanguage)
+              setActiveTranslation(null)
+            }}
+            className="h-8 rounded-[7px] border border-border-strong bg-cream px-2.5 text-[12.5px] font-medium text-ink focus:border-olive"
+          >
+            {OUTPUT_LANGUAGE_OPTIONS.map((opt) => (
+              <option key={opt.code} value={opt.code}>
+                {opt.label}
+              </option>
+            ))}
+          </select>
+          <button
+            type="button"
+            onClick={handleTranslateBrief}
+            disabled={isTranslating}
+            className="inline-flex h-8 items-center gap-1.5 rounded-[7px] border border-border-strong bg-surface px-3 text-[12.5px] font-medium text-ink hover:bg-sage-soft disabled:opacity-60"
+          >
+            {isTranslating ? (
+              <Loader2 className="h-3.5 w-3.5 animate-spin" strokeWidth={1.75} aria-hidden="true" />
+            ) : null}
+            <span>{isTranslating ? t.brief.translatingBtn : t.brief.translateBtn}</span>
+          </button>
+          {activeTranslation ? (
+            <button
+              type="button"
+              onClick={() => setActiveTranslation(null)}
+              className="h-8 rounded-[7px] px-2.5 text-[12.5px] font-medium text-olive hover:underline"
+            >
+              {t.brief.originalEnglishBtn}
+            </button>
+          ) : null}
+        </div>
+
+        <label className="inline-flex cursor-pointer items-center gap-2 text-[12.5px] text-ink-secondary">
+          <input
+            type="checkbox"
+            checked={includeOriginalAppendix}
+            onChange={(e) => setIncludeAppendixOverride(e.target.checked)}
+            className="h-3.5 w-3.5 accent-[#3D4B2D]"
+          />
+          <span>{t.brief.includeAppendixLabel}</span>
+        </label>
+      </div>
+
+      {activeTranslation?.notice ? (
+        <div
+          role="status"
+          className={`no-print mb-4 rounded-[8px] border px-4 py-2.5 text-[12.5px] ${
+            activeTranslation.isFallback
+              ? 'border-unclear-border bg-unclear-bg text-unclear-ink'
+              : 'border-confirmed-border bg-confirmed-bg text-confirmed-ink'
+          }`}
+        >
+          <strong>{t.brief.translationNoticePrefix}</strong> {activeTranslation.notice}
+        </div>
+      ) : null}
 
       <div className="no-print mb-5">
         <ModeBanner
@@ -199,19 +353,19 @@ export function BriefPage() {
         {/* Document header */}
         <header className="border-b border-border pb-6">
           <div className="flex flex-wrap items-center justify-between gap-2 text-[12px] text-ink-muted">
-            <span>BriefReady Project Specification Folio</span>
+            <span>{t.brief.folioHeader}</span>
             <span>
               {analysis.mode === 'sample'
-                ? 'Sample demonstration'
+                ? t.status.modeSample
                 : analysis.mode === 'rule_based'
-                  ? 'Limited rule-based analysis'
-                  : 'AI-assisted analysis'}
+                  ? t.status.modeRule
+                  : t.status.modeAi}
             </span>
           </div>
 
           <div className="mt-4">
             <label htmlFor="brief-title-input" className="no-print mb-1 block text-[12px] font-medium text-ink-muted">
-              Document title
+              {t.brief.docTitleLabel}
             </label>
             <textarea
               id="brief-title-input"
@@ -242,7 +396,7 @@ export function BriefPage() {
         {/* Editable Project Overview */}
         <section className="print-avoid-break py-6">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 className="editorial-title text-[21px] font-medium text-ink">Project overview</h2>
+            <h2 className="editorial-title text-[21px] font-medium text-ink">{t.brief.overviewHeading}</h2>
             <div className="flex items-center gap-2">
               <span className="tabular-nums text-[11.5px] text-ink-muted">
                 {brief.overview.sourceRequirementIds.join(', ')}
@@ -278,7 +432,7 @@ export function BriefPage() {
                 className="inline-flex items-center gap-1 font-medium text-olive hover:underline"
               >
                 <RotateCcw className="h-3 w-3" strokeWidth={1.75} aria-hidden="true" />
-                Reset to source
+                {t.brief.resetToSource}
               </button>
             </div>
           ) : null}
@@ -288,31 +442,36 @@ export function BriefPage() {
         {brief.objectives && brief.objectives.length > 0 ? (
           <section className="print-avoid-break border-t border-border py-5">
             <h2 className="editorial-title text-[21px] font-medium text-ink">
-              Project objectives
+              {t.brief.objectivesHeading}
             </h2>
             <ul className="mt-2.5 list-disc space-y-1.5 pl-5 text-[14px] leading-relaxed text-ink-secondary">
-              {brief.objectives.map((obj) => (
+              {brief.objectives.map((obj) => {
+                const trObj = obj.sourceRequirementIds
+                  .map((id) => reqTranslationMap.get(id))
+                  .find(Boolean)
+                return (
                 <li key={obj.id}>
-                  <span className="font-medium text-ink">{obj.label}</span>
+                  <span className="font-medium text-ink">{trObj?.title ?? obj.label}</span>
                   {obj.sourceRequirementIds.length > 0 ? (
                     <span className="ml-2 tabular-nums text-[11.5px] text-ink-muted">
                       ({obj.sourceRequirementIds.join(', ')})
                     </span>
                   ) : null}
                 </li>
-              ))}
+                )
+              })}
             </ul>
           </section>
         ) : null}
-        <BriefSectionList title="Confirmed scope" items={brief.confirmedScope} />
-        <BriefSectionList title="Deliverables" items={brief.deliverables} />
-        <BriefSectionList title="Functional requirements" items={brief.functionalRequirements} />
-        <BriefSectionList title="Constraints" items={brief.constraints} />
+        <BriefSectionList title={t.brief.confirmedScope} items={mapTranslatedItems(brief.confirmedScope)} emptyLabel={t.brief.toBeConfirmed} />
+        <BriefSectionList title={t.brief.deliverables} items={mapTranslatedItems(brief.deliverables)} emptyLabel={t.brief.toBeConfirmed} />
+        <BriefSectionList title={t.brief.functionalReqs} items={mapTranslatedItems(brief.functionalRequirements)} emptyLabel={t.brief.toBeConfirmed} />
+        <BriefSectionList title={t.brief.constraints} items={mapTranslatedItems(brief.constraints)} emptyLabel={t.brief.toBeConfirmed} />
 
         {/* Editable Timeline */}
         <section className="print-avoid-break border-t border-border py-6">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 className="editorial-title text-[21px] font-medium text-ink">Timeline</h2>
+            <h2 className="editorial-title text-[21px] font-medium text-ink">{t.brief.timeline}</h2>
             <div className="flex items-center gap-2">
               <span className="tabular-nums text-[11.5px] text-ink-muted">
                 {brief.timeline.sourceRequirementIds.join(', ')}
@@ -354,26 +513,28 @@ export function BriefPage() {
           ) : null}
         </section>
 
-        <BriefSectionList title="Responsibilities" items={brief.responsibilities} />
-        <BriefSectionList title="Unresolved details" items={brief.unresolvedDetails} />
+        <BriefSectionList title={t.brief.responsibilities} items={mapTranslatedItems(brief.responsibilities)} emptyLabel={t.brief.toBeConfirmed} />
+        <BriefSectionList title={t.brief.unresolvedDetails} items={mapTranslatedItems(brief.unresolvedDetails)} emptyLabel={t.brief.toBeConfirmed} />
 
         {/* Explicitly excluded & future-phase items (preserved across recalculations, outside PRS) */}
         {brief.excludedScope && brief.excludedScope.length > 0 ? (
           <section className="border-t border-border py-6">
             <h2 className="editorial-title break-after-avoid text-[21px] font-medium text-ink">
-              Out of scope &amp; excluded items
+              {t.brief.excludedHeading}
             </h2>
             <p className="mt-1 text-[12.5px] text-ink-muted">
-              Preserved strictly for clarity. These items are excluded from confirmed deliverables and the Project Readiness Score.
+              {t.brief.excludedNote}
             </p>
             <ul className="mt-3 flex flex-col gap-2.5">
-              {brief.excludedScope.map((item) => (
+              {brief.excludedScope.map((item) => {
+                const trExcl = exclTranslationMap.get(item.id)
+                return (
                 <li
                   key={item.id}
                   className="print-avoid-break rounded-[8px] border border-dashed border-border-strong bg-cream/35 px-4 py-3"
                 >
                   <div className="flex flex-wrap items-start justify-between gap-2">
-                    <p className="text-[14px] font-semibold text-ink">{item.label}</p>
+                    <p className="text-[14px] font-semibold text-ink">{trExcl?.label ?? item.label}</p>
                     <div className="flex items-center gap-1.5">
                       {item.sourceRequirementIds.length > 0 ? (
                         <span className="tabular-nums text-[11.5px] text-ink-muted">
@@ -381,15 +542,16 @@ export function BriefPage() {
                         </span>
                       ) : null}
                       <span className="rounded-[5px] border border-border-strong bg-surface px-2 py-0.5 text-[11px] font-medium text-ink-secondary whitespace-nowrap">
-                        Excluded / Optional
+                        {t.brief.excludedBadge}
                       </span>
                     </div>
                   </div>
                   <p className="mt-1 text-[13.5px] leading-relaxed text-ink-secondary">
-                    {item.detail}
+                    {trExcl?.detail ?? item.detail}
                   </p>
                 </li>
-              ))}
+                )
+              })}
             </ul>
           </section>
         ) : null}
@@ -398,7 +560,7 @@ export function BriefPage() {
         <section className="border-t border-border py-6 print:py-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 className="editorial-title break-after-avoid text-[21px] font-medium text-ink">
-              Deliverables checklist
+              {t.brief.checklistHeading}
             </h2>
             <span className="tabular-nums text-[12.5px] text-ink-muted">
               {completedChecklistCount} of {brief.deliverablesChecklist.length} checked
@@ -408,6 +570,7 @@ export function BriefPage() {
           <ul className="mt-4 divide-y divide-border rounded-[10px] border border-border bg-surface">
             {brief.deliverablesChecklist.map((item) => {
               const checked = checklistState[item.id] ?? item.completed
+              const trItem = reqTranslationMap.get(item.requirementId)
               return (
                 <li key={item.id} className="flex items-start justify-between gap-3 px-4 py-3">
                   <label className="flex min-w-0 cursor-pointer items-start gap-3 text-[13.5px] text-ink">
@@ -418,7 +581,7 @@ export function BriefPage() {
                       className="mt-0.5 h-4 w-4 shrink-0 accent-[#3D4B2D]"
                     />
                     <span className={checked ? 'line-through text-ink-muted' : 'text-ink'}>
-                      {item.label}
+                      {trItem?.title ?? item.label}
                       <span className="ml-2 tabular-nums text-[11.5px] text-ink-muted">
                         ({item.requirementId})
                       </span>
@@ -434,11 +597,11 @@ export function BriefPage() {
         {/* Remaining clarification questions */}
         <section className="border-t border-border pt-6 print:pt-4">
           <h2 className="editorial-title break-after-avoid text-[21px] font-medium text-ink">
-            Remaining client clarification questions
+            {t.brief.remainingQuestionsHeading}
           </h2>
           {remainingQuestions.length === 0 ? (
             <p className="mt-2.5 text-[14px] text-confirmed-ink">
-              All sample clarification questions currently have draft answers or resolved markers.
+              {t.clarification.noRemaining}
             </p>
           ) : (
             <ol className="mt-3 flex flex-col gap-2.5">
@@ -449,12 +612,24 @@ export function BriefPage() {
                 >
                   <span className="tabular-nums font-semibold text-olive">{q.id}</span>
                   <span className="mx-2 text-ink-muted">·</span>
-                  <span className="text-ink">{q.question}</span>
+                  <span className="text-ink">{qTranslationMap.get(q.id)?.question ?? q.question}</span>
                 </li>
               ))}
             </ol>
           )}
         </section>
+
+        {/* Verbatim original client request appendix (default ON for Hindi/Tamil/mixed requests) */}
+        {includeOriginalAppendix ? (
+          <section className="border-t border-border pt-6 print:pt-4">
+            <h2 className="editorial-title break-after-avoid text-[21px] font-medium text-ink">
+              {t.brief.originalAppendixHeading}
+            </h2>
+            <p className="mt-2 whitespace-pre-wrap break-words rounded-[8px] border border-border bg-cream/40 p-4 text-[13.5px] leading-[1.78] text-ink">
+              {analysis.projectRequest.rawText}
+            </p>
+          </section>
+        ) : null}
       </article>
     </div>
   )

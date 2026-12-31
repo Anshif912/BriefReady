@@ -2,7 +2,9 @@ import { useState, type ReactNode } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { Menu, X } from 'lucide-react'
 import { BriefReadyLogo } from './BriefReadyLogo'
+import { LanguageSelector } from './LanguageSelector'
 import { useWorkspace } from '../hooks/useWorkspace'
+import { useI18n } from '../i18n/useI18n'
 import { AnalysisModeBadge } from './StatusBadge'
 
 interface StageStep {
@@ -36,7 +38,16 @@ const WORKFLOW_STAGES: StageStep[] = [
 export function AppLayout({ children }: { children: ReactNode }) {
   const { pathname } = useLocation()
   const { analysis, hasSavedDraft } = useWorkspace()
+  const { t } = useI18n()
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+
+  const navLabels: Record<string, string> = {
+    '/request': t.nav.request,
+    '/review': t.nav.review,
+    '/intelligence': t.nav.resolve,
+    '/clarification': t.nav.clarify,
+    '/brief': t.nav.brief,
+  }
 
   const isLanding = pathname === '/'
   const activeStageIndex = WORKFLOW_STAGES.findIndex((s) => s.matchPaths.includes(pathname))
@@ -44,7 +55,7 @@ export function AppLayout({ children }: { children: ReactNode }) {
   return (
     <div className="flex min-h-screen flex-col bg-cream text-ink">
       <a href="#main-content" className="skip-link">
-        Skip to main content
+        {t.app.skipToMain}
       </a>
 
       <header className="no-print sticky top-0 z-40 border-b border-border bg-cream/95 backdrop-blur-sm">
@@ -67,50 +78,54 @@ export function AppLayout({ children }: { children: ReactNode }) {
                       : 'text-ink-secondary hover:bg-sage-soft/60 hover:text-ink'
                   }`}
                 >
-                  <span>{stage.label}</span>
+                  <span>{navLabels[stage.to] ?? stage.label}</span>
                 </NavLink>
               )
             })}
           </nav>
 
-          <div className="hidden items-center gap-3 lg:flex">
+          <div className="hidden items-center gap-2.5 lg:flex">
             {analysis && !isLanding ? (
               <span className="hidden xl:inline-flex">
                 <AnalysisModeBadge mode={analysis.mode} />
               </span>
             ) : null}
+            <LanguageSelector />
             {isLanding ? (
               <Link
                 to="/request"
                 className="inline-flex h-9 shrink-0 items-center whitespace-nowrap rounded-[8px] bg-olive px-4 text-[14px] font-medium text-surface transition-[background-color,transform] duration-150 hover:bg-olive-hover active:scale-[0.98]"
               >
-                Review a request
+                {t.nav.reviewRequestCta}
               </Link>
             ) : (
               <Link
                 to="/request"
                 className="inline-flex h-9 shrink-0 items-center whitespace-nowrap rounded-[8px] border border-border-strong bg-surface px-3.5 text-[13px] font-medium text-ink transition-colors duration-150 hover:bg-sage-soft"
               >
-                {hasSavedDraft ? 'Request (draft saved)' : 'Edit request'}
+                {hasSavedDraft ? t.nav.draftSavedCta : t.nav.editRequestCta}
               </Link>
             )}
           </div>
 
-          {/* Mobile & tablet menu toggle */}
-          <button
-            type="button"
-            onClick={() => setMobileMenuOpen((prev) => !prev)}
-            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[8px] border border-border-strong bg-surface text-ink lg:hidden"
-            aria-expanded={mobileMenuOpen}
-            aria-controls="mobile-nav-panel"
-            aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-          >
-            {mobileMenuOpen ? (
-              <X className="h-4.5 w-4.5" strokeWidth={1.75} aria-hidden="true" />
-            ) : (
-              <Menu className="h-4.5 w-4.5" strokeWidth={1.75} aria-hidden="true" />
-            )}
-          </button>
+          {/* Mobile & tablet language + menu toggle */}
+          <div className="flex shrink-0 items-center gap-2 lg:hidden">
+            <LanguageSelector compact />
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen((prev) => !prev)}
+              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[8px] border border-border-strong bg-surface text-ink"
+              aria-expanded={mobileMenuOpen}
+              aria-controls="mobile-nav-panel"
+              aria-label={mobileMenuOpen ? t.app.closeMenu : t.app.openMenu}
+            >
+              {mobileMenuOpen ? (
+                <X className="h-4.5 w-4.5" strokeWidth={1.75} aria-hidden="true" />
+              ) : (
+                <Menu className="h-4.5 w-4.5" strokeWidth={1.75} aria-hidden="true" />
+              )}
+            </button>
+          </div>
         </div>
 
         {/* Six-stage contextual indicator strip inside workspace views */}
@@ -122,12 +137,12 @@ export function AppLayout({ children }: { children: ReactNode }) {
                 className="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-[12px]"
               >
                 {[
-                  { id: 1, label: 'Submit request', active: pathname === '/request' },
-                  { id: 2, label: 'Extract', active: pathname === '/request' && Boolean(analysis) },
-                  { id: 3, label: 'Verify evidence', active: pathname === '/review' },
-                  { id: 4, label: 'Resolve engine', active: pathname === '/intelligence' },
-                  { id: 5, label: 'Clarify', active: pathname === '/clarification' },
-                  { id: 6, label: 'Project brief', active: pathname === '/brief' },
+                  { id: 1, label: t.stages.s1, active: pathname === '/request' },
+                  { id: 2, label: t.stages.s2, active: pathname === '/request' && Boolean(analysis) },
+                  { id: 3, label: t.stages.s3, active: pathname === '/review' },
+                  { id: 4, label: t.stages.s4, active: pathname === '/intelligence' },
+                  { id: 5, label: t.stages.s5, active: pathname === '/clarification' },
+                  { id: 6, label: t.stages.s6, active: pathname === '/brief' },
                 ].map((step, idx, arr) => {
                   const stageReached =
                     (step.id === 1 && true) ||
@@ -184,7 +199,7 @@ export function AppLayout({ children }: { children: ReactNode }) {
                   }`
                 }
               >
-                Overview
+                {t.app.overviewNav}
               </NavLink>
               {WORKFLOW_STAGES.map((stage) => (
                 <NavLink
@@ -198,7 +213,7 @@ export function AppLayout({ children }: { children: ReactNode }) {
                   }
                 >
                   <span className="tabular-nums text-[12px] text-ink-muted">{stage.number}</span>
-                  <span>{stage.label}</span>
+                  <span>{navLabels[stage.to] ?? stage.label}</span>
                 </NavLink>
               ))}
               {analysis ? (
@@ -219,12 +234,12 @@ export function AppLayout({ children }: { children: ReactNode }) {
         <div className="mx-auto flex max-w-[1440px] flex-col gap-3 px-4 py-6 text-[13px] text-ink-muted lg:flex-row lg:items-center lg:justify-between lg:px-8">
           <div className="flex flex-wrap items-baseline gap-x-5 gap-y-1">
             <span className="editorial-title text-[16px] font-medium text-ink">BriefReady</span>
-            <span>From vague requests to clear project briefs</span>
+            <span>{t.app.tagline}</span>
             <span>Team Supreme Quads</span>
           </div>
           <div className="flex flex-wrap items-baseline gap-x-5 gap-y-1">
-            <span>Project requirement intelligence</span>
-            <span>No login required</span>
+            <span>{t.app.intelligenceLabel}</span>
+            <span>{t.app.noLogin}</span>
             <span>Schema v1.2.0</span>
           </div>
         </div>

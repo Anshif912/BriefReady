@@ -1,4 +1,5 @@
 import { CheckCircle2, FlaskConical, ShieldAlert } from 'lucide-react'
+import { useI18n } from '../i18n/useI18n'
 import type { AIProvider, AnalysisMetadata, AnalysisMode } from '../types/briefready'
 
 interface ModeBannerProps {
@@ -25,6 +26,7 @@ export function ModeBanner({
   degradedMessage,
   compact = false,
 }: ModeBannerProps) {
+  const { t } = useI18n()
   const padClass = compact ? 'px-3.5 py-2.5 text-[13px]' : 'px-4 py-3 text-[13px]'
 
   if (degraded || mode === 'rule_based') {
@@ -39,7 +41,7 @@ export function ModeBanner({
           aria-hidden="true"
         />
         <div className="min-w-0 leading-relaxed">
-          <span className="font-semibold text-unclear-ink">Limited rule-based analysis</span>
+          <span className="font-semibold text-unclear-ink">{t.status.modeRule}</span>
           <span className="text-ink-secondary">
             {' — '}
             {degradedMessage ??
@@ -69,7 +71,7 @@ export function ModeBanner({
           aria-hidden="true"
         />
         <div className="min-w-0 leading-relaxed">
-          <span className="font-semibold text-ink">Sample demonstration data</span>
+          <span className="font-semibold text-ink">{t.status.modeSample}</span>
           <span className="text-ink-secondary">
             {' — '}
             Showing the pre-authored Briar &amp; Crumb Bakery case study. Submit any project
@@ -91,7 +93,7 @@ export function ModeBanner({
         aria-hidden="true"
       />
       <div className="min-w-0 leading-relaxed">
-        <span className="font-semibold text-confirmed-ink">Live AI analysis</span>
+        <span className="font-semibold text-confirmed-ink">{t.status.modeAi}</span>
         <span className="text-ink-secondary">
           {' — '}
           Extracted via {provider ? PROVIDER_DISPLAY[provider] : 'configured AI provider'}

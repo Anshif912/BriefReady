@@ -2,6 +2,7 @@ import { Suspense, lazy } from 'react'
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import { AppLayout } from './components/AppLayout'
 import { WorkspaceProvider } from './hooks/WorkspaceProvider'
+import { I18nProvider } from './i18n/I18nProvider'
 import { LandingPage } from './pages/LandingPage'
 
 // Route-based code splitting keeps heavy dependencies (e.g. React Flow on /intelligence)
@@ -37,21 +38,23 @@ function RouteLoadingFallback() {
 export function App() {
   return (
     <BrowserRouter>
-      <WorkspaceProvider>
-        <AppLayout>
-          <Suspense fallback={<RouteLoadingFallback />}>
-            <Routes>
-              <Route path="/" element={<LandingPage />} />
-              <Route path="/request" element={<RequestPage />} />
-              <Route path="/review" element={<ReviewPage />} />
-              <Route path="/intelligence" element={<IntelligencePage />} />
-              <Route path="/clarification" element={<ClarificationPage />} />
-              <Route path="/brief" element={<BriefPage />} />
-              <Route path="*" element={<Navigate to="/" replace />} />
-            </Routes>
-          </Suspense>
-        </AppLayout>
-      </WorkspaceProvider>
+      <I18nProvider>
+        <WorkspaceProvider>
+          <AppLayout>
+            <Suspense fallback={<RouteLoadingFallback />}>
+              <Routes>
+                <Route path="/" element={<LandingPage />} />
+                <Route path="/request" element={<RequestPage />} />
+                <Route path="/review" element={<ReviewPage />} />
+                <Route path="/intelligence" element={<IntelligencePage />} />
+                <Route path="/clarification" element={<ClarificationPage />} />
+                <Route path="/brief" element={<BriefPage />} />
+                <Route path="*" element={<Navigate to="/" replace />} />
+              </Routes>
+            </Suspense>
+          </AppLayout>
+        </WorkspaceProvider>
+      </I18nProvider>
     </BrowserRouter>
   )
 }

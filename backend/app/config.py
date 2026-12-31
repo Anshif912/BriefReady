@@ -33,6 +33,14 @@ class Settings(BaseSettings):
     groq_api_key: SecretStr = Field(default=SecretStr(""))
     groq_model: str = "openai/gpt-oss-20b"
 
+    # Optional Task-Specific AI Gateway Credentials (Stage 6C — never rotate accounts)
+    gemini_translation_api_key: SecretStr = Field(default=SecretStr(""))
+    gemini_translation_model: str = ""
+    groq_stt_api_key: SecretStr = Field(default=SecretStr(""))
+    groq_stt_model: str = ""
+    groq_recommendation_api_key: SecretStr = Field(default=SecretStr(""))
+    groq_recommendation_model: str = ""
+
     # Reliability, timeouts, retries & quota management
     ai_request_timeout_seconds: float = Field(default=18.0, ge=1.0, le=120.0)
     ai_total_timeout_seconds: float = Field(default=35.0, ge=2.0, le=180.0)
@@ -68,6 +76,10 @@ class Settings(BaseSettings):
         return self.groq_api_key.get_secret_value().strip()
 
     @property
+    def gemini_translation_key_value(self) -> str:
+        return self.gemini_translation_api_key.get_secret_value().strip()
+
+    @property
     def has_gemini_key(self) -> bool:
         return bool(self.gemini_key_value)
 
@@ -77,7 +89,17 @@ class Settings(BaseSettings):
 
     def secret_values(self) -> List[str]:
         """Return non-empty secret strings solely for redaction guards."""
-        return [val for val in (self.gemini_key_value, self.groq_key_value) if val]
+        return [
+            val
+            for val in (
+                self.gemini_key_value,
+                self.groq_key_value,
+                self.gemini_translation_key_value,
+                self.groq_stt_api_key.get_secret_value().strip(),
+                self.groq_recommendation_api_key.get_secret_value().strip(),
+            )
+            if val
+        ]
 
 
 @lru_cache

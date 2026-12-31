@@ -295,6 +295,50 @@ export interface AnalysisResult {
 export interface AnalyzeRequestInput {
   projectName: string
   rawText: string
+  inputLanguage?: string
+}
+
+export interface TranslatableReq {
+  id: string
+  title: string
+  description: string
+  explanation: string
+}
+
+export interface TranslatableQuestion {
+  id: string
+  question: string
+  whyItMatters: string
+}
+
+export interface TranslatableSimpleItem {
+  id: string
+  label: string
+  detail: string
+}
+
+export interface TranslateRequestPayload {
+  targetLanguage: 'en' | 'hi' | 'ta'
+  projectTitle: string
+  overview: string
+  timeline: string
+  requirements: TranslatableReq[]
+  questions: TranslatableQuestion[]
+  excludedItems: TranslatableSimpleItem[]
+}
+
+export interface TranslateResponsePayload {
+  targetLanguage: 'en' | 'hi' | 'ta'
+  provider: string
+  modelUsed: string | null
+  isFallback: boolean
+  notice: string | null
+  projectTitle: string
+  overview: string
+  timeline: string
+  requirements: TranslatableReq[]
+  questions: TranslatableQuestion[]
+  excludedItems: TranslatableSimpleItem[]
 }
 
 export interface SavedDraft {
