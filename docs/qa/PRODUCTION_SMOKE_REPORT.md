@@ -1,7 +1,7 @@
 # BriefReady — Stage 6B Live Production Smoke Report
 
 **Date:** December 31, 2026  
-**Deployed Commit:** `300e250` (`fix: resolve production HTTPX dependency conflict`)  
+**Deployed Commit:** `9e34a63` *(fixes post-audit recalc invariance, `Client clarified` badge & blank PDF page 6; earlier initial prod check ran on `300e250`)*  
 **Frontend:** https://brief-ready-sepia-six.vercel.app/  
 **Backend:** https://briefready-backend-o47a.onrender.com  
 **Health:** https://briefready-backend-o47a.onrender.com/api/v1/health  
@@ -45,7 +45,8 @@
 - **Scenario C:** Verbatim Tamil highlight `"Payment method இன்னும் முடிவு செய்யவில்லை."` (offsets `141–183`) verified; `😊` emoji did not corrupt UTF-16 offsets; `R-10 Hosting` marked `ai_gap`; optional QR excluded. *(Note: Gemini kept `overview` to verbatim `February 20, 2027` without calculating Feb 6, so no derived-date badge was needed on this run; brief prose descriptions were summarized in English.)*
 
 ## 4. Production PDF Export, Accessibility & Responsive Verification
-- **`prod_brief_a.pdf`:** `6 pages, 294,165 bytes`, `hasUserEdited=True`, `hasExcluded=True`, `hasNoNav=True`, `hasNoSecret=True`, compact `Project objectives` bullets (no duplicate cards).
+- **`prod_brief_a_postpatch.pdf` (live `9e34a63` re-verification):** **`5 pages, 292,240 bytes`**, page text lengths `[1071, 1298, 1273, 1440, 993]`, **`has_blank_page=False`**, **`has_client_clarified=True`**, **`has_budget_q16=True`**, **`no_are_missing=True`**.
+- **Live Render `9e34a63` recalculation invariance (`SC-A` `R-13` confirmed):** **`score=49`** (`29/59 = 49.15%`, exact!), **`totalWeight=59`**, **`r16_w=4`**, **`q16_budget=True`**, **`r13_clarified=True`**, **`no_are_missing=True`** *(zero AI calls)*.
 - **`prod_brief_c_tamil.pdf`:** `4 pages, 253,206 bytes`, `hasExcluded=True`, `hasNoNav=True`, `hasNoInternalStageLabel=True`.
 - **Live `axe-core` WCAG 2A/2AA (all 6 deployed routes):**
   - `/`, `/request`, `/review`, `/intelligence`, `/clarification`, `/brief` → **`0 serious/critical, 0 minor/moderate violations`** on every route.
