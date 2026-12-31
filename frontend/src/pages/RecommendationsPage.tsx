@@ -9,7 +9,7 @@ import {
   Eye,
   Loader2,
   RotateCcw,
-  Sparkles,
+  PlusCircle,
   Undo2,
   X,
 } from 'lucide-react'
@@ -51,22 +51,20 @@ function RecommendationCard({
     <article className="rounded-[12px] border border-border-strong bg-surface p-5 shadow-[var(--shadow-sheet)]">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0 flex-1">
-          <div className="flex flex-wrap items-center gap-2 text-[11.5px]">
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[11.5px] text-ink-muted">
             <span className="tabular-nums font-semibold text-olive">{item.id}</span>
             <span className={`rounded-[5px] border px-2 py-0.5 font-medium ${badge.cls}`}>
               {badge.label}
             </span>
-            <span className="rounded-[5px] border border-border bg-cream px-2 py-0.5 text-ink-muted">
-              {item.origin === 'ai_recommendation' ? 'AI suggestion' : 'Rule-based fallback'}
-            </span>
-            <span className="rounded-[5px] border border-border bg-cream px-2 py-0.5 text-ink-muted">
-              w={item.proposedWeight}/5
-            </span>
+            <span aria-hidden="true">·</span>
+            <span>{item.origin === 'ai_recommendation' ? 'AI suggestion' : 'Rule-based fallback'}</span>
+            <span aria-hidden="true">·</span>
+            <span className="tabular-nums">w = {item.proposedWeight}/5</span>
           </div>
           <h2 className="mt-2 text-[16px] font-semibold leading-snug text-ink">{item.title}</h2>
         </div>
 
-        <div className="shrink-0 rounded-[8px] border border-border bg-sage-soft/70 px-3 py-1.5 text-right">
+        <div className="shrink-0 rounded-[8px] border border-border bg-sage-soft/55 px-3 py-1.5 text-right">
           <span className="block text-[10.5px] font-medium text-ink-muted">ReRPA</span>
           <span className="tabular-nums text-[18px] font-semibold leading-tight text-olive">
             {item.rerpa.displayScore.toFixed(1)}
@@ -76,7 +74,7 @@ function RecommendationCard({
 
       <p className="mt-2.5 text-[13.5px] leading-relaxed text-ink-secondary">{item.description}</p>
 
-      <div className="mt-3 grid gap-2.5 rounded-[8px] border border-border bg-cream/45 p-3 text-[12.5px] sm:grid-cols-2">
+      <div className="mt-3.5 grid gap-x-6 gap-y-2 border-l-2 border-border-strong pl-3.5 text-[12.5px] sm:grid-cols-2">
         <div>
           <span className="font-semibold text-ink">Why relevant: </span>
           <span className="text-ink-secondary">{item.rationale}</span>
@@ -89,15 +87,15 @@ function RecommendationCard({
           <span className="font-semibold text-ink">Trade-offs: </span>
           <span className="text-ink-secondary">{item.potentialDisadvantages}</span>
         </div>
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-wrap gap-x-2 text-ink-secondary">
           <span>
             <strong className="text-ink">Complexity:</strong> {item.relativeComplexity}
           </span>
-          <span>·</span>
+          <span aria-hidden="true">·</span>
           <span>
             <strong className="text-ink">Budget:</strong> {item.budgetImpact}
           </span>
-          <span>·</span>
+          <span aria-hidden="true">·</span>
           <span>
             <strong className="text-ink">Timeline:</strong> {item.timelineImpact}
           </span>
@@ -282,7 +280,7 @@ export function RecommendationsPage() {
             {isGeneratingRecommendations ? (
               <Loader2 className="h-4 w-4 animate-spin" strokeWidth={1.75} aria-hidden="true" />
             ) : (
-              <Sparkles className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+              <PlusCircle className="h-4 w-4" strokeWidth={1.65} aria-hidden="true" />
             )}
             <span>{isGeneratingRecommendations ? t.recommend.generatingBtn : t.recommend.generateBtn}</span>
           </button>
@@ -322,7 +320,7 @@ export function RecommendationsPage() {
           <strong>
             {recommendMeta.isFallback ? 'Limited rule-based fallback' : `${recommendMeta.provider} (${recommendMeta.modelUsed ?? ''})`}
           </strong>{' '}
-          · {recommendMeta.validatedCount} validated · {recommendMeta.filteredOutCount} filtered out · {recommendMeta.processingDurationMs} ms
+          · {recommendMeta.validatedCount ?? recommendations.length} validated · {recommendMeta.filteredOutCount ?? 0} filtered out · {recommendMeta.processingDurationMs} ms
           {recommendMeta.notice ? ` — ${recommendMeta.notice}` : ''}
         </div>
       ) : null}

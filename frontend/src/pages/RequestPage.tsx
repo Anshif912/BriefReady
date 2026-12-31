@@ -251,6 +251,8 @@ export function RequestPage() {
 
           {inputMode !== 'type' && voiceCaps.enabled ? (
             <div className="space-y-5">
+              {/* Avoid stacking duplicate audio preview players once TranscriptReviewWorkspace is open */}
+              {!voiceSession?.transcription ? (
               <div className="rounded-[12px] border border-border-strong bg-surface p-5 shadow-[var(--shadow-sheet)] sm:p-7">
                 <div className="mb-4">
                   <label
@@ -319,6 +321,7 @@ export function RequestPage() {
                   />
                 )}
               </div>
+              ) : null}
 
               {analyzeError ? (
                 <div

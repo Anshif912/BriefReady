@@ -69,7 +69,7 @@ export function LanguageSelector({ compact = false }: { compact?: boolean }) {
         <div
           role="dialog"
           aria-label={t.app.languageButton}
-          className="absolute right-0 z-50 mt-2 w-[272px] rounded-[12px] border border-border-strong bg-surface p-4 text-left"
+          className="popover-enter absolute right-0 z-50 mt-2 w-[272px] rounded-[12px] border border-border-strong bg-surface p-4 text-left"
           style={{ boxShadow: 'var(--shadow-popover)' }}
         >
           <div className="space-y-3.5">

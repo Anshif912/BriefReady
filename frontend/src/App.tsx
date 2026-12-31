@@ -37,9 +37,23 @@ function RouteLoadingFallback() {
     <div
       role="status"
       aria-live="polite"
-      className="mx-auto max-w-[1440px] px-4 py-16 text-center text-[14px] text-ink-muted sm:px-6 lg:px-8"
+      className="mx-auto max-w-[1440px] px-4 py-8 sm:px-6 lg:px-8 lg:py-10"
     >
-      Loading workspace view...
+      <span className="sr-only">Loading workspace view</span>
+      <div className="space-y-6" aria-hidden="true">
+        <div className="space-y-2.5">
+          <div className="skeleton-line h-8 w-64 max-w-[70%]" />
+          <div className="skeleton-line h-4 w-96 max-w-[85%]" />
+        </div>
+        <div className="grid gap-6 lg:grid-cols-12">
+          <div className="skeleton-line h-64 rounded-[12px] lg:col-span-5" />
+          <div className="space-y-3 lg:col-span-7">
+            <div className="skeleton-line h-12 rounded-[10px]" />
+            <div className="skeleton-line h-28 rounded-[10px]" />
+            <div className="skeleton-line h-28 rounded-[10px]" />
+          </div>
+        </div>
+      </div>
     </div>
   )
 }

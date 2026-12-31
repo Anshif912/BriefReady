@@ -84,6 +84,21 @@ export interface TranslationDictionary {
     cap2Body: string
     cap3Title: string
     cap3Body: string
+    modulesTitle: string
+    modulesBody: string
+    modResolveTitle: string
+    modResolveBody: string
+    modVoiceTitle: string
+    modVoiceBody: string
+    modRecommendTitle: string
+    modRecommendBody: string
+    modWhatIfTitle: string
+    modWhatIfBody: string
+    modScopeGuardTitle: string
+    modScopeGuardBody: string
+    workflowTitle: string
+    workflowBody: string
+    workflowCta: string
   }
   request: {
     title: string

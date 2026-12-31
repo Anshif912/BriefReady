@@ -1,12 +1,14 @@
 import {
   ArrowRight,
+  BookOpen,
   CheckCircle2,
-  ClipboardList,
+  ClipboardCheck,
   FileSearch,
   FlaskConical,
-  GitBranch,
+  GitCompare,
+  Mic,
 } from 'lucide-react'
-import { useNavigate } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { ProductPreview } from '../features/landing/ProductPreview'
 import { useWorkspace } from '../hooks/useWorkspace'
 import { useDocumentTitle } from '../hooks/useDocumentTitle'
@@ -18,10 +20,47 @@ export function LandingPage() {
   const { openSampleWorkspace, isAnalyzing } = useWorkspace()
   const { t } = useI18n()
 
-  const capabilities = [
-    { number: '01', icon: FileSearch, title: t.landing.cap1Title, description: t.landing.cap1Body },
-    { number: '02', icon: GitBranch, title: t.landing.cap2Title, description: t.landing.cap2Body },
-    { number: '03', icon: ClipboardList, title: t.landing.cap3Title, description: t.landing.cap3Body },
+  const intelligenceModules = [
+    {
+      index: '01',
+      to: '/intelligence',
+      icon: FileSearch,
+      title: t.landing.modResolveTitle,
+      description: t.landing.modResolveBody,
+      note: 'Deterministic core',
+    },
+    {
+      index: '02',
+      to: '/request',
+      icon: Mic,
+      title: t.landing.modVoiceTitle,
+      description: t.landing.modVoiceBody,
+      note: 'English only · human eval pending',
+    },
+    {
+      index: '03',
+      to: '/recommendations',
+      icon: ClipboardCheck,
+      title: t.landing.modRecommendTitle,
+      description: t.landing.modRecommendBody,
+      note: 'Human-approved additions',
+    },
+    {
+      index: '04',
+      to: '/what-if',
+      icon: FlaskConical,
+      title: t.landing.modWhatIfTitle,
+      description: t.landing.modWhatIfBody,
+      note: 'Zero external AI calls',
+    },
+    {
+      index: '05',
+      to: '/scopeguard',
+      icon: GitCompare,
+      title: t.landing.modScopeGuardTitle,
+      description: t.landing.modScopeGuardBody,
+      note: 'Session snapshots (max 10)',
+    },
   ]
 
   const stages = [
@@ -40,24 +79,24 @@ export function LandingPage() {
 
   return (
     <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
-      {/* Asymmetric hero split */}
-      <section className="animate-subtle-rise grid items-center gap-10 py-12 md:py-16 lg:grid-cols-12 lg:gap-12 lg:py-20">
+      {/* Asymmetric hero split — balanced to settle comfortably above the fold */}
+      <section className="grid items-center gap-10 py-10 md:py-14 lg:grid-cols-12 lg:gap-12 lg:py-16">
         <div className="min-w-0 lg:col-span-5">
-          <h1 className="editorial-title break-words text-[clamp(1.65rem,4.4vw,3.5rem)] font-medium leading-[1.16] tracking-[-0.02em] text-ink [overflow-wrap:anywhere]">
+          <h1 className="editorial-title hero-headline hero-enter break-words font-medium text-ink">
             {t.landing.heroTitle}
           </h1>
-          <p className="mt-5 max-w-[34rem] text-[16px] leading-[1.68] text-ink-secondary">
+          <p className="hero-enter hero-delay-1 mt-5 max-w-[33rem] text-[15.5px] leading-[1.68] text-ink-secondary">
             {t.landing.heroBody}
           </p>
 
-          <div className="mt-8 flex flex-wrap items-center gap-3">
+          <div className="hero-enter hero-delay-2 mt-7 flex flex-wrap items-center gap-3">
             <button
               type="button"
               onClick={() => navigate('/request')}
               className="inline-flex h-11 items-center gap-2 rounded-[8px] bg-olive px-5 text-[14px] font-medium text-surface transition-[background-color,transform] duration-150 hover:bg-olive-hover active:scale-[0.98]"
             >
               <span>{t.landing.primaryCta}</span>
-              <ArrowRight className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+              <ArrowRight className="h-4 w-4" strokeWidth={1.65} aria-hidden="true" />
             </button>
             <button
               type="button"
@@ -65,82 +104,101 @@ export function LandingPage() {
               disabled={isAnalyzing}
               className="inline-flex h-11 items-center gap-2 rounded-[8px] border border-border-strong bg-surface px-5 text-[14px] font-medium text-ink transition-[background-color,border-color,transform] duration-150 hover:bg-sage-soft active:scale-[0.98] disabled:opacity-60"
             >
-              <FlaskConical
+              <BookOpen
                 className="h-4 w-4 text-ink-secondary"
-                strokeWidth={1.75}
+                strokeWidth={1.65}
                 aria-hidden="true"
               />
               <span>{isAnalyzing ? '...' : t.landing.secondaryCta}</span>
             </button>
           </div>
 
-          <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-border pt-5 text-[13px] text-ink-muted">
-            <span className="inline-flex items-center gap-1.5">
-              <CheckCircle2 className="h-3.5 w-3.5 text-olive" strokeWidth={1.75} aria-hidden="true" />
-              {t.landing.trustNoAccount}
-            </span>
-            <span className="inline-flex items-center gap-1.5">
-              <CheckCircle2 className="h-3.5 w-3.5 text-olive" strokeWidth={1.75} aria-hidden="true" />
-              {t.landing.trustUnchanged}
-            </span>
-            <span className="inline-flex items-center gap-1.5">
-              <CheckCircle2 className="h-3.5 w-3.5 text-olive" strokeWidth={1.75} aria-hidden="true" />
-              {t.landing.trustFallback}
-            </span>
-          </div>
+          <ul className="hero-enter hero-delay-3 mt-7 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-border pt-4 text-[12.5px] text-ink-muted">
+            <li className="inline-flex items-center gap-1.5 whitespace-nowrap">
+              <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-olive" strokeWidth={1.65} aria-hidden="true" />
+              <span>{t.landing.trustNoAccount}</span>
+            </li>
+            <li className="inline-flex items-center gap-1.5 whitespace-nowrap">
+              <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-olive" strokeWidth={1.65} aria-hidden="true" />
+              <span>{t.landing.trustUnchanged}</span>
+            </li>
+            <li className="inline-flex items-center gap-1.5 whitespace-nowrap">
+              <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-olive" strokeWidth={1.65} aria-hidden="true" />
+              <span>{t.landing.trustFallback}</span>
+            </li>
+          </ul>
         </div>
 
-        <div className="min-w-0 lg:col-span-7">
+        <div className="hero-preview-enter min-w-0 lg:col-span-7">
           <ProductPreview />
         </div>
       </section>
 
-      {/* Capabilities band */}
-      <section className="border-t border-border py-14 lg:py-16" aria-labelledby="capabilities-heading">
-        <div className="grid gap-8 lg:grid-cols-12">
+      {/* Editorial intelligence ledger — five actual modules, zero repetitive box soup */}
+      <section className="border-t border-border py-14 lg:py-16" aria-labelledby="modules-heading">
+        <div className="grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <h2
-              id="capabilities-heading"
-              className="editorial-title text-[28px] font-medium leading-[1.22] tracking-[-0.015em] text-ink"
+              id="modules-heading"
+              className="editorial-title text-[clamp(1.6rem,2.4vw,2rem)] font-medium leading-[1.2] tracking-[-0.015em] text-ink"
             >
-              {t.landing.sectionTitle}
+              {t.landing.modulesTitle}
             </h2>
-            <p className="mt-3 max-w-sm text-[14px] leading-relaxed text-ink-secondary">
+            <p className="mt-3 max-w-sm text-[14.5px] leading-[1.65] text-ink-secondary">
+              {t.landing.modulesBody}
+            </p>
+            <p className="mt-5 max-w-sm text-[13px] leading-relaxed text-ink-muted">
               {t.landing.sectionBody}
             </p>
           </div>
 
-          <div className="grid gap-4 sm:grid-cols-3 lg:col-span-8">
-            {capabilities.map(({ number, icon: Icon, title, description }, idx) => (
-              <article
-                key={number + idx}
-                className="flex flex-col rounded-[10px] border border-border bg-surface p-5 shadow-[var(--shadow-sheet)]"
-              >
-                <div className="flex items-center justify-between">
-                  <Icon className="h-4.5 w-4.5 text-olive" strokeWidth={1.75} aria-hidden="true" />
-                  <span className="tabular-nums text-[12px] text-ink-muted">0{idx + 1}</span>
-                </div>
-                <h3 className="mt-4 text-[15px] font-semibold text-ink">{title}</h3>
-                <p className="mt-2 text-[14px] leading-relaxed text-ink-secondary">{description}</p>
-              </article>
+          <ul className="divide-y divide-border border-t border-border lg:col-span-8 lg:border-t-0">
+            {intelligenceModules.map(({ index, to, icon: Icon, title, description, note }) => (
+              <li key={index} className="group">
+                <Link
+                  to={to}
+                  className="grid items-baseline gap-x-4 gap-y-1.5 rounded-[8px] py-4 transition-colors duration-150 hover:bg-sage-soft/45 sm:grid-cols-12 sm:px-3"
+                >
+                  <div className="flex items-center gap-3 sm:col-span-4">
+                    <span className="tabular-nums text-[12px] font-medium text-ink-muted">
+                      {index}
+                    </span>
+                    <Icon
+                      className="h-4 w-4 shrink-0 text-olive"
+                      strokeWidth={1.65}
+                      aria-hidden="true"
+                    />
+                    <span className="text-[15px] font-semibold text-ink">{title}</span>
+                  </div>
+                  <p className="text-[13.5px] leading-relaxed text-ink-secondary sm:col-span-5">
+                    {description}
+                  </p>
+                  <span className="flex items-center justify-between gap-2 text-[12px] text-ink-muted sm:col-span-3 sm:justify-end">
+                    <span className="truncate">{note}</span>
+                    <ArrowRight
+                      className="h-3.5 w-3.5 shrink-0 text-olive transition-transform duration-150 group-hover:translate-x-0.5"
+                      strokeWidth={1.65}
+                      aria-hidden="true"
+                    />
+                  </span>
+                </Link>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </section>
 
-      {/* Six-stage overview band */}
-      <section className="border-t border-border py-14 lg:py-16" aria-labelledby="workflow-heading">
+      {/* Hairline six-stage editorial strip — replaces repetitive equal-box grid */}
+      <section className="border-t border-border py-12 lg:py-16" aria-labelledby="workflow-heading">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <h2
               id="workflow-heading"
-              className="editorial-title text-[26px] font-medium leading-[1.2] tracking-[-0.015em] text-ink"
+              className="editorial-title text-[clamp(1.5rem,2.2vw,1.8rem)] font-medium leading-[1.22] tracking-[-0.015em] text-ink"
             >
-              A disciplined six-stage workflow
+              {t.landing.workflowTitle}
             </h2>
-            <p className="mt-2 text-[14px] text-ink-secondary">
-              Move steadily from raw intake text to an agreed, print-ready project brief.
-            </p>
+            <p className="mt-1.5 text-[14px] text-ink-secondary">{t.landing.workflowBody}</p>
           </div>
           <button
             type="button"
@@ -148,19 +206,19 @@ export function LandingPage() {
             disabled={isAnalyzing}
             className="inline-flex h-9 items-center gap-1.5 self-start rounded-[8px] border border-border-strong bg-surface px-3.5 text-[13px] font-medium text-ink transition-colors duration-150 hover:bg-sage-soft sm:self-auto"
           >
-            <span>Walk through the bakery sample</span>
-            <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
+            <span>{t.landing.workflowCta}</span>
+            <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.65} aria-hidden="true" />
           </button>
         </div>
 
-        <ol className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <ol className="mt-8 grid divide-y divide-border border-y border-border sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-6">
           {stages.map((stage) => (
             <li
               key={stage.step}
-              className="flex items-start gap-3 rounded-[10px] border border-border bg-surface px-4 py-3.5"
+              className="flex items-baseline gap-2.5 py-4 sm:border-r sm:border-border/70 sm:px-4 sm:first:pl-0 sm:last:border-r-0 lg:flex-col lg:gap-1"
             >
-              <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-[6px] bg-sage-soft tabular-nums text-[12px] font-semibold text-olive">
-                {stage.step}
+              <span className="tabular-nums text-[12px] font-semibold text-olive">
+                0{stage.step}
               </span>
               <span className="text-[14px] font-medium leading-snug text-ink">{stage.label}</span>
             </li>

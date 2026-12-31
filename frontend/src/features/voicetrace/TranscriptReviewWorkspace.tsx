@@ -190,7 +190,7 @@ export function TranscriptReviewWorkspace({
                         </button>
                       ) : null}
                     </div>
-                    <p className="mt-1 leading-relaxed text-ink">{seg.text}</p>
+                    <p className="editorial-quote mt-1 text-[13.5px] leading-relaxed text-ink">{seg.text}</p>
                   </li>
                 )
               })}

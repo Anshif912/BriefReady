@@ -278,7 +278,7 @@ export function ClarificationPage() {
                   {q.question}
                 </h2>
 
-                <div className="mt-3 grid gap-3 rounded-[8px] border border-border bg-cream/55 p-3.5 text-[13px] md:grid-cols-12">
+                <div className="mt-3 grid gap-4 border-l-2 border-border-strong pl-4 py-1 text-[13px] md:grid-cols-12">
                   <div className="md:col-span-6">
                     <p className="text-[12px] font-semibold text-ink-secondary">
                       {t.clarification.whyMatters}

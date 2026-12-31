@@ -94,11 +94,11 @@ function BriefSectionList({
       {items.length === 0 ? (
         <p className="mt-2.5 text-[14px] text-unclear-ink">{emptyLabel}</p>
       ) : (
-        <ul className="mt-3 flex flex-col gap-3">
+        <ul className="mt-2 divide-y divide-border/75">
           {items.map((item) => (
             <li
               key={item.id}
-              className="print-avoid-break rounded-[8px] border border-border bg-cream/40 px-4 py-3"
+              className="print-avoid-break py-3.5"
             >
               <div className="flex flex-wrap items-start justify-between gap-2">
                 <p className="text-[14px] font-semibold text-ink">{item.label}</p>
@@ -116,7 +116,7 @@ function BriefSectionList({
                   />
                 </div>
               </div>
-              <p className="mt-1.5 text-[13.5px] leading-relaxed text-ink-secondary">
+              <p className="mt-1 text-[13.5px] leading-relaxed text-ink-secondary">
                 {item.detail}
               </p>
             </li>
@@ -550,13 +550,13 @@ export function BriefPage() {
             <p className="mt-1 text-[12.5px] text-ink-muted">
               {t.brief.excludedNote}
             </p>
-            <ul className="mt-3 flex flex-col gap-2.5">
+            <ul className="mt-2 divide-y divide-border/75 border-l-2 border-dashed border-border-strong pl-4">
               {brief.excludedScope.map((item) => {
                 const trExcl = exclTranslationMap.get(item.id)
                 return (
                 <li
                   key={item.id}
-                  className="print-avoid-break rounded-[8px] border border-dashed border-border-strong bg-cream/35 px-4 py-3"
+                  className="print-avoid-break py-3"
                 >
                   <div className="flex flex-wrap items-start justify-between gap-2">
                     <p className="text-[14px] font-semibold text-ink">{trExcl?.label ?? item.label}</p>
@@ -629,11 +629,11 @@ export function BriefPage() {
               {t.clarification.noRemaining}
             </p>
           ) : (
-            <ol className="mt-3 flex flex-col gap-2.5">
+            <ol className="mt-2 divide-y divide-border/75">
               {remainingQuestions.map((q) => (
                 <li
                   key={q.id}
-                  className="print-avoid-break rounded-[8px] border border-border bg-cream/40 px-4 py-3 text-[13.5px]"
+                  className="print-avoid-break py-3 text-[13.5px]"
                 >
                   <span className="tabular-nums font-semibold text-olive">{q.id}</span>
                   <span className="mx-2 text-ink-muted">·</span>
@@ -653,11 +653,11 @@ export function BriefPage() {
             <p className="mt-1 text-[12.5px] text-ink-muted">
               {t.recommend.unchangedPrsNote}
             </p>
-            <ul className="mt-3 space-y-2.5">
+            <ul className="mt-2 divide-y divide-border/75 border-l-2 border-dashed border-border-strong pl-4">
               {unapprovedSuggestions.map((rec) => (
                 <li
                   key={rec.id}
-                  className="print-avoid-break rounded-[8px] border border-dashed border-border-strong bg-cream/35 px-4 py-3 text-[13px]"
+                  className="print-avoid-break py-3 text-[13px]"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="font-semibold text-ink">{rec.title}</span>

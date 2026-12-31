@@ -66,6 +66,27 @@ export const en: TranslationDictionary = {
     cap3Title: 'Editable client-ready brief',
     cap3Body:
       'Only confirmed items enter scope. Unresolved fields stay marked “To be confirmed”, exclusions stay protected, and briefs export cleanly to A4 PDF.',
+    modulesTitle: 'Five connected intelligence layers',
+    modulesBody:
+      'Every module shares one canonical requirement model. Deterministic calculations never depend on external AI calls.',
+    modResolveTitle: 'Resolve',
+    modResolveBody:
+      'Evidence-grounded extraction, UTF-16 offsets, weighted PRS (sᵢ ∈ {1,0}), RRPA priority, and NetworkX dependency blockers.',
+    modVoiceTitle: 'VoiceTrace',
+    modVoiceBody:
+      'English speech input with mandatory transcript review and segment-level playback. Real human accent validation pending.',
+    modRecommendTitle: 'Recommend',
+    modRecommendBody:
+      'Optional additions ranked with ReRPA and hard-filtered against exclusions. Scope never changes without explicit approval.',
+    modWhatIfTitle: 'What-If Lab',
+    modWhatIfBody:
+      'Zero-AI readiness simulation, Marginal Readiness Gain, dependency unlock counts, and a bounded clarification planner.',
+    modScopeGuardTitle: 'ScopeGuard',
+    modScopeGuardBody:
+      'Partial vs complete revision diffs, Scope Change Exposure, independent-graph blast radius, and immutable session versions.',
+    workflowTitle: 'Six-stage review workflow',
+    workflowBody: 'Move steadily from raw intake text to an agreed, print-ready project brief.',
+    workflowCta: 'Walk through the bakery sample',
   },
   request: {
     title: 'Submit client project request',

@@ -32,22 +32,26 @@ export function RequirementCard({
       }`}
     >
       <div className="p-4 sm:p-5">
-        <div className="flex flex-wrap items-start justify-between gap-2">
+        <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="min-w-0 flex-1">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="tabular-nums text-[12px] font-semibold text-olive">
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[11.5px] text-ink-muted">
+              <span className="tabular-nums font-semibold text-olive">
                 {requirement.id}
               </span>
-              <span className="rounded-[5px] border border-border bg-cream px-2 py-0.5 text-[11px] font-medium text-ink-secondary">
+              <span aria-hidden="true">·</span>
+              <span className="font-medium text-ink-secondary">
                 {CATEGORY_LABELS[requirement.category]}
               </span>
               {requirement.importanceWeight ? (
-                <span
-                  title={requirement.weightReason ?? 'Importance weight'}
-                  className="rounded-[5px] border border-border bg-surface px-2 py-0.5 tabular-nums text-[11px] font-medium text-ink-muted"
-                >
-                  w={requirement.importanceWeight}/5
-                </span>
+                <>
+                  <span aria-hidden="true">·</span>
+                  <span
+                    title={requirement.weightReason ?? 'Importance weight'}
+                    className="tabular-nums"
+                  >
+                    w = {requirement.importanceWeight}/5
+                  </span>
+                </>
               ) : null}
               {requirement.isCriticalBlocker ? (
                 <span className="rounded-[5px] border border-missing-border bg-missing-bg px-2 py-0.5 text-[11px] font-medium text-missing-ink">
@@ -55,7 +59,7 @@ export function RequirementCard({
                 </span>
               ) : null}
             </div>
-            <h3 className="mt-2 text-[15px] font-semibold leading-snug text-ink">
+            <h3 className="mt-1.5 text-[15px] font-semibold leading-snug text-ink">
               <button
                 type="button"
                 onClick={() => onSelect(requirement.id)}
@@ -73,19 +77,19 @@ export function RequirementCard({
           {requirement.description}
         </p>
 
-        {/* Evidence block — strictly omitted for Missing requirements */}
+        {/* Evidence block — archival left-rule blockquote, strictly omitted for Missing requirements */}
         {hasEvidence ? (
-          <div className="mt-3.5 rounded-[8px] border border-border bg-cream/65 px-3.5 py-2.5">
+          <div className="mt-3.5 border-l-2 border-olive/45 bg-cream/40 py-2.5 pl-4 pr-3">
             <div className="flex flex-wrap items-center justify-between gap-2 text-[11.5px] text-ink-muted">
               <span className="inline-flex items-center gap-1.5 font-medium text-ink-secondary">
-                <Quote className="h-3.5 w-3.5 text-olive" strokeWidth={1.75} aria-hidden="true" />
+                <Quote className="h-3.5 w-3.5 text-olive" strokeWidth={1.65} aria-hidden="true" />
                 {t.review.supportingPhrase}
               </span>
               <span className="tabular-nums">
                 Offsets {requirement.evidence[0]!.startOffset}–{requirement.evidence[0]!.endOffset}
               </span>
             </div>
-            <blockquote className="mt-1.5 text-[13px] leading-relaxed text-ink">
+            <blockquote className="editorial-quote mt-1.5 text-[14px] leading-[1.65] text-ink">
               &ldquo;{requirement.evidence[0]!.quote}&rdquo;
             </blockquote>
             {requirement.evidence[0]!.supportCheck &&

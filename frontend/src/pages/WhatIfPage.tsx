@@ -343,9 +343,9 @@ export function WhatIfPage() {
         aria-label="Readiness comparison"
         className="mb-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-5"
       >
-        <div className="rounded-[10px] border border-border bg-surface p-4">
+        <div className="rounded-[10px] border border-border bg-surface p-4 shadow-[var(--shadow-sheet)]">
           <p className="text-[11.5px] font-medium text-ink-muted">{t.whatIf.actualPrsLabel} (unchanged)</p>
-          <p className="mt-1 tabular-nums text-[26px] font-semibold leading-none text-ink">
+          <p className="editorial-title mt-1.5 tabular-nums text-[30px] font-medium leading-none text-ink">
             {fmtPrs(simResult?.baselinePrsExact ?? analysis.readiness.score, 1)}
           </p>
           <p className="mt-1.5 tabular-nums text-[12px] text-ink-secondary">
@@ -354,9 +354,9 @@ export function WhatIfPage() {
           </p>
         </div>
 
-        <div className="rounded-[10px] border-2 border-dashed border-olive/45 bg-sage-soft/55 p-4">
+        <div className="rounded-[10px] border border-dashed border-olive/55 bg-sage-soft/50 p-4">
           <p className="text-[11.5px] font-semibold text-olive">{t.whatIf.simulatedPrsLabel} (hypothetical)</p>
-          <p className="mt-1 flex items-center gap-2 tabular-nums text-[26px] font-semibold leading-none text-olive">
+          <p className="editorial-title mt-1.5 flex items-center gap-2 tabular-nums text-[30px] font-medium leading-none text-olive">
             <span>{fmtPrs(simResult?.projectedPrsExact, 1)}</span>
             {isSimulating ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> : null}
           </p>
@@ -367,28 +367,28 @@ export function WhatIfPage() {
 
         <div className="rounded-[10px] border border-border bg-surface p-4">
           <p className="text-[11.5px] font-medium text-ink-muted">{t.whatIf.deltaLabel}</p>
-          <p className="mt-1 tabular-nums text-[22px] font-semibold leading-none text-ink">
+          <p className="mt-2 tabular-nums text-[24px] font-medium leading-none text-ink">
             {fmtDelta(simResult?.prsDeltaPoints)}
           </p>
-          <p className="mt-1.5 text-[12px] text-ink-secondary">
+          <p className="mt-2 text-[12px] text-ink-secondary">
             {simResult?.projectedAssessment ?? 'Evaluating...'}
           </p>
         </div>
 
         <div className="rounded-[10px] border border-border bg-surface p-4">
           <p className="text-[11.5px] font-medium text-ink-muted">{t.whatIf.maxFixedLabel}</p>
-          <p className="mt-1 tabular-nums text-[22px] font-semibold leading-none text-ink">
+          <p className="mt-2 tabular-nums text-[24px] font-medium leading-none text-ink">
             {fmtPrs(simResult?.maxPossibleFixedScopePrs, 1)}
           </p>
-          <p className="mt-1.5 text-[12px] text-ink-muted">If all active items confirm</p>
+          <p className="mt-2 text-[12px] text-ink-muted">If all active items confirm</p>
         </div>
 
         <div className="rounded-[10px] border border-border bg-surface p-4">
           <p className="text-[11.5px] font-medium text-ink-muted">{t.whatIf.maxReachableLabel}</p>
-          <p className="mt-1 tabular-nums text-[22px] font-semibold leading-none text-ink">
+          <p className="mt-2 tabular-nums text-[24px] font-medium leading-none text-ink">
             {fmtPrs(simResult?.maxReachableWithQuestionsPrs, 1)}
           </p>
-          <p className="mt-1.5 text-[12px] text-ink-muted">Via mapped questions</p>
+          <p className="mt-2 text-[12px] text-ink-muted">Via mapped questions</p>
         </div>
       </section>
 
@@ -447,13 +447,13 @@ export function WhatIfPage() {
                         />
                         <div className="min-w-0 flex-1">
                           <div className="flex flex-wrap items-center justify-between gap-2">
-                            <div className="flex flex-wrap items-center gap-2">
+                            <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
                               <span className="tabular-nums text-[12px] font-semibold text-olive">
                                 {m.requirementId}
                               </span>
                               <span className="text-[14px] font-semibold text-ink">{m.title}</span>
-                              <span className="rounded-[5px] border border-border bg-surface px-1.5 py-0.5 text-[11px] text-ink-secondary">
-                                {m.status}
+                              <span className="text-[11.5px] font-medium capitalize text-ink-muted">
+                                · {m.status}
                               </span>
                               {m.isCriticalBlocker ? (
                                 <span className="rounded-[5px] border border-missing-border bg-missing-bg px-1.5 py-0.5 text-[11px] font-medium text-missing-ink">

@@ -10,6 +10,7 @@
 | Stable production tag | `v1.0.0` (`ae1b082`) | Pushed to `origin`; **never** move or delete |
 | Local v1.0.0 bundle | `C:\BriefReady-backups\briefready-v1.0.0.bundle` (`6,488,105 bytes`) | `git bundle verify` OK (complete history, zero `.env` secrets) |
 | Local pre-6E v2 bundle | `C:\BriefReady-backups\briefready-v2-pre6e-17f70a7.bundle` (`13,396,921 bytes`) | `git bundle verify` OK |
+| Local pre-UI v2 bundle (`e743513`) | `C:\BriefReady-backups\briefready-v2-pre-ui-e743513.bundle` (`15,818,012 bytes`) | `git bundle verify` OK |
 
 ## 2. Hosting Pair Compatibility Warning
 

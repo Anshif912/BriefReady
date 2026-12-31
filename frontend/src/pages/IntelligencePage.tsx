@@ -202,7 +202,7 @@ export function IntelligencePage() {
               {counts.confirmed}
             </p>
             <p className="mt-3 text-[12.5px] text-ink-muted">
-              Verified quote or confirmed answer (s_i = 1)
+              Verified quote or confirmed answer (sᵢ = 1)
             </p>
           </div>
 
@@ -212,7 +212,7 @@ export function IntelligencePage() {
               {counts.unclear}
             </p>
             <p className="mt-3 text-[12.5px] text-ink-muted">
-              Ambiguous wording or unconfirmed answer (s_i = 0)
+              Ambiguous wording or unconfirmed answer (sᵢ = 0)
             </p>
           </div>
 
@@ -224,7 +224,7 @@ export function IntelligencePage() {
             <p className="mt-3 text-[12.5px] text-ink-muted">
               {isSample
                 ? 'Flagged by bakery e-commerce rules'
-                : `Flagged by ${analysis.projectRequest.projectDomain.replaceAll('_', ' ')} rules (s_i = 0)`}
+                : `Flagged by ${analysis.projectRequest.projectDomain.replaceAll('_', ' ')} rules (sᵢ = 0)`}
             </p>
           </div>
 

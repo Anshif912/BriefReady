@@ -149,10 +149,18 @@ function computeLayeredPositions(
 
   const positions: Record<string, { x: number; y: number }> = {}
   const sortedLayers = Array.from(buckets.keys()).sort((a, b) => a - b)
+  const rowStep = 152
+  const colStep = 340
+  // Center shorter columns vertically against the tallest column so fan-out edges
+  // radiate cleanly without plunging directly behind sibling cards.
+  const maxRows = Math.max(1, ...sortedLayers.map((k) => (buckets.get(k) ?? []).length))
+  const totalHeight = (maxRows - 1) * rowStep
   sortedLayers.forEach((lKey, colIdx) => {
     const items = (buckets.get(lKey) ?? []).sort()
+    const colHeight = (items.length - 1) * rowStep
+    const yOffset = 32 + Math.round((totalHeight - colHeight) / 2)
     items.forEach((id, rowIdx) => {
-      positions[id] = { x: 24 + colIdx * 310, y: 24 + rowIdx * 136 }
+      positions[id] = { x: 28 + colIdx * colStep, y: yOffset + rowIdx * rowStep }
     })
   })
   return positions
@@ -230,18 +238,22 @@ export function DependencyGraph({
           id: dep.id,
           source: dep.sourceId,
           target: dep.targetId,
-          type: 'smoothstep',
+          type: 'default',
           label: dep.type === 'blocks' ? 'blocks' : dep.type === 'clarifies' ? 'clarifies' : 'impacts',
           labelStyle: {
-            fill: isHighlighted ? '#20291B' : '#5B6652',
-            fontSize: 10,
+            fill: isHighlighted ? '#20291B' : '#46523D',
+            fontSize: 10.5,
             fontWeight: 500,
             fontFamily: 'Manrope, sans-serif',
           },
           labelBgStyle: {
-            fill: '#F5F7EF',
-            fillOpacity: 0.92,
+            fill: '#FFFFFF',
+            fillOpacity: 0.96,
+            stroke: '#D5DDD0',
+            strokeWidth: 1,
           },
+          labelBgPadding: [6, 3],
+          labelBgBorderRadius: 4,
           markerEnd: {
             type: MarkerType.ArrowClosed,
             width: 14,

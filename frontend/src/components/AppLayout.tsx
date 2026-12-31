@@ -59,8 +59,9 @@ const WORKFLOW_STAGES: StageStep[] = [
 export function AppLayout({ children }: { children: ReactNode }) {
   const { pathname } = useLocation()
   const { analysis, hasSavedDraft } = useWorkspace()
-  const { t } = useI18n()
+  const { t, uiLang } = useI18n()
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+  const useWideNavBreakpoint = uiLang === 'ta' || uiLang === 'hi'
 
   const navLabels: Record<string, string> = {
     '/request': t.nav.request,
@@ -88,18 +89,21 @@ export function AppLayout({ children }: { children: ReactNode }) {
             <BriefReadyLogo size="md" />
           </Link>
 
-          {/* Desktop navigation */}
-          <nav aria-label="Primary navigation" className="hidden items-center gap-1 lg:flex">
+          {/* Desktop navigation (polysyllabic HI/TA collapse cleanly at lg to prevent 1024px overflow) */}
+          <nav
+            aria-label="Primary navigation"
+            className={`hidden items-center gap-0.5 ${useWideNavBreakpoint ? 'xl:flex' : 'lg:flex'}`}
+          >
             {WORKFLOW_STAGES.map((stage) => {
               const isActive = stage.matchPaths.includes(pathname)
               return (
                 <NavLink
                   key={stage.to}
                   to={stage.to}
-                  className={`inline-flex h-9 items-center whitespace-nowrap rounded-[8px] px-2 text-[13px] xl:px-2.5 xl:text-[13.5px] font-medium transition-colors duration-150 ${
+                  className={`inline-flex h-9 items-center whitespace-nowrap rounded-[8px] px-2 text-[13px] font-medium transition-[background-color,color] duration-150 xl:px-2.5 xl:text-[13.5px] ${
                     isActive
-                      ? 'bg-sage-soft text-ink'
-                      : 'text-ink-secondary hover:bg-sage-soft/60 hover:text-ink'
+                      ? 'nav-link-active bg-sage-soft/75 text-ink'
+                      : 'text-ink-secondary hover:bg-sage-soft/55 hover:text-ink'
                   }`}
                 >
                   <span>{navLabels[stage.to] ?? stage.label}</span>
@@ -108,7 +112,7 @@ export function AppLayout({ children }: { children: ReactNode }) {
             })}
           </nav>
 
-          <div className="hidden items-center gap-2.5 lg:flex">
+          <div className={`hidden items-center gap-2.5 ${useWideNavBreakpoint ? 'xl:flex' : 'lg:flex'}`}>
             {analysis && !isLanding ? (
               <span className="hidden xl:inline-flex">
                 <AnalysisModeBadge mode={analysis.mode} />
@@ -133,7 +137,7 @@ export function AppLayout({ children }: { children: ReactNode }) {
           </div>
 
           {/* Mobile & tablet language + menu toggle */}
-          <div className="flex shrink-0 items-center gap-2 lg:hidden">
+          <div className={`flex shrink-0 items-center gap-2 ${useWideNavBreakpoint ? 'xl:hidden' : 'lg:hidden'}`}>
             <LanguageSelector compact />
             <button
               type="button"
@@ -211,7 +215,7 @@ export function AppLayout({ children }: { children: ReactNode }) {
           <nav
             id="mobile-nav-panel"
             aria-label="Mobile navigation"
-            className="border-t border-border bg-surface px-4 py-3 lg:hidden"
+            className={`border-t border-border bg-surface px-4 py-3 ${useWideNavBreakpoint ? 'xl:hidden' : 'lg:hidden'}`}
           >
             <div className="flex flex-col gap-1">
               <NavLink
@@ -251,7 +255,10 @@ export function AppLayout({ children }: { children: ReactNode }) {
       </header>
 
       <main id="main-content" className="flex-1">
-        {children}
+        {/* Route-keyed entrance wrapper keeps WorkspaceProvider & Header mounted (zero state/audio reset) */}
+        <div key={pathname} className={isLanding ? '' : 'route-enter'}>
+          {children}
+        </div>
       </main>
 
       <footer className="no-print border-t border-border bg-cream">

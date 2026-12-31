@@ -549,25 +549,25 @@ export function ScopeGuardPage() {
                         </span>
                       </div>
 
-                      <div className="mt-3 grid gap-3 md:grid-cols-2">
-                        <div className="min-w-0 rounded-[8px] border border-border bg-surface p-3 text-[12.5px]">
-                          <span className="block text-[10.5px] font-semibold uppercase tracking-wide text-ink-muted">Previous (V{latestSnap.versionNumber})</span>
+                      <div className="mt-3 grid gap-4 md:grid-cols-2">
+                        <div className="min-w-0 border-l-2 border-border-strong pl-3.5 text-[12.5px]">
+                          <span className="block text-[11px] font-semibold text-ink-muted">Previous (V{latestSnap.versionNumber})</span>
                           <p className="mt-1 font-semibold text-ink">{ch.previousTitle ?? '— (New requirement)'}</p>
-                          <p className="mt-0.5 text-ink-secondary">{ch.previousDescription ?? 'Not present in baseline.'}</p>
+                          <p className="mt-0.5 leading-relaxed text-ink-secondary">{ch.previousDescription ?? 'Not present in baseline.'}</p>
                           {ch.previousScopeMembership ? (
-                            <span className="mt-1.5 inline-block text-[11px] text-ink-muted">
-                              Scope: {ch.previousScopeMembership.replaceAll('_', ' ')} · w={ch.previousWeight}
+                            <span className="mt-1.5 inline-block tabular-nums text-[11px] text-ink-muted">
+                              Scope: {ch.previousScopeMembership.replaceAll('_', ' ')} · w = {ch.previousWeight}
                             </span>
                           ) : null}
                         </div>
 
-                        <div className="min-w-0 rounded-[8px] border border-dashed border-olive/40 bg-sage-soft/30 p-3 text-[12.5px]">
-                          <span className="block text-[10.5px] font-semibold uppercase tracking-wide text-olive">Proposed</span>
+                        <div className="min-w-0 border-l-2 border-dashed border-olive/55 bg-sage-soft/25 py-1 pl-3.5 pr-2 text-[12.5px]">
+                          <span className="block text-[11px] font-semibold text-olive">Proposed</span>
                           <p className="mt-1 font-semibold text-ink">{ch.proposedTitle ?? '— (Proposed removal)'}</p>
-                          <p className="mt-0.5 text-ink-secondary">{ch.proposedDescription ?? 'Omitted or removed.'}</p>
+                          <p className="mt-0.5 leading-relaxed text-ink-secondary">{ch.proposedDescription ?? 'Omitted or removed.'}</p>
                           {ch.proposedScopeMembership ? (
-                            <span className="mt-1.5 inline-block text-[11px] text-ink-secondary">
-                              Scope: {ch.proposedScopeMembership.replaceAll('_', ' ')} · w={ch.proposedWeight}
+                            <span className="mt-1.5 inline-block tabular-nums text-[11px] text-ink-secondary">
+                              Scope: {ch.proposedScopeMembership.replaceAll('_', ' ')} · w = {ch.proposedWeight}
                             </span>
                           ) : null}
                         </div>

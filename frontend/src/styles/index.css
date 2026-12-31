@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 @theme {
-  /* Brand palette (fixed) */
+  /* Brand palette (fixed editorial olive identity) */
   --color-olive: #3d4b2d;
   --color-olive-hover: #313d24;
   --color-olive-active: #27311c;
@@ -39,8 +39,12 @@
   --font-sans: "Manrope", "Noto Sans Devanagari", "Noto Sans Tamil", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-serif: "Newsreader", "Noto Sans Devanagari", "Noto Sans Tamil", Georgia, Cambria, "Times New Roman", serif;
 
-  /* Motion */
+  /* Motion design system tokens */
   --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 140ms;
+  --duration-std: 200ms;
+  --duration-enter: 280ms;
+  --duration-hero: 400ms;
 
   /* Elevation (minimal neutral shadow) */
   --shadow-sheet: 0 1px 2px rgba(32, 41, 27, 0.05);
@@ -56,6 +60,7 @@
     scroll-padding-top: 96px;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
   }
 
   body {
@@ -68,6 +73,16 @@
   h1,
   h2 {
     text-wrap: balance;
+  }
+
+  /* Indic scripts must never receive Latin negative tracking or tight clipping line-height */
+  html[lang="hi"] .editorial-title,
+  html[lang="ta"] .editorial-title,
+  html[lang="hi"] h1,
+  html[lang="ta"] h1,
+  html[lang="hi"] h2,
+  html[lang="ta"] h2 {
+    letter-spacing: 0 !important;
   }
 
   :focus-visible {
@@ -90,6 +105,32 @@
   font-optical-sizing: auto;
 }
 
+.hero-headline {
+  font-size: clamp(2.35rem, 4.45vw, 3.85rem);
+  line-height: 1.04;
+  letter-spacing: -0.028em;
+}
+
+/* Unlayered Indic hero overrides so CSS cascade layers never swallow them */
+html[lang="hi"] .hero-headline {
+  font-size: clamp(1.85rem, 3.2vw, 2.85rem);
+  line-height: 1.28;
+  letter-spacing: 0;
+}
+
+html[lang="ta"] .hero-headline {
+  font-size: clamp(1.42rem, 2.35vw, 2.15rem);
+  line-height: 1.4;
+  letter-spacing: 0;
+  overflow-wrap: break-word;
+}
+
+/* Archival quote styling used for verbatim source evidence */
+.editorial-quote {
+  font-family: var(--font-serif);
+  font-optical-sizing: auto;
+}
+
 .skip-link {
   position: absolute;
   left: -9999px;
@@ -107,6 +148,35 @@
   left: 16px;
 }
 
+/* Quiet active nav underline indicator */
+.nav-link-active {
+  position: relative;
+}
+
+.nav-link-active::after {
+  content: "";
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 2px;
+  height: 1.5px;
+  border-radius: 1px;
+  background-color: var(--color-olive);
+  transform-origin: center;
+  animation: nav-underline-in var(--duration-std) var(--ease-editorial) both;
+}
+
+@keyframes nav-underline-in {
+  from {
+    opacity: 0;
+    transform: scaleX(0.35);
+  }
+  to {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
 /* Evidence spans inside the unchanged client request */
 .evidence-span {
   display: inline;
@@ -114,9 +184,9 @@
   -webkit-box-decoration-break: clone;
   border-radius: 2px;
   padding: 1px 0;
-  transition: background-color 150ms var(--ease-editorial),
-    border-color 150ms var(--ease-editorial),
-    color 150ms var(--ease-editorial);
+  transition: background-color var(--duration-fast) var(--ease-editorial),
+    border-color var(--duration-fast) var(--ease-editorial),
+    color var(--duration-fast) var(--ease-editorial);
 }
 
 /* Subtle olive-tinted thin scrollbars inside dense panes */
@@ -184,6 +254,7 @@
   background-color: var(--color-surface) !important;
   border-bottom-color: var(--color-border) !important;
   color: var(--color-ink) !important;
+  transition: background-color var(--duration-fast) var(--ease-editorial);
 }
 
 .react-flow__controls-button:hover {
@@ -196,6 +267,7 @@
   color: var(--color-ink-muted) !important;
 }
 
+/* Compositor-only motion primitives (opacity + transform strictly) */
 @keyframes subtle-rise {
   from {
     opacity: 0;
@@ -207,8 +279,81 @@
   }
 }
 
+@keyframes route-enter {
+  from {
+    opacity: 0.96;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes hero-settle {
+  from {
+    opacity: 1;
+    transform: translateY(9px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes popover-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
 .animate-subtle-rise {
-  animation: subtle-rise 280ms var(--ease-editorial) both;
+  animation: subtle-rise var(--duration-enter) var(--ease-editorial) both;
+}
+
+.route-enter {
+  animation: route-enter 250ms var(--ease-editorial) both;
+}
+
+.hero-enter {
+  animation: hero-settle var(--duration-hero) var(--ease-editorial) both;
+}
+
+.hero-delay-1 {
+  animation-delay: 50ms;
+}
+
+.hero-delay-2 {
+  animation-delay: 105ms;
+}
+
+.hero-delay-3 {
+  animation-delay: 155ms;
+}
+
+.hero-preview-enter {
+  animation: hero-settle 460ms var(--ease-editorial) 120ms both;
+}
+
+.popover-enter {
+  animation: popover-in var(--duration-std) var(--ease-editorial) both;
+}
+
+/* Restrained editorial loading skeleton bar (zero flashy rainbow shimmer) */
+@keyframes skeleton-breathe {
+  0%, 100% { opacity: 0.65; }
+  50% { opacity: 0.35; }
+}
+
+.skeleton-line {
+  background-color: var(--color-sage);
+  border-radius: 6px;
+  animation: skeleton-breathe 1.6s var(--ease-editorial) infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -216,9 +361,26 @@
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+
+  .hero-enter,
+  .hero-preview-enter,
+  .route-enter,
+  .animate-subtle-rise,
+  .popover-enter,
+  .nav-link-active::after {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .skeleton-line {
+    animation: none !important;
+    opacity: 0.55;
   }
 }
 
@@ -227,6 +389,15 @@
   @page {
     size: A4 portrait;
     margin: 16mm 14mm;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
   }
 
   html,
