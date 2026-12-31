@@ -172,25 +172,24 @@ export function RequestPage() {
     : null
 
   return (
-    <div className="mx-auto max-w-[1440px] px-4 py-8 sm:px-6 lg:px-8 lg:py-10">
-      <div className="grid gap-8 lg:grid-cols-12">
-        {/* Main document editor */}
-        <div className="lg:col-span-8">
-          <div className="mb-6">
-            <h1 className="editorial-title text-[clamp(1.75rem,2.6vw,2.25rem)] font-medium leading-[1.2] tracking-[-0.015em] text-ink">
-              {t.request.title}
-            </h1>
-            <p className="mt-2 max-w-2xl text-[14.5px] leading-relaxed text-ink-secondary">
-              {t.request.subtitle}
-            </p>
-          </div>
+    <div className="bg-cream">
+      <div className="workspace-header-band">
+        <div className="mx-auto max-w-[1440px] px-4 py-6 sm:px-6 lg:px-8">
+          <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+            <div>
+              <h1 className="editorial-title text-[clamp(1.75rem,2.6vw,2.25rem)] font-medium leading-[1.16] tracking-[-0.02em] text-ink">
+                {t.request.title}
+              </h1>
+              <p className="mt-1.5 max-w-2xl text-[14.5px] leading-relaxed text-ink-secondary">
+                {t.request.subtitle}
+              </p>
+            </div>
 
-          {/* Three input modes (Type / Record English voice / Upload English audio) */}
-          <div className="mb-4 space-y-2.5">
+            {/* Three input modes (Type / Record English voice / Upload English audio) */}
             <div
               role="tablist"
               aria-label="Project request input mode"
-              className="inline-flex flex-wrap gap-1 rounded-[10px] border border-border bg-sage-soft/70 p-1"
+              className="inline-flex shrink-0 flex-wrap gap-1 self-start rounded-[10px] border border-border-strong bg-paper p-1 shadow-[var(--shadow-sheet)] lg:self-auto"
             >
               <button
                 type="button"
@@ -199,8 +198,8 @@ export function RequestPage() {
                 onClick={() => handleModeSwitch('type')}
                 className={`inline-flex h-9 items-center gap-1.5 rounded-[7px] px-3.5 text-[13px] font-medium transition-colors ${
                   inputMode === 'type'
-                    ? 'bg-surface text-ink shadow-[var(--shadow-sheet)]'
-                    : 'text-ink-secondary hover:text-ink'
+                    ? 'bg-forest text-forest-ink'
+                    : 'text-ink-secondary hover:bg-sage-soft hover:text-ink'
                 }`}
               >
                 <FileText className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
@@ -215,8 +214,8 @@ export function RequestPage() {
                     onClick={() => handleModeSwitch('record')}
                     className={`inline-flex h-9 items-center gap-1.5 rounded-[7px] px-3.5 text-[13px] font-medium transition-colors ${
                       inputMode === 'record'
-                        ? 'bg-surface text-ink shadow-[var(--shadow-sheet)]'
-                        : 'text-ink-secondary hover:text-ink'
+                        ? 'bg-forest text-forest-ink'
+                        : 'text-ink-secondary hover:bg-sage-soft hover:text-ink'
                     }`}
                   >
                     <Mic className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
@@ -229,8 +228,8 @@ export function RequestPage() {
                     onClick={() => handleModeSwitch('upload')}
                     className={`inline-flex h-9 items-center gap-1.5 rounded-[7px] px-3.5 text-[13px] font-medium transition-colors ${
                       inputMode === 'upload'
-                        ? 'bg-surface text-ink shadow-[var(--shadow-sheet)]'
-                        : 'text-ink-secondary hover:text-ink'
+                        ? 'bg-forest text-forest-ink'
+                        : 'text-ink-secondary hover:bg-sage-soft hover:text-ink'
                     }`}
                   >
                     <Upload className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
@@ -239,15 +238,22 @@ export function RequestPage() {
                 </>
               ) : null}
             </div>
-
-            {!voiceCaps.enabled ? (
-              <p className="text-[12.5px] text-ink-muted">{t.voice.disabledNotice}</p>
-            ) : inputMode !== 'type' ? (
-              <p className="rounded-[8px] border border-border bg-surface px-3.5 py-2 text-[12.5px] text-ink-secondary">
-                {t.voice.englishOnlyNotice}
-              </p>
-            ) : null}
           </div>
+
+          {!voiceCaps.enabled ? (
+            <p className="mt-3 text-[12.5px] text-ink-muted">{t.voice.disabledNotice}</p>
+          ) : inputMode !== 'type' ? (
+            <p className="mt-3 rounded-[8px] border border-border bg-paper px-3.5 py-2 text-[12.5px] text-ink-secondary">
+              {t.voice.englishOnlyNotice}
+            </p>
+          ) : null}
+        </div>
+      </div>
+
+      <div className="mx-auto max-w-[1440px] px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
+      <div className="grid gap-8 lg:grid-cols-12">
+        {/* Main document editor */}
+        <div className="lg:col-span-8">
 
           {inputMode !== 'type' && voiceCaps.enabled ? (
             <div className="space-y-5">
@@ -353,7 +359,7 @@ export function RequestPage() {
           <form
             onSubmit={handleAnalyse}
             noValidate
-            className="rounded-[12px] border border-border-strong bg-surface p-5 shadow-[var(--shadow-sheet)] sm:p-7"
+            className="rounded-[12px] border border-border-strong bg-paper p-5 shadow-[var(--shadow-folio)] sm:p-7"
           >
             {/* Error summary with retry (client text is ALWAYS preserved) */}
             {analyzeError ? (
@@ -552,7 +558,7 @@ export function RequestPage() {
         </div>
 
         {/* Right rail: privacy notice, draft controls, Stage 1 disclosure */}
-        <aside className="flex flex-col gap-4 lg:col-span-4 lg:pt-[76px]">
+        <aside className="flex flex-col gap-4 lg:col-span-4">
           <section className="rounded-[10px] border border-border bg-surface p-5 shadow-[var(--shadow-sheet)]">
             <div className="flex items-center gap-2">
               <Lock className="h-4 w-4 text-olive" strokeWidth={1.75} aria-hidden="true" />
@@ -654,6 +660,7 @@ export function RequestPage() {
             ) : null}
           </section>
         </aside>
+      </div>
       </div>
     </div>
   )

@@ -334,39 +334,43 @@ export function ScopeGuardPage() {
   const displayImpact = preview?.impact ?? diffResult?.impact
 
   return (
-    <div className="mx-auto max-w-[1440px] px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
-      <div className="mb-5 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-        <div>
-          <div className="mb-2 inline-flex items-center gap-1.5 rounded-[6px] border border-olive/30 bg-sage-soft px-2.5 py-1 text-[12px] font-medium text-olive">
-            <ShieldCheck className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
-            <span>Version V{latestSnap.versionNumber} · rev {curRev}</span>
+    <div className="bg-cream">
+      <div className="workspace-header-band">
+        <div className="mx-auto flex max-w-[1440px] flex-col gap-4 px-4 py-6 sm:px-6 lg:flex-row lg:items-end lg:justify-between lg:px-8">
+          <div>
+            <div className="mb-2 inline-flex items-center gap-1.5 rounded-[6px] border border-forest-line bg-forest px-2.5 py-1 font-mono-data text-[11.5px] font-medium text-brass-bright">
+              <ShieldCheck className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
+              <span>Version V{latestSnap.versionNumber} · rev {curRev}</span>
+            </div>
+            <h1 className="editorial-title text-[clamp(1.75rem,2.6vw,2.25rem)] font-medium leading-[1.16] tracking-[-0.02em] text-ink">
+              {t.scopeGuard.title}
+            </h1>
+            <p className="mt-1.5 max-w-3xl text-[14px] text-ink-secondary">{t.scopeGuard.subtitle}</p>
           </div>
-          <h1 className="editorial-title text-[clamp(1.75rem,2.6vw,2.15rem)] font-medium leading-[1.2] tracking-[-0.015em] text-ink">
-            {t.scopeGuard.title}
-          </h1>
-          <p className="mt-1.5 max-w-3xl text-[14px] text-ink-secondary">{t.scopeGuard.subtitle}</p>
-        </div>
 
-        <div className="flex shrink-0 flex-wrap items-center gap-2">
-          {diffResult ? (
-            <button
-              type="button"
-              onClick={() => void handleCopyReport()}
+          <div className="flex shrink-0 flex-wrap items-center gap-2">
+            {diffResult ? (
+              <button
+                type="button"
+                onClick={() => void handleCopyReport()}
+                className="inline-flex h-9 items-center gap-1.5 rounded-[8px] border border-border-strong bg-surface px-3 text-[13px] font-medium text-ink hover:bg-sage-soft"
+              >
+                <ClipboardCopy className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>{copiedReport ? 'Copied report' : t.scopeGuard.copyReportBtn}</span>
+              </button>
+            ) : null}
+            <Link
+              to="/brief"
               className="inline-flex h-9 items-center gap-1.5 rounded-[8px] border border-border-strong bg-surface px-3 text-[13px] font-medium text-ink hover:bg-sage-soft"
             >
-              <ClipboardCopy className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>{copiedReport ? 'Copied report' : t.scopeGuard.copyReportBtn}</span>
-            </button>
-          ) : null}
-          <Link
-            to="/brief"
-            className="inline-flex h-9 items-center gap-1.5 rounded-[8px] border border-border-strong bg-surface px-3 text-[13px] font-medium text-ink hover:bg-sage-soft"
-          >
-            <span>{t.nav.brief}</span>
-            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-          </Link>
+              <span>{t.nav.brief}</span>
+              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </Link>
+          </div>
         </div>
       </div>
+
+      <div className="mx-auto max-w-[1440px] px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
 
       {errorMsg ? (
         <div role="alert" className="mb-4 flex items-start gap-2 rounded-[8px] border border-missing-border bg-missing-bg px-4 py-3 text-[13px] text-missing-ink">
@@ -459,40 +463,43 @@ export function ScopeGuardPage() {
             </div>
           </section>
 
-          {/* Impact Dashboard */}
+          {/* Impact Dashboard — signature dark-forest SCE / DBR readout band */}
           {displayImpact ? (
-            <section aria-label="Change impact metrics" className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-              <div className="rounded-[10px] border border-border bg-surface p-3.5">
-                <span className="block text-[11px] font-medium text-ink-muted">Baseline → Proposed PRS</span>
-                <span className="mt-1 block tabular-nums text-[19px] font-semibold text-ink">
+            <section
+              aria-label="Change impact metrics"
+              className="forest-band drafting-grid-dark grid gap-px overflow-hidden rounded-[14px] border border-forest-line bg-forest-line shadow-[var(--shadow-folio)] sm:grid-cols-2 lg:grid-cols-4"
+            >
+              <div className="bg-forest p-4 text-forest-ink">
+                <span className="block text-[11px] font-medium text-forest-muted">Baseline → Proposed PRS</span>
+                <span className="editorial-title mt-1.5 block tabular-nums text-[22px] font-medium leading-tight text-forest-ink">
                   {fmtPct(displayImpact.baselinePrsExact)} → {fmtPct(displayImpact.proposedPrsExact)}
                 </span>
-                <span className="text-[11.5px] tabular-nums text-ink-secondary">{fmtDelta(displayImpact.prsDeltaPoints)}</span>
+                <span className="font-mono-data mt-1 block text-[11.5px] text-[#8dd8a1]">{fmtDelta(displayImpact.prsDeltaPoints)}</span>
               </div>
-              <div className="rounded-[10px] border border-border-strong bg-sage-soft/50 p-3.5">
-                <span className="block text-[11px] font-semibold text-olive">Scope Change Exposure (SCE)</span>
-                <span className="mt-1 block tabular-nums text-[19px] font-semibold text-olive">
+              <div className="bg-forest-elevated p-4 text-forest-ink">
+                <span className="block text-[11px] font-semibold text-brass-bright">Scope Change Exposure (SCE)</span>
+                <span className="editorial-title mt-1.5 block tabular-nums text-[26px] font-medium leading-tight text-brass-bright">
                   {fmtPct(displayImpact.sceExact)}
                 </span>
-                <span className="text-[11.5px] tabular-nums text-ink-secondary">
+                <span className="font-mono-data mt-1 block text-[11px] text-forest-muted">
                   {displayImpact.sceChangedWeight}/{displayImpact.sceUnionWeight} union weight
                 </span>
               </div>
-              <div className="rounded-[10px] border border-border bg-surface p-3.5">
-                <span className="block text-[11px] font-medium text-ink-muted">Dependency Blast Radius (DBR)</span>
-                <span className="mt-1 block tabular-nums text-[19px] font-semibold text-ink">
+              <div className="bg-forest p-4 text-forest-ink">
+                <span className="block text-[11px] font-medium text-forest-muted">Dependency Blast Radius (DBR)</span>
+                <span className="editorial-title mt-1.5 block tabular-nums text-[24px] font-medium leading-tight text-forest-ink">
                   {displayImpact.dbrCount} indirect
                 </span>
-                <span className="text-[11.5px] tabular-nums text-ink-secondary">
+                <span className="font-mono-data mt-1 block text-[11px] text-forest-muted">
                   {displayImpact.directChangedCount} direct · {displayImpact.combinedAffectedCount} total
                 </span>
               </div>
-              <div className="rounded-[10px] border border-border bg-surface p-3.5">
-                <span className="block text-[11px] font-medium text-ink-muted">Inferred / Blockers</span>
-                <span className="mt-1 block tabular-nums text-[19px] font-semibold text-ink">
+              <div className="bg-forest p-4 text-forest-ink">
+                <span className="block text-[11px] font-medium text-forest-muted">Inferred / Blockers</span>
+                <span className="editorial-title mt-1.5 block tabular-nums text-[24px] font-medium leading-tight text-forest-ink">
                   {displayImpact.affectedExistingBlockerIds.length} blocker(s)
                 </span>
-                <span className="text-[11.5px] tabular-nums text-ink-secondary">
+                <span className="font-mono-data mt-1 block text-[11px] text-forest-muted">
                   +{displayImpact.newBlockerIds.length} new · {displayImpact.inferredCandidateImpacts.length} inferred
                 </span>
               </div>
@@ -718,17 +725,30 @@ export function ScopeGuardPage() {
               </p>
             ) : null}
 
-            <ul className="mt-3 space-y-2.5">
-              {activeSnapshots.map((snap, idx) => (
-                <li key={snap.snapshotId} className="rounded-[8px] border border-border bg-cream/40 p-3 text-[12.5px]">
+            <ol className="relative mt-4 space-y-3 pl-5 before:absolute before:bottom-3 before:left-[7px] before:top-3 before:w-[1.5px] before:bg-border-strong">
+              {activeSnapshots.map((snap, idx) => {
+                const isCurrent = idx === activeSnapshots.length - 1
+                return (
+                <li
+                  key={snap.snapshotId}
+                  className="relative rounded-[9px] border border-border bg-cream/45 p-3 text-[12.5px]"
+                >
+                  <span
+                    aria-hidden="true"
+                    className={`absolute -left-[18px] top-4 h-3 w-3 rounded-full border-2 ${
+                      isCurrent
+                        ? 'border-forest bg-brass-bright'
+                        : 'border-olive bg-paper'
+                    }`}
+                  />
                   <div className="flex items-start justify-between gap-2">
                     <div>
                       <p className="font-semibold text-ink">{snap.versionName}</p>
-                      <p className="mt-0.5 tabular-nums text-[11.5px] text-ink-muted">
-                        PRS: {snap.analysis.readiness.score ?? 'N/A'}% · Rev {snap.scopeRevisionId} · {snap.changeCount} change(s)
+                      <p className="font-mono-data mt-0.5 text-[11px] text-ink-muted">
+                        PRS {snap.analysis.readiness.score ?? 'N/A'}% · {snap.scopeRevisionId} · {snap.changeCount} Δ
                       </p>
                     </div>
-                    {idx === activeSnapshots.length - 1 ? (
+                    {isCurrent ? (
                       <span className="rounded-[5px] border border-confirmed-border bg-confirmed-bg px-1.5 py-0.5 text-[10.5px] font-medium text-confirmed-ink">
                         Current
                       </span>
@@ -746,8 +766,9 @@ export function ScopeGuardPage() {
                     </button>
                   ) : null}
                 </li>
-              ))}
-            </ul>
+                )
+              })}
+            </ol>
 
             {activeSnapshots.length >= 2 ? (
               <button
@@ -769,6 +790,7 @@ export function ScopeGuardPage() {
             ) : null}
           </section>
         </aside>
+      </div>
       </div>
     </div>
   )

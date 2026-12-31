@@ -271,29 +271,33 @@ export function BriefPage() {
   )
 
   return (
-    <div className="mx-auto max-w-[1040px] px-4 py-6 print:p-0 sm:px-6 lg:px-8 lg:py-8">
-      <div className="no-print mb-5 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <h1 className="editorial-title text-[clamp(1.75rem,2.6vw,2.15rem)] font-medium leading-[1.2] tracking-[-0.015em] text-ink">
-            {t.brief.title}
-          </h1>
-          <p className="mt-1.5 text-[14px] text-ink-secondary">
-            {t.brief.subtitle}
-          </p>
-        </div>
+    <div className="bg-desk print:bg-white">
+      <div className="no-print workspace-header-band">
+        <div className="mx-auto flex max-w-[1040px] flex-col gap-4 px-4 py-6 sm:flex-row sm:items-end sm:justify-between sm:px-6 lg:px-8">
+          <div>
+            <h1 className="editorial-title text-[clamp(1.75rem,2.6vw,2.25rem)] font-medium leading-[1.16] tracking-[-0.02em] text-ink">
+              {t.brief.title}
+            </h1>
+            <p className="mt-1.5 text-[14px] text-ink-secondary">
+              {t.brief.subtitle}
+            </p>
+          </div>
 
-        <div className="flex shrink-0 flex-wrap items-center gap-2.5">
-          <CopyButton text={fullBriefText} label={t.brief.copyBrief} size="md" />
-          <button
-            type="button"
-            onClick={() => window.print()}
-            className="inline-flex h-9 items-center gap-2 rounded-[8px] bg-olive px-4 text-[13px] font-medium text-surface transition-[background-color,transform] duration-150 hover:bg-olive-hover active:scale-[0.98]"
-          >
-            <Printer className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
-            <span>{t.brief.printPdf}</span>
-          </button>
+          <div className="flex shrink-0 flex-wrap items-center gap-2.5">
+            <CopyButton text={fullBriefText} label={t.brief.copyBrief} size="md" />
+            <button
+              type="button"
+              onClick={() => window.print()}
+              className="inline-flex h-9 items-center gap-2 rounded-[8px] bg-olive px-4 text-[13px] font-medium text-surface transition-[background-color,transform] duration-150 hover:bg-olive-hover active:scale-[0.98]"
+            >
+              <Printer className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+              <span>{t.brief.printPdf}</span>
+            </button>
+          </div>
         </div>
       </div>
+
+      <div className="mx-auto max-w-[1040px] px-4 py-7 print:max-w-none print:p-0 sm:px-6 lg:px-8 lg:py-9">
 
       {/* Brief Output Language & Original Appendix Controls */}
       <div className="no-print mb-4 flex flex-wrap items-center justify-between gap-3 rounded-[10px] border border-border bg-surface px-4 py-3 text-[13px]">
@@ -373,8 +377,10 @@ export function BriefPage() {
         />
       </div>
 
-      {/* Document folio */}
-      <article className="print-sheet rounded-[12px] border border-border-strong bg-surface p-6 shadow-[var(--shadow-sheet)] sm:p-10">
+      {/* Document folio floating on darker linen desk with top olive binding rule */}
+      <article className="print-sheet overflow-hidden rounded-[12px] border border-border-strong bg-paper shadow-[var(--shadow-folio)]">
+        <div className="print-sheet-binding h-[3px] w-full bg-olive" aria-hidden="true" />
+        <div className="p-6 print:p-0 sm:p-10">
         {/* Document header */}
         <header className="border-b border-border pb-6">
           <div className="flex flex-wrap items-center justify-between gap-2 text-[12px] text-ink-muted">
@@ -728,7 +734,9 @@ export function BriefPage() {
             </p>
           </section>
         ) : null}
+        </div>
       </article>
+      </div>
     </div>
   )
 }

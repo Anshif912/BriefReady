@@ -64,15 +64,44 @@ function RecommendationCard({
           <h2 className="mt-2 text-[16px] font-semibold leading-snug text-ink">{item.title}</h2>
         </div>
 
-        <div className="shrink-0 rounded-[8px] border border-border bg-sage-soft/55 px-3 py-1.5 text-right">
-          <span className="block text-[10.5px] font-medium text-ink-muted">ReRPA</span>
-          <span className="tabular-nums text-[18px] font-semibold leading-tight text-olive">
+        <div className="shrink-0 rounded-[9px] border border-forest-line bg-forest px-3.5 py-2 text-right text-forest-ink">
+          <span className="block font-mono-data text-[10.5px] text-brass-bright">ReRPA</span>
+          <span className="editorial-title tabular-nums text-[22px] font-medium leading-tight text-forest-ink">
             {item.rerpa.displayScore.toFixed(1)}
           </span>
         </div>
       </div>
 
       <p className="mt-2.5 text-[13.5px] leading-relaxed text-ink-secondary">{item.description}</p>
+
+      {/* Inline visible 5-factor ReRPA mini-bars so prioritization is instantly readable */}
+      <div
+        aria-label="ReRPA factor visual summary"
+        className="mt-3.5 grid grid-cols-5 gap-3 rounded-[8px] border border-border bg-sage-tint/70 px-3.5 py-2.5"
+      >
+        {[
+          { code: 'V', label: 'Value', val: item.rerpa.factors.value },
+          { code: 'F', label: 'Fit', val: item.rerpa.factors.scopeRelevance },
+          { code: 'R', label: 'Risk', val: item.rerpa.factors.riskReduction },
+          { code: 'D', label: 'Deps', val: item.rerpa.factors.dependencyCompatibility },
+          { code: '1−E', label: 'Ease', val: Math.max(0, 1 - item.rerpa.factors.effort) },
+        ].map((f) => (
+          <div key={f.code} className="min-w-0">
+            <div className="flex items-baseline justify-between gap-2 text-[10.5px]">
+              <span className="font-mono-data shrink-0 font-medium text-ink">{f.code}</span>
+              <span className="font-mono-data hidden shrink-0 text-ink-muted sm:inline">
+                {f.val.toFixed(2)}
+              </span>
+            </div>
+            <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-border/80">
+              <div
+                className="bar-grow h-full rounded-full bg-olive"
+                style={{ width: `${Math.round(Math.max(0, Math.min(1, f.val)) * 100)}%` }}
+              />
+            </div>
+          </div>
+        ))}
+      </div>
 
       <div className="mt-3.5 grid gap-x-6 gap-y-2 border-l-2 border-border-strong pl-3.5 text-[12.5px] sm:grid-cols-2">
         <div>
@@ -261,38 +290,42 @@ export function RecommendationsPage() {
   }
 
   return (
-    <div className="mx-auto max-w-[1440px] px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
-      <div className="mb-5 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-        <div>
-          <h1 className="editorial-title text-[clamp(1.75rem,2.6vw,2.15rem)] font-medium leading-[1.2] tracking-[-0.015em] text-ink">
-            {t.recommend.title}
-          </h1>
-          <p className="mt-1.5 max-w-2xl text-[14px] text-ink-secondary">{t.recommend.subtitle}</p>
-        </div>
+    <div className="bg-cream">
+      <div className="workspace-header-band">
+        <div className="mx-auto flex max-w-[1440px] flex-col gap-4 px-4 py-6 sm:px-6 lg:flex-row lg:items-end lg:justify-between lg:px-8">
+          <div>
+            <h1 className="editorial-title text-[clamp(1.75rem,2.6vw,2.25rem)] font-medium leading-[1.16] tracking-[-0.02em] text-ink">
+              {t.recommend.title}
+            </h1>
+            <p className="mt-1.5 max-w-2xl text-[14px] text-ink-secondary">{t.recommend.subtitle}</p>
+          </div>
 
-        <div className="flex shrink-0 flex-wrap items-center gap-2.5">
-          <button
-            type="button"
-            disabled={isGeneratingRecommendations}
-            onClick={() => void runGenerateRecommendations()}
-            className="inline-flex h-10 items-center gap-2 rounded-[8px] bg-olive px-4 text-[13.5px] font-medium text-surface hover:bg-olive-hover disabled:opacity-60"
-          >
-            {isGeneratingRecommendations ? (
-              <Loader2 className="h-4 w-4 animate-spin" strokeWidth={1.75} aria-hidden="true" />
-            ) : (
-              <PlusCircle className="h-4 w-4" strokeWidth={1.65} aria-hidden="true" />
-            )}
-            <span>{isGeneratingRecommendations ? t.recommend.generatingBtn : t.recommend.generateBtn}</span>
-          </button>
-          <Link
-            to="/brief"
-            className="inline-flex h-10 items-center gap-1.5 rounded-[8px] border border-border-strong bg-surface px-3.5 text-[13px] font-medium text-ink hover:bg-sage-soft"
-          >
-            <span>{t.nav.brief}</span>
-            <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
-          </Link>
+          <div className="flex shrink-0 flex-wrap items-center gap-2.5">
+            <button
+              type="button"
+              disabled={isGeneratingRecommendations}
+              onClick={() => void runGenerateRecommendations()}
+              className="inline-flex h-10 items-center gap-2 rounded-[8px] bg-olive px-4 text-[13.5px] font-medium text-surface hover:bg-olive-hover disabled:opacity-60"
+            >
+              {isGeneratingRecommendations ? (
+                <Loader2 className="h-4 w-4 animate-spin" strokeWidth={1.75} aria-hidden="true" />
+              ) : (
+                <PlusCircle className="h-4 w-4" strokeWidth={1.65} aria-hidden="true" />
+              )}
+              <span>{isGeneratingRecommendations ? t.recommend.generatingBtn : t.recommend.generateBtn}</span>
+            </button>
+            <Link
+              to="/brief"
+              className="inline-flex h-10 items-center gap-1.5 rounded-[8px] border border-border-strong bg-surface px-3.5 text-[13px] font-medium text-ink hover:bg-sage-soft"
+            >
+              <span>{t.nav.brief}</span>
+              <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
+            </Link>
+          </div>
         </div>
       </div>
+
+      <div className="mx-auto max-w-[1440px] px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
 
       {/* Status & PRS invariance bar */}
       <div className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-[10px] border border-border bg-surface px-4 py-3 text-[13px]">
@@ -365,13 +398,21 @@ export function RecommendationsPage() {
 
         {/* Proposed Scope Additions & Explicit Approval Rail */}
         <aside className="space-y-4 lg:col-span-4">
-          <section className="rounded-[12px] border border-border-strong bg-surface p-5 shadow-[var(--shadow-sheet)]">
-            <h2 className="text-[15px] font-semibold text-ink">
-              {t.recommend.proposedHeading} ({acceptedItems.length})
-            </h2>
-            <p className="mt-1 text-[12.5px] leading-relaxed text-ink-secondary">
-              {t.recommend.unchangedPrsNote}
-            </p>
+          <section className="overflow-hidden rounded-[12px] border border-border-strong bg-surface shadow-[var(--shadow-folio)]">
+            <div className="forest-band bg-forest px-5 py-4 text-forest-ink">
+              <div className="flex items-center justify-between gap-2">
+                <h2 className="text-[15px] font-semibold text-forest-ink">
+                  {t.recommend.proposedHeading} ({acceptedItems.length})
+                </h2>
+                <span className="font-mono-data rounded-[5px] border border-forest-line bg-forest-elevated px-2 py-0.5 text-[11px] text-brass-bright">
+                  Approval rail
+                </span>
+              </div>
+              <p className="mt-1 text-[12px] leading-relaxed text-forest-muted">
+                {t.recommend.unchangedPrsNote}
+              </p>
+            </div>
+            <div className="p-5">
 
             {acceptedItems.length === 0 ? (
               <p className="mt-4 rounded-[8px] border border-dashed border-border bg-cream/50 p-3 text-[12.5px] text-ink-muted">
@@ -467,8 +508,10 @@ export function RecommendationsPage() {
                 </div>
               </div>
             )}
+            </div>
           </section>
         </aside>
+      </div>
       </div>
     </div>
   )

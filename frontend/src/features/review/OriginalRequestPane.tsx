@@ -38,28 +38,28 @@ export function OriginalRequestPane({
   return (
     <section
       aria-label="Original client request"
-      className="flex flex-col overflow-hidden rounded-[12px] border border-border-strong bg-surface shadow-[var(--shadow-sheet)] lg:sticky lg:top-[124px] lg:max-h-[calc(100vh-148px)]"
+      className="flex flex-col overflow-hidden rounded-[12px] border border-border-strong bg-paper shadow-[var(--shadow-folio)] lg:sticky lg:top-[124px] lg:max-h-[calc(100vh-148px)]"
     >
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border bg-sage-soft/60 px-5 py-3.5">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border bg-desk px-5 py-3.5">
         <div className="flex min-w-0 items-center gap-2">
           <FileText className="h-4 w-4 shrink-0 text-olive" strokeWidth={1.75} aria-hidden="true" />
           <h2 className="truncate text-[14px] font-semibold text-ink">{t.review.originalHeading}</h2>
         </div>
-        <span className="tabular-nums text-[12px] text-ink-muted">
+        <span className="font-mono-data text-[11.5px] text-ink-muted">
           {t.review.unchanged} · {rawText.length.toLocaleString()} chars
         </span>
       </div>
 
       {/* Document metadata strip */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border/80 bg-cream/40 px-5 py-2 text-[12px] text-ink-muted">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border/80 bg-sage-tint/80 px-5 py-2 text-[12px] text-ink-muted">
         <span className="truncate font-medium text-ink-secondary">{projectName}</span>
         {activeReq ? (
           activeReq.status === 'missing' ? (
-            <span className="text-missing-ink font-medium">
+            <span className="font-medium text-missing-ink">
               {activeReq.id}: no source quote (missing requirement)
             </span>
           ) : activeEvidence ? (
-            <span className="tabular-nums text-olive font-medium">
+            <span className="font-mono-data font-medium text-olive">
               {activeReq.id} offsets {activeEvidence.startOffset}–{activeEvidence.endOffset}
             </span>
           ) : null
@@ -69,7 +69,7 @@ export function OriginalRequestPane({
       {/* Verbatim text rendered strictly as safe React text nodes */}
       <div
         ref={containerRef}
-        className="overflow-y-auto px-5 py-6 text-[14.5px] leading-[1.8] text-ink sm:px-6"
+        className="editorial-quote overflow-y-auto px-5 py-6 text-[15.25px] leading-[1.82] text-ink sm:px-6"
       >
         <div className="whitespace-pre-wrap break-words">
           {segments.map((seg) => {

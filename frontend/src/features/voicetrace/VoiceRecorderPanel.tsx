@@ -217,10 +217,17 @@ export function VoiceRecorderPanel({
 
   return (
     <div className="space-y-4">
-      <div className="rounded-[10px] border border-border bg-cream/55 p-4">
+      <div className="forest-band drafting-grid-dark rounded-[12px] border border-forest-line bg-forest p-5 text-forest-ink shadow-[var(--shadow-folio)]">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-2 text-[13.5px] font-medium text-ink">
-            <Mic className="h-4 w-4 text-olive" strokeWidth={1.75} aria-hidden="true" />
+          <div className="flex items-center gap-2.5 text-[13.5px] font-semibold text-forest-ink">
+            {recState === 'recording' ? (
+              <span
+                className="rec-dot-active inline-block h-2.5 w-2.5 rounded-full bg-[#e67c73]"
+                aria-hidden="true"
+              />
+            ) : (
+              <Mic className="h-4 w-4 text-brass-bright" strokeWidth={1.75} aria-hidden="true" />
+            )}
             <span>
               {recState === 'recording'
                 ? 'Recording live English audio'
@@ -230,16 +237,16 @@ export function VoiceRecorderPanel({
                     ? 'Requesting microphone permission...'
                     : audioBlob
                       ? 'Recording ready for review and transcription'
-                      : 'Microphone recorder'}
+                      : 'VoiceTrace studio recorder'}
             </span>
           </div>
-          <span className="tabular-nums text-[13px] font-semibold text-ink-secondary">
+          <span className="font-mono-data rounded-[6px] border border-forest-line bg-forest-elevated px-2.5 py-1 text-[13px] font-medium text-brass-bright">
             {formatSecondsMMSS(elapsed)} / {formatSecondsMMSS(maxDurationSeconds)}
           </span>
         </div>
 
-        <div className="mt-3">
-          <AudioLevelMeter stream={liveStream} active={recState === 'recording'} />
+        <div className="mt-4">
+          <AudioLevelMeter stream={liveStream} active={recState === 'recording'} tone="dark" />
         </div>
 
         <div className="mt-4 flex flex-wrap items-center gap-2">
@@ -247,7 +254,7 @@ export function VoiceRecorderPanel({
             <button
               type="button"
               onClick={handleStart}
-              className="inline-flex h-10 items-center gap-2 rounded-[8px] bg-olive px-4 text-[13.5px] font-medium text-surface hover:bg-olive-hover"
+              className="inline-flex h-10 items-center gap-2 rounded-[8px] bg-sage px-4 text-[13.5px] font-semibold text-forest transition-[background-color,transform] duration-150 hover:bg-paper active:scale-[0.98]"
             >
               <Mic className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
               <span>{t.voice.startRecord}</span>
@@ -260,7 +267,7 @@ export function VoiceRecorderPanel({
                 <button
                   type="button"
                   onClick={handlePauseResume}
-                  className="inline-flex h-10 items-center gap-1.5 rounded-[8px] border border-border-strong bg-surface px-3.5 text-[13.5px] font-medium text-ink hover:bg-sage-soft"
+                  className="inline-flex h-10 items-center gap-1.5 rounded-[8px] border border-forest-line bg-forest-elevated px-3.5 text-[13.5px] font-medium text-forest-ink hover:border-brass-bright/65 hover:bg-forest-line"
                 >
                   {recState === 'recording' ? (
                     <>
@@ -278,7 +285,7 @@ export function VoiceRecorderPanel({
               <button
                 type="button"
                 onClick={handleStop}
-                className="inline-flex h-10 items-center gap-1.5 rounded-[8px] bg-missing-ink px-4 text-[13.5px] font-medium text-surface hover:opacity-90"
+                className="inline-flex h-10 items-center gap-1.5 rounded-[8px] bg-[#b83f35] px-4 text-[13.5px] font-semibold text-white hover:bg-[#9f332b]"
               >
                 <Square className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" />
                 <span>{t.voice.stopRecord}</span>
@@ -292,7 +299,7 @@ export function VoiceRecorderPanel({
                 type="button"
                 onClick={handleDiscard}
                 disabled={isTranscribing}
-                className="inline-flex h-9 items-center gap-1.5 rounded-[8px] border border-border-strong bg-surface px-3 text-[13px] font-medium text-ink hover:bg-sage-soft disabled:opacity-50"
+                className="inline-flex h-9 items-center gap-1.5 rounded-[8px] border border-forest-line bg-forest-elevated px-3 text-[13px] font-medium text-forest-ink hover:border-brass-bright/65 disabled:opacity-50"
               >
                 <Trash2 className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
                 <span>{t.voice.discardRecord}</span>
@@ -304,9 +311,9 @@ export function VoiceRecorderPanel({
                   void handleStart()
                 }}
                 disabled={isTranscribing}
-                className="inline-flex h-9 items-center gap-1.5 rounded-[8px] border border-border-strong bg-surface px-3 text-[13px] font-medium text-ink hover:bg-sage-soft disabled:opacity-50"
+                className="inline-flex h-9 items-center gap-1.5 rounded-[8px] border border-forest-line bg-forest-elevated px-3 text-[13px] font-medium text-forest-ink hover:border-brass-bright/65 disabled:opacity-50"
               >
-                <Mic className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
+                <Mic className="h-3.5 w-3.5 text-brass-bright" strokeWidth={1.75} aria-hidden="true" />
                 <span>{t.voice.recordAgain}</span>
               </button>
             </>
@@ -314,7 +321,7 @@ export function VoiceRecorderPanel({
         </div>
 
         {audioUrl ? (
-          <div className="mt-4">
+          <div className="mt-4 rounded-[8px] bg-paper p-2">
             <audio
               controls
               src={audioUrl}

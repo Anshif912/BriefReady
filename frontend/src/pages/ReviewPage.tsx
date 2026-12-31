@@ -64,25 +64,29 @@ export function ReviewPage() {
   }
 
   return (
-    <div className="mx-auto max-w-[1440px] px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
-      <div className="mb-5 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-        <div>
-          <h1 className="editorial-title text-[clamp(1.75rem,2.6vw,2.15rem)] font-medium leading-[1.2] tracking-[-0.015em] text-ink">
-            {t.review.title}
-          </h1>
-          <p className="mt-1.5 text-[14px] text-ink-secondary">
-            {t.review.subtitle}
-          </p>
-        </div>
+    <div className="bg-cream">
+      <div className="workspace-header-band">
+        <div className="mx-auto flex max-w-[1440px] flex-col gap-4 px-4 py-6 sm:px-6 lg:flex-row lg:items-end lg:justify-between lg:px-8">
+          <div>
+            <h1 className="editorial-title text-[clamp(1.75rem,2.6vw,2.25rem)] font-medium leading-[1.16] tracking-[-0.02em] text-ink">
+              {t.review.title}
+            </h1>
+            <p className="mt-1.5 max-w-2xl text-[14px] text-ink-secondary">
+              {t.review.subtitle}
+            </p>
+          </div>
 
-        <Link
-          to="/intelligence"
-          className="inline-flex h-10 items-center gap-2 self-start rounded-[8px] bg-olive px-4 text-[13.5px] font-medium text-surface transition-[background-color,transform] duration-150 hover:bg-olive-hover active:scale-[0.98] lg:self-auto"
-        >
-          <span>{t.review.openResolve}</span>
-          <ArrowRight className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
-        </Link>
+          <Link
+            to="/intelligence"
+            className="inline-flex h-10 items-center gap-2 self-start rounded-[8px] bg-olive px-4 text-[13.5px] font-medium text-surface transition-[background-color,transform] duration-150 hover:bg-olive-hover active:scale-[0.98] lg:self-auto"
+          >
+            <span>{t.review.openResolve}</span>
+            <ArrowRight className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+          </Link>
+        </div>
       </div>
+
+      <div className="mx-auto max-w-[1440px] px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
 
       <div className="mb-5 flex flex-col gap-2.5">
         <ModeBanner
@@ -293,6 +297,7 @@ export function ReviewPage() {
             </div>
           )}
         </section>
+      </div>
       </div>
     </div>
   )

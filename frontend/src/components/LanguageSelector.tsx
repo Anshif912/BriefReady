@@ -16,7 +16,13 @@ import {
  * 2. Input language hint (passed to extraction without altering original text)
  * 3. Brief output language (used on Brief page when user explicitly translates)
  */
-export function LanguageSelector({ compact = false }: { compact?: boolean }) {
+export function LanguageSelector({
+  compact = false,
+  tone = 'light',
+}: {
+  compact?: boolean
+  tone?: 'light' | 'dark'
+}) {
   const {
     uiLang,
     setUiLang,
@@ -28,6 +34,7 @@ export function LanguageSelector({ compact = false }: { compact?: boolean }) {
   } = useI18n()
   const [open, setOpen] = useState(false)
   const containerRef = useRef<HTMLDivElement | null>(null)
+  const isDark = tone === 'dark'
 
   useEffect(() => {
     if (!open) return
@@ -57,11 +64,17 @@ export function LanguageSelector({ compact = false }: { compact?: boolean }) {
         aria-expanded={open}
         aria-haspopup="dialog"
         aria-label={`${t.app.languageButton}: ${currentShort}`}
-        className={`inline-flex h-9 items-center gap-1.5 whitespace-nowrap rounded-[8px] border border-border-strong bg-surface text-[13px] font-medium text-ink transition-colors duration-150 hover:bg-sage-soft ${
-          compact ? 'px-2.5' : 'px-3'
-        }`}
+        className={`inline-flex h-9 items-center gap-1.5 whitespace-nowrap rounded-[8px] border text-[13px] font-medium transition-colors duration-150 ${
+          isDark
+            ? 'border-forest-line bg-forest-elevated text-forest-ink hover:border-brass-bright/65 hover:bg-forest-line'
+            : 'border-border-strong bg-surface text-ink hover:bg-sage-soft'
+        } ${compact ? 'px-2.5' : 'px-3'}`}
       >
-        <Globe className="h-3.5 w-3.5 text-ink-secondary" strokeWidth={1.75} aria-hidden="true" />
+        <Globe
+          className={`h-3.5 w-3.5 ${isDark ? 'text-forest-muted' : 'text-ink-secondary'}`}
+          strokeWidth={1.75}
+          aria-hidden="true"
+        />
         <span className={compact ? 'text-[12px]' : ''}>{currentShort}</span>
       </button>
 

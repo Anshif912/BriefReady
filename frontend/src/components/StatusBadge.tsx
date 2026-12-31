@@ -75,18 +75,31 @@ export function PriorityBadge({ tier }: { tier: PriorityTier }) {
   )
 }
 
-export function AnalysisModeBadge({ mode }: { mode: AnalysisMode }) {
+export function AnalysisModeBadge({
+  mode,
+  tone = 'light',
+}: {
+  mode: AnalysisMode
+  tone?: 'light' | 'dark'
+}) {
   const { t } = useI18n()
   const labels: Record<AnalysisMode, string> = {
     sample: t.status.modeSample,
     ai_assisted: t.status.modeAi,
     rule_based: t.status.modeRule,
   }
-  const styles: Record<AnalysisMode, string> = {
-    sample: 'bg-sage-soft text-ink-secondary border-border-strong',
-    ai_assisted: 'bg-confirmed-bg text-confirmed-ink border-confirmed-border',
-    rule_based: 'bg-unclear-bg text-unclear-ink border-unclear-border',
-  }
+  const styles: Record<AnalysisMode, string> =
+    tone === 'dark'
+      ? {
+          sample: 'bg-forest-elevated text-forest-muted border-forest-line',
+          ai_assisted: 'bg-[#1f4c2b]/65 text-[#b7ecc6] border-[#7fd196]/45',
+          rule_based: 'bg-forest-elevated text-brass-bright border-brass-bright/45',
+        }
+      : {
+          sample: 'bg-sage-soft text-ink-secondary border-border-strong',
+          ai_assisted: 'bg-confirmed-bg text-confirmed-ink border-confirmed-border',
+          rule_based: 'bg-unclear-bg text-unclear-ink border-unclear-border',
+        }
 
   const Icon =
     mode === 'sample' ? FlaskConical : mode === 'ai_assisted' ? Cpu : ShieldAlert

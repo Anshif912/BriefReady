@@ -42,6 +42,13 @@ function RequirementNode({ data }: NodeProps<Node<ReqNodeData>>) {
         ? 'border-unclear-border'
         : 'border-confirmed-border'
 
+  const topEdgeClass =
+    data.status === 'missing'
+      ? 'border-t-[2.5px] border-t-missing-ink'
+      : data.status === 'unclear'
+        ? 'border-t-[2.5px] border-t-brass'
+        : 'border-t-[2.5px] border-t-confirmed-ink'
+
   const badgeTone =
     data.status === 'missing'
       ? 'text-missing-ink'
@@ -58,15 +65,15 @@ function RequirementNode({ data }: NodeProps<Node<ReqNodeData>>) {
 
   return (
     <div
-      className={`w-[224px] rounded-[8px] border bg-surface px-3 py-2.5 shadow-[var(--shadow-sheet)] ${borderClass}`}
+      className={`w-[224px] rounded-[9px] border bg-paper px-3 py-2.5 shadow-[var(--shadow-sheet)] ${borderClass} ${topEdgeClass}`}
     >
       <Handle
         type="target"
         position={Position.Left}
-        className="!h-2 !w-2 !border-surface !bg-border-strong"
+        className="!h-2 !w-2 !border-paper !bg-border-strong"
       />
       <div className="flex items-center justify-between gap-2">
-        <span className="tabular-nums text-[11px] font-semibold text-ink-muted">
+        <span className="font-mono-data text-[10.5px] font-medium text-ink-muted">
           {data.reqId}
           {data.weight ? ` · w=${data.weight}` : ''}
         </span>
@@ -241,15 +248,15 @@ export function DependencyGraph({
           type: 'default',
           label: dep.type === 'blocks' ? 'blocks' : dep.type === 'clarifies' ? 'clarifies' : 'impacts',
           labelStyle: {
-            fill: isHighlighted ? '#20291B' : '#46523D',
-            fontSize: 10.5,
+            fill: isHighlighted ? '#1d2616' : '#43503a',
+            fontSize: 10,
             fontWeight: 500,
-            fontFamily: 'Manrope, sans-serif',
+            fontFamily: '"IBM Plex Mono", ui-monospace, monospace',
           },
           labelBgStyle: {
-            fill: '#FFFFFF',
+            fill: '#fdfdf9',
             fillOpacity: 0.96,
-            stroke: '#D5DDD0',
+            stroke: '#c7d1bf',
             strokeWidth: 1,
           },
           labelBgPadding: [6, 3],
@@ -272,7 +279,7 @@ export function DependencyGraph({
 
   return (
     <div
-      className="h-[460px] w-full overflow-hidden rounded-[10px] border border-border bg-cream/60 sm:h-[520px]"
+      className="h-[460px] w-full overflow-hidden rounded-[14px] border border-border-strong bg-sage-tint shadow-[var(--shadow-folio)] sm:h-[520px]"
       role="region"
       aria-label="Interactive requirement dependency graph. Use the readable list view toggle for keyboard table navigation."
     >
@@ -287,9 +294,9 @@ export function DependencyGraph({
         maxZoom={1.5}
         nodesDraggable={false}
         onNodeClick={(_event, node) => onSelectNode(node.id)}
-        style={{ backgroundColor: '#F5F7EF' }}
+        style={{ backgroundColor: '#eef2e8' }}
       >
-        <Background color="#D5DDD0" gap={20} size={1} />
+        <Background color="#c5cfbc" gap={22} size={1.15} />
         <Controls showInteractive={false} />
       </ReactFlow>
     </div>

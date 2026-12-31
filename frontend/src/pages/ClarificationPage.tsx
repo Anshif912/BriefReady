@@ -87,28 +87,32 @@ export function ClarificationPage() {
   }
 
   return (
-    <div className="mx-auto max-w-[1440px] px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
-      <div className="mb-5 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-        <div>
-          <h1 className="editorial-title text-[clamp(1.75rem,2.6vw,2.15rem)] font-medium leading-[1.2] tracking-[-0.015em] text-ink">
-            {t.clarification.title}
-          </h1>
-          <p className="mt-1.5 max-w-2xl text-[14px] text-ink-secondary">
-            {t.clarification.subtitle}
-          </p>
-        </div>
+    <div className="bg-cream">
+      <div className="workspace-header-band">
+        <div className="mx-auto flex max-w-[1440px] flex-col gap-4 px-4 py-6 sm:px-6 lg:flex-row lg:items-end lg:justify-between lg:px-8">
+          <div>
+            <h1 className="editorial-title text-[clamp(1.75rem,2.6vw,2.25rem)] font-medium leading-[1.16] tracking-[-0.02em] text-ink">
+              {t.clarification.title}
+            </h1>
+            <p className="mt-1.5 max-w-2xl text-[14px] text-ink-secondary">
+              {t.clarification.subtitle}
+            </p>
+          </div>
 
-        <div className="flex shrink-0 flex-wrap items-center gap-2.5">
-          <CopyButton text={copyAllPayload} label={t.clarification.copyAll} size="md" />
-          <Link
-            to="/brief"
-            className="inline-flex h-9 items-center gap-2 rounded-[8px] bg-olive px-4 text-[13px] font-medium text-surface transition-[background-color,transform] duration-150 hover:bg-olive-hover active:scale-[0.98]"
-          >
-            <span>{t.clarification.openBrief}</span>
-            <ArrowRight className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
-          </Link>
+          <div className="flex shrink-0 flex-wrap items-center gap-2.5">
+            <CopyButton text={copyAllPayload} label={t.clarification.copyAll} size="md" />
+            <Link
+              to="/brief"
+              className="inline-flex h-9 items-center gap-2 rounded-[8px] bg-olive px-4 text-[13px] font-medium text-surface transition-[background-color,transform] duration-150 hover:bg-olive-hover active:scale-[0.98]"
+            >
+              <span>{t.clarification.openBrief}</span>
+              <ArrowRight className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+            </Link>
+          </div>
         </div>
       </div>
+
+      <div className="mx-auto max-w-[1440px] px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
 
       <div className="mb-5">
         <ModeBanner
@@ -141,23 +145,24 @@ export function ClarificationPage() {
       ) : null}
 
       {/* Progress, recalculate CTA & filter bar */}
-      <div className="mb-5 flex flex-col gap-3 rounded-[10px] border border-border bg-surface p-4 shadow-[var(--shadow-sheet)] lg:flex-row lg:items-center lg:justify-between">
-        <div className="flex flex-wrap items-center gap-3 text-[13.5px]">
-          <span className="font-semibold text-ink tabular-nums">
-            {resolvedCount} of {sortedQuestions.length} draft answers recorded
-          </span>
-          {!isSample && analysis.readiness.score !== null ? (
-            <span className="tabular-nums text-[12.5px] text-ink-secondary">
-              Current readiness: <strong>{analysis.readiness.score}%</strong> ({analysis.readiness.assessment})
+      <div className="mb-5 overflow-hidden rounded-[10px] border border-border-strong bg-surface shadow-[var(--shadow-sheet)]">
+        <div className="flex flex-col gap-3 p-4 lg:flex-row lg:items-center lg:justify-between">
+          <div className="flex flex-wrap items-center gap-3 text-[13.5px]">
+            <span className="font-semibold text-ink tabular-nums">
+              {resolvedCount} of {sortedQuestions.length} draft answers recorded
             </span>
-          ) : (
-            <span className="text-[12.5px] text-ink-muted">
-              Sample mode (live recalculation runs on analysed requests)
-            </span>
-          )}
-        </div>
+            {!isSample && analysis.readiness.score !== null ? (
+              <span className="font-mono-data text-[12px] text-ink-secondary">
+                PRS <strong>{analysis.readiness.score}%</strong> ({analysis.readiness.assessment})
+              </span>
+            ) : (
+              <span className="text-[12.5px] text-ink-muted">
+                Sample mode (live recalculation runs on analysed requests)
+              </span>
+            )}
+          </div>
 
-        <div className="flex flex-wrap items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
           {!isSample ? (
             <button
               type="button"
@@ -197,6 +202,19 @@ export function ClarificationPage() {
               </button>
             ))}
           </div>
+        </div>
+        </div>
+        <div className="h-1 w-full bg-sage-soft" aria-hidden="true">
+          <div
+            className="h-full bg-olive transition-[width] duration-300"
+            style={{
+              width: `${
+                sortedQuestions.length > 0
+                  ? Math.round((resolvedCount / sortedQuestions.length) * 100)
+                  : 0
+              }%`,
+            }}
+          />
         </div>
       </div>
 
@@ -242,12 +260,12 @@ export function ClarificationPage() {
               >
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="tabular-nums text-[12.5px] font-semibold text-olive">
+                    <span className="font-mono-data rounded-[5px] bg-forest px-2 py-1 text-[11.5px] font-medium leading-none text-brass-bright">
                       #{q.priorityRank} · {q.id}
                     </span>
                     <PriorityBadge tier={q.priorityTier} />
                     {q.rrpaScore100 !== null && q.rrpaScore100 !== undefined ? (
-                      <span className="rounded-[5px] border border-border bg-cream px-2 py-1 tabular-nums text-[11px] font-medium leading-none text-ink-secondary">
+                      <span className="font-mono-data rounded-[5px] border border-border bg-cream px-2 py-1 text-[11px] font-medium leading-none text-ink-secondary">
                         RRPA {q.rrpaScore100.toFixed(1)}
                       </span>
                     ) : null}
@@ -434,6 +452,7 @@ export function ClarificationPage() {
           })}
         </div>
       )}
+      </div>
     </div>
   )
 }

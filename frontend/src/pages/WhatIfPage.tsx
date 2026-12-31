@@ -295,100 +295,145 @@ export function WhatIfPage() {
 
   const depImpact = simResult?.dependencyImpact
 
-  return (
-    <div className="mx-auto max-w-[1440px] px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
-      {/* Header & simulation disclosure */}
-      <div className="mb-5 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-        <div>
-          <div className="mb-2 inline-flex items-center gap-1.5 rounded-[6px] border border-unclear-border bg-unclear-bg px-2.5 py-1 text-[12px] font-medium text-unclear-ink">
-            <FlaskConical className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
-            <span>{t.whatIf.simulationBadge}</span>
-          </div>
-          <h1 className="editorial-title text-[clamp(1.75rem,2.6vw,2.15rem)] font-medium leading-[1.2] tracking-[-0.015em] text-ink">
-            {t.whatIf.title}
-          </h1>
-          <p className="mt-1.5 max-w-3xl text-[14px] text-ink-secondary">{t.whatIf.subtitle}</p>
-        </div>
+  const basePct = Math.max(
+    0,
+    Math.min(100, simResult?.baselinePrsExact ?? analysis.readiness.score ?? 0),
+  )
+  const projPct = Math.max(0, Math.min(100, simResult?.projectedPrsExact ?? basePct))
+  const deltaMin = Math.min(basePct, projPct)
+  const deltaSpan = Math.abs(projPct - basePct)
+  const isGain = projPct >= basePct
 
-        <div className="flex shrink-0 flex-wrap items-center gap-2">
-          <button
-            type="button"
-            onClick={() => void handleCopyHypotheticalReport()}
-            disabled={!simResult}
-            className="inline-flex h-9 items-center gap-1.5 rounded-[8px] border border-border-strong bg-surface px-3 text-[13px] font-medium text-ink hover:bg-sage-soft disabled:opacity-50"
-          >
-            <ClipboardCopy className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
-            <span>{copiedReport ? 'Copied report' : 'Copy scenario report'}</span>
-          </button>
-          <button
-            type="button"
-            onClick={handleReset}
-            className="inline-flex h-9 items-center gap-1.5 rounded-[8px] border border-border-strong bg-surface px-3 text-[13px] font-medium text-ink-secondary hover:bg-sage-soft hover:text-ink"
-          >
-            <RotateCcw className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
-            <span>{t.whatIf.resetBtn}</span>
-          </button>
-          <Link
-            to="/clarification"
-            className="inline-flex h-9 items-center gap-1.5 rounded-[8px] bg-olive px-3.5 text-[13px] font-medium text-surface hover:bg-olive-hover"
-          >
-            <span>{t.nav.clarify}</span>
-            <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
-          </Link>
+  return (
+    <div className="bg-cream">
+      <div className="workspace-header-band">
+        <div className="mx-auto flex max-w-[1440px] flex-col gap-4 px-4 py-6 sm:px-6 lg:flex-row lg:items-end lg:justify-between lg:px-8">
+          <div>
+            <div className="mb-2 inline-flex items-center gap-1.5 rounded-[6px] border border-unclear-border bg-unclear-bg px-2.5 py-1 text-[12px] font-medium text-unclear-ink">
+              <FlaskConical className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
+              <span>{t.whatIf.simulationBadge}</span>
+            </div>
+            <h1 className="editorial-title text-[clamp(1.75rem,2.6vw,2.25rem)] font-medium leading-[1.16] tracking-[-0.02em] text-ink">
+              {t.whatIf.title}
+            </h1>
+            <p className="mt-1.5 max-w-3xl text-[14px] text-ink-secondary">{t.whatIf.subtitle}</p>
+          </div>
+
+          <div className="flex shrink-0 flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() => void handleCopyHypotheticalReport()}
+              disabled={!simResult}
+              className="inline-flex h-9 items-center gap-1.5 rounded-[8px] border border-border-strong bg-surface px-3 text-[13px] font-medium text-ink hover:bg-sage-soft disabled:opacity-50"
+            >
+              <ClipboardCopy className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
+              <span>{copiedReport ? 'Copied report' : 'Copy scenario report'}</span>
+            </button>
+            <button
+              type="button"
+              onClick={handleReset}
+              className="inline-flex h-9 items-center gap-1.5 rounded-[8px] border border-border-strong bg-surface px-3 text-[13px] font-medium text-ink-secondary hover:bg-sage-soft hover:text-ink"
+            >
+              <RotateCcw className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
+              <span>{t.whatIf.resetBtn}</span>
+            </button>
+            <Link
+              to="/clarification"
+              className="inline-flex h-9 items-center gap-1.5 rounded-[8px] bg-olive px-3.5 text-[13px] font-medium text-surface hover:bg-olive-hover"
+            >
+              <span>{t.nav.clarify}</span>
+              <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
+            </Link>
+          </div>
         </div>
       </div>
 
-      {/* Actual vs Simulated Readiness Strip (explicitly separated labels, non-color indicators) */}
+      <div className="mx-auto max-w-[1440px] px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
+      {/* Actual vs Simulated Readiness Instrument Comparison */}
       <section
         aria-label="Readiness comparison"
-        className="mb-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-5"
+        className="mb-6 overflow-hidden rounded-[14px] border border-border-strong bg-paper shadow-[var(--shadow-folio)]"
       >
-        <div className="rounded-[10px] border border-border bg-surface p-4 shadow-[var(--shadow-sheet)]">
-          <p className="text-[11.5px] font-medium text-ink-muted">{t.whatIf.actualPrsLabel} (unchanged)</p>
-          <p className="editorial-title mt-1.5 tabular-nums text-[30px] font-medium leading-none text-ink">
-            {fmtPrs(simResult?.baselinePrsExact ?? analysis.readiness.score, 1)}
-          </p>
-          <p className="mt-1.5 tabular-nums text-[12px] text-ink-secondary">
-            {simResult?.baselineConfirmedWeight ?? analysis.readiness.weightedConfirmed} /{' '}
-            {simResult?.baselineTotalWeight ?? analysis.readiness.totalWeight} weight · rev {curRev}
-          </p>
+        <div className="grid gap-0 divide-y divide-border lg:grid-cols-12 lg:divide-x lg:divide-y-0">
+          <div className="p-5 lg:col-span-3">
+            <p className="text-[11.5px] font-semibold text-ink-muted">{t.whatIf.actualPrsLabel} (unchanged)</p>
+            <p className="editorial-title mt-1.5 tabular-nums text-[38px] font-medium leading-none text-ink">
+              {fmtPrs(simResult?.baselinePrsExact ?? analysis.readiness.score, 1)}
+            </p>
+            <p className="font-mono-data mt-2 text-[11.5px] text-ink-secondary">
+              {simResult?.baselineConfirmedWeight ?? analysis.readiness.weightedConfirmed} /{' '}
+              {simResult?.baselineTotalWeight ?? analysis.readiness.totalWeight} weight · {curRev}
+            </p>
+          </div>
+
+          <div className="forest-band drafting-grid-dark relative bg-forest p-5 text-forest-ink lg:col-span-4">
+            <div className="flex items-center justify-between gap-2">
+              <p className="text-[11.5px] font-semibold text-brass-bright">{t.whatIf.simulatedPrsLabel} (hypothetical)</p>
+              <span className="font-mono-data rounded-[4px] border border-dashed border-brass-bright/60 px-1.5 py-0.5 text-[10px] text-brass-bright">
+                SIM
+              </span>
+            </div>
+            <p className="editorial-title mt-1.5 flex items-center gap-2 tabular-nums text-[40px] font-medium leading-none text-forest-ink">
+              <span>{fmtPrs(simResult?.projectedPrsExact, 1)}</span>
+              {isSimulating ? <Loader2 className="h-4 w-4 animate-spin text-brass-bright" aria-hidden="true" /> : null}
+            </p>
+            <p className="font-mono-data mt-2 text-[11.5px] text-forest-muted">
+              {simResult?.projectedConfirmedWeight ?? '—'} / {simResult?.projectedTotalWeight ?? '—'} weight
+            </p>
+          </div>
+
+          <div className="grid divide-y divide-border sm:grid-cols-3 sm:divide-x sm:divide-y-0 lg:col-span-5">
+            <div className="p-4">
+              <p className="text-[11.5px] font-medium text-ink-muted">{t.whatIf.deltaLabel}</p>
+              <p className="font-mono-data mt-2 text-[22px] font-medium leading-none text-ink">
+                {fmtDelta(simResult?.prsDeltaPoints)}
+              </p>
+              <p className="mt-2 text-[12px] text-ink-secondary">
+                {simResult?.projectedAssessment ?? 'Evaluating...'}
+              </p>
+            </div>
+
+            <div className="p-4">
+              <p className="text-[11.5px] font-medium text-ink-muted">{t.whatIf.maxFixedLabel}</p>
+              <p className="font-mono-data mt-2 text-[22px] font-medium leading-none text-ink">
+                {fmtPrs(simResult?.maxPossibleFixedScopePrs, 1)}
+              </p>
+              <p className="mt-2 text-[12px] text-ink-muted">All active items</p>
+            </div>
+
+            <div className="p-4">
+              <p className="text-[11.5px] font-medium text-ink-muted">{t.whatIf.maxReachableLabel}</p>
+              <p className="font-mono-data mt-2 text-[22px] font-medium leading-none text-ink">
+                {fmtPrs(simResult?.maxReachableWithQuestionsPrs, 1)}
+              </p>
+              <p className="mt-2 text-[12px] text-ink-muted">Mapped questions</p>
+            </div>
+          </div>
         </div>
 
-        <div className="rounded-[10px] border border-dashed border-olive/55 bg-sage-soft/50 p-4">
-          <p className="text-[11.5px] font-semibold text-olive">{t.whatIf.simulatedPrsLabel} (hypothetical)</p>
-          <p className="editorial-title mt-1.5 flex items-center gap-2 tabular-nums text-[30px] font-medium leading-none text-olive">
-            <span>{fmtPrs(simResult?.projectedPrsExact, 1)}</span>
-            {isSimulating ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> : null}
-          </p>
-          <p className="mt-1.5 tabular-nums text-[12px] text-ink-secondary">
-            {simResult?.projectedConfirmedWeight ?? '—'} / {simResult?.projectedTotalWeight ?? '—'} weight
-          </p>
-        </div>
-
-        <div className="rounded-[10px] border border-border bg-surface p-4">
-          <p className="text-[11.5px] font-medium text-ink-muted">{t.whatIf.deltaLabel}</p>
-          <p className="mt-2 tabular-nums text-[24px] font-medium leading-none text-ink">
-            {fmtDelta(simResult?.prsDeltaPoints)}
-          </p>
-          <p className="mt-2 text-[12px] text-ink-secondary">
-            {simResult?.projectedAssessment ?? 'Evaluating...'}
-          </p>
-        </div>
-
-        <div className="rounded-[10px] border border-border bg-surface p-4">
-          <p className="text-[11.5px] font-medium text-ink-muted">{t.whatIf.maxFixedLabel}</p>
-          <p className="mt-2 tabular-nums text-[24px] font-medium leading-none text-ink">
-            {fmtPrs(simResult?.maxPossibleFixedScopePrs, 1)}
-          </p>
-          <p className="mt-2 text-[12px] text-ink-muted">If all active items confirm</p>
-        </div>
-
-        <div className="rounded-[10px] border border-border bg-surface p-4">
-          <p className="text-[11.5px] font-medium text-ink-muted">{t.whatIf.maxReachableLabel}</p>
-          <p className="mt-2 tabular-nums text-[24px] font-medium leading-none text-ink">
-            {fmtPrs(simResult?.maxReachableWithQuestionsPrs, 1)}
-          </p>
-          <p className="mt-2 text-[12px] text-ink-muted">Via mapped questions</p>
+        {/* Live Actual vs Simulated 0-100% comparison bar */}
+        <div className="border-t border-border bg-sage-tint/75 px-5 py-3">
+          <div className="flex flex-wrap items-center justify-between gap-2 font-mono-data text-[11px] text-ink-muted">
+            <span>0%</span>
+            <span>
+              Baseline (olive) vs hypothetical delta ({isGain ? 'brass gain' : 'reduction'})
+            </span>
+            <span>100%</span>
+          </div>
+          <div className="relative mt-1.5 h-2.5 w-full overflow-hidden rounded-full bg-border/75" aria-hidden="true">
+            <div
+              className="absolute inset-y-0 left-0 bg-olive transition-[width] duration-300"
+              style={{ width: `${deltaMin}%` }}
+            />
+            {deltaSpan > 0.05 ? (
+              <div
+                className={`absolute inset-y-0 transition-[left,width] duration-300 ${
+                  isGain ? 'bg-brass' : 'bg-missing-ink'
+                }`}
+                style={{ left: `${deltaMin}%`, width: `${deltaSpan}%` }}
+              />
+            ) : null}
+          </div>
         </div>
       </section>
 
@@ -870,6 +915,7 @@ export function WhatIfPage() {
             )}
           </section>
         </aside>
+      </div>
       </div>
     </div>
   )

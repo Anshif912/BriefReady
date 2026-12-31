@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { AlertTriangle, ArrowRight, GitBranch, List, ShieldAlert } from 'lucide-react'
 import { Link } from 'react-router-dom'
+import { ReadinessGauge } from '../components/ReadinessGauge'
 import { ModeBanner } from '../components/ModeBanner'
 import { PriorityBadge, StatusBadge } from '../components/StatusBadge'
 import { WorkspaceEmptyState } from '../components/WorkspaceEmptyState'
@@ -47,25 +48,29 @@ export function IntelligencePage() {
   const hasCycles = Boolean(dependencyAnalysis && !dependencyAnalysis.isAcyclic)
 
   return (
-    <div className="mx-auto max-w-[1440px] px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
-      <div className="mb-5 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-        <div>
-          <h1 className="editorial-title text-[clamp(1.75rem,2.6vw,2.15rem)] font-medium leading-[1.2] tracking-[-0.015em] text-ink">
-            {t.intelligence.title}
-          </h1>
-          <p className="mt-1.5 text-[14px] text-ink-secondary">
-            {t.intelligence.subtitle}
-          </p>
-        </div>
+    <div className="bg-cream">
+      <div className="workspace-header-band">
+        <div className="mx-auto flex max-w-[1440px] flex-col gap-4 px-4 py-6 sm:px-6 lg:flex-row lg:items-end lg:justify-between lg:px-8">
+          <div>
+            <h1 className="editorial-title text-[clamp(1.75rem,2.6vw,2.25rem)] font-medium leading-[1.16] tracking-[-0.02em] text-ink">
+              {t.intelligence.title}
+            </h1>
+            <p className="mt-1.5 max-w-2xl text-[14px] text-ink-secondary">
+              {t.intelligence.subtitle}
+            </p>
+          </div>
 
-        <Link
-          to="/clarification"
-          className="inline-flex h-10 shrink-0 items-center gap-2 self-start rounded-[8px] bg-olive px-4 text-[13.5px] font-medium text-surface transition-[background-color,transform] duration-150 hover:bg-olive-hover active:scale-[0.98] lg:self-auto"
-        >
-          <span>{t.intelligence.resolveQuestionsCta}</span>
-          <ArrowRight className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
-        </Link>
+          <Link
+            to="/clarification"
+            className="inline-flex h-10 shrink-0 items-center gap-2 self-start rounded-[8px] bg-olive px-4 text-[13.5px] font-medium text-surface transition-[background-color,transform] duration-150 hover:bg-olive-hover active:scale-[0.98] lg:self-auto"
+          >
+            <span>{t.intelligence.resolveQuestionsCta}</span>
+            <ArrowRight className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+          </Link>
+        </div>
       </div>
+
+      <div className="mx-auto max-w-[1440px] px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
 
       <div className="mb-6 flex flex-col gap-3">
         <ModeBanner
@@ -113,34 +118,18 @@ export function IntelligencePage() {
         </div>
       ) : null}
 
-      {/* Summary metrics band */}
+      {/* Summary metrics band — signature dark-forest PRS instrument card */}
       <section aria-label="Project readiness summary" className="grid gap-4 lg:grid-cols-12">
-        <div className="rounded-[12px] border border-border-strong bg-surface p-6 shadow-[var(--shadow-sheet)] lg:col-span-5">
-          <div className="flex items-start justify-between gap-3">
-            <div>
-              <p className="text-[13px] font-medium text-ink-secondary">{t.intelligence.prsTitle}</p>
-              {isScoreUnavailable ? (
-                <p className="editorial-title mt-2 text-[26px] font-medium leading-tight text-ink">
-                  Unavailable
-                </p>
-              ) : (
-                <div className="mt-2 flex items-baseline gap-2">
-                  <span className="editorial-title tabular-nums text-[44px] font-medium leading-none text-ink">
-                    {readiness.score}
-                  </span>
-                  <span className="tabular-nums text-[16px] text-ink-muted">
-                    / {readiness.maxScore}
-                  </span>
-                </div>
-              )}
-            </div>
+        <div className="forest-band drafting-grid-dark rounded-[14px] border border-forest-line bg-forest p-6 text-forest-ink shadow-[var(--shadow-folio)] lg:col-span-5">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <p className="text-[13px] font-semibold text-forest-ink">{t.intelligence.prsTitle}</p>
             <span
-              className={`shrink-0 rounded-[5px] border px-2.5 py-1 text-[11.5px] font-medium ${
+              className={`shrink-0 rounded-[5px] border px-2.5 py-0.5 font-mono-data text-[11px] font-medium ${
                 readiness.readyAllowed
-                  ? 'border-confirmed-border bg-confirmed-bg text-confirmed-ink'
+                  ? 'border-[#7fd196]/50 bg-[#1f4c2b]/60 text-[#b7ecc6]'
                   : blockers.length > 0
-                    ? 'border-missing-border bg-missing-bg text-missing-ink'
-                    : 'border-unclear-border bg-unclear-bg text-unclear-ink'
+                    ? 'border-[#e6948c]/55 bg-[#4a1e1a]/70 text-[#f9c9c4]'
+                    : 'border-brass-bright/55 bg-forest-elevated text-brass-bright'
               }`}
             >
               {isSample
@@ -149,79 +138,96 @@ export function IntelligencePage() {
             </span>
           </div>
 
-          <div
-            className="mt-5 flex h-2.5 w-full overflow-hidden rounded-[4px] bg-sage-soft"
-            role="img"
-            aria-label={`${counts.confirmed} confirmed, ${counts.unclear} unclear, and ${counts.missing} missing out of ${counts.total} requirements`}
-          >
-            <div style={{ width: `${confirmedPct}%` }} className="bg-[#3D6E48]" />
-            <div style={{ width: `${unclearPct}%` }} className="bg-[#C08B2E]" />
-            <div style={{ width: `${missingPct}%` }} className="bg-[#A64038]" />
+          <div className="mt-4 flex flex-col items-center gap-5 sm:flex-row sm:items-center">
+            {isScoreUnavailable ? (
+              <div className="flex h-[156px] w-[156px] shrink-0 items-center justify-center rounded-full border border-dashed border-forest-line text-[14px] text-forest-muted">
+                Unavailable
+              </div>
+            ) : (
+              <ReadinessGauge
+                score={readiness.score}
+                maxScore={readiness.maxScore}
+                dark
+                size={156}
+                label={isSample ? 'Sample PRS' : 'Slide 6 PRS'}
+              />
+            )}
+
+            <div className="min-w-0 flex-1 space-y-3">
+              {!isSample && readiness.totalWeight !== undefined && readiness.totalWeight > 0 ? (
+                <div className="grid grid-cols-3 gap-2 rounded-[9px] border border-forest-line bg-forest-elevated/90 p-3 text-center text-[11.5px]">
+                  <div>
+                    <span className="font-mono-data block text-[16px] font-medium text-[#8dd8a1]">
+                      {readiness.weightedConfirmed ?? 0}
+                    </span>
+                    <span className="text-forest-muted">Conf. wt</span>
+                  </div>
+                  <div>
+                    <span className="font-mono-data block text-[16px] font-medium text-brass-bright">
+                      {readiness.weightedUnclear ?? 0}
+                    </span>
+                    <span className="text-forest-muted">Uncl. wt</span>
+                  </div>
+                  <div>
+                    <span className="font-mono-data block text-[16px] font-medium text-[#f2a8a1]">
+                      {readiness.weightedMissing ?? 0}
+                    </span>
+                    <span className="text-forest-muted">Miss. wt</span>
+                  </div>
+                </div>
+              ) : null}
+
+              <div
+                className="flex h-2.5 w-full overflow-hidden rounded-full bg-forest-elevated"
+                role="img"
+                aria-label={`${counts.confirmed} confirmed, ${counts.unclear} unclear, and ${counts.missing} missing out of ${counts.total} requirements`}
+              >
+                <div style={{ width: `${confirmedPct}%` }} className="bar-grow bg-[#7fd196]" />
+                <div style={{ width: `${unclearPct}%` }} className="bar-grow bg-brass-bright" />
+                <div style={{ width: `${missingPct}%` }} className="bar-grow bg-[#e6948c]" />
+              </div>
+
+              {readiness.assessmentNote ? (
+                <p className="text-[12.5px] font-medium leading-relaxed text-forest-ink">
+                  {readiness.assessmentNote}
+                </p>
+              ) : null}
+            </div>
           </div>
 
-          {!isSample && readiness.totalWeight !== undefined && readiness.totalWeight > 0 ? (
-            <div className="mt-4 grid grid-cols-3 gap-2 rounded-[8px] border border-border bg-cream/60 p-3 text-center text-[12px]">
-              <div>
-                <span className="block tabular-nums text-[15px] font-semibold text-confirmed-ink">
-                  {readiness.weightedConfirmed ?? 0}
-                </span>
-                <span className="text-ink-muted">Confirmed wt.</span>
-              </div>
-              <div>
-                <span className="block tabular-nums text-[15px] font-semibold text-unclear-ink">
-                  {readiness.weightedUnclear ?? 0}
-                </span>
-                <span className="text-ink-muted">Unclear wt.</span>
-              </div>
-              <div>
-                <span className="block tabular-nums text-[15px] font-semibold text-missing-ink">
-                  {readiness.weightedMissing ?? 0}
-                </span>
-                <span className="text-ink-muted">Missing wt.</span>
-              </div>
-            </div>
-          ) : null}
-
-          {readiness.assessmentNote ? (
-            <p className="mt-3 text-[12.5px] font-medium leading-relaxed text-ink">
-              {readiness.assessmentNote}
-            </p>
-          ) : null}
-          <p className="mt-2 text-[12px] leading-relaxed text-ink-secondary">
-            {readiness.formulaNote}
-          </p>
-          <p className="mt-2 text-[11.5px] leading-relaxed text-ink-muted">
-            {readiness.disclaimer}
-          </p>
+          <div className="mt-4 border-t border-forest-line pt-3 text-[11.5px] leading-relaxed text-forest-muted">
+            <p className="font-mono-data text-[11px] text-brass-bright/90">{readiness.formulaNote}</p>
+            <p className="mt-1">{readiness.disclaimer}</p>
+          </div>
         </div>
 
         <div className="grid gap-4 sm:grid-cols-3 lg:col-span-7">
-          <div className="flex flex-col justify-between rounded-[10px] border border-border bg-surface p-5 shadow-[var(--shadow-sheet)]">
-            <span className="text-[13px] font-medium text-confirmed-ink">{t.intelligence.confirmedLabel}</span>
-            <p className="mt-3 tabular-nums text-[32px] font-medium leading-none text-ink">
+          <div className="flex flex-col justify-between overflow-hidden rounded-[12px] border border-border-strong bg-paper p-5 shadow-[var(--shadow-sheet)] border-t-[3px] border-t-confirmed-ink">
+            <span className="text-[13px] font-semibold text-confirmed-ink">{t.intelligence.confirmedLabel}</span>
+            <p className="editorial-title mt-3 tabular-nums text-[40px] font-medium leading-none text-ink">
               {counts.confirmed}
             </p>
-            <p className="mt-3 text-[12.5px] text-ink-muted">
-              Verified quote or confirmed answer (sᵢ = 1)
+            <p className="mt-3 text-[12px] text-ink-muted">
+              Verified quote or confirmed answer (<span className="font-mono-data">sᵢ = 1</span>)
             </p>
           </div>
 
-          <div className="flex flex-col justify-between rounded-[10px] border border-border bg-surface p-5 shadow-[var(--shadow-sheet)]">
-            <span className="text-[13px] font-medium text-unclear-ink">{t.intelligence.unclearLabel}</span>
-            <p className="mt-3 tabular-nums text-[32px] font-medium leading-none text-ink">
+          <div className="flex flex-col justify-between overflow-hidden rounded-[12px] border border-border-strong bg-paper p-5 shadow-[var(--shadow-sheet)] border-t-[3px] border-t-brass">
+            <span className="text-[13px] font-semibold text-unclear-ink">{t.intelligence.unclearLabel}</span>
+            <p className="editorial-title mt-3 tabular-nums text-[40px] font-medium leading-none text-ink">
               {counts.unclear}
             </p>
-            <p className="mt-3 text-[12.5px] text-ink-muted">
-              Ambiguous wording or unconfirmed answer (sᵢ = 0)
+            <p className="mt-3 text-[12px] text-ink-muted">
+              Ambiguous wording or unconfirmed answer (<span className="font-mono-data">sᵢ = 0</span>)
             </p>
           </div>
 
-          <div className="flex flex-col justify-between rounded-[10px] border border-border bg-surface p-5 shadow-[var(--shadow-sheet)]">
-            <span className="text-[13px] font-medium text-missing-ink">{t.intelligence.missingLabel}</span>
-            <p className="mt-3 tabular-nums text-[32px] font-medium leading-none text-ink">
+          <div className="flex flex-col justify-between overflow-hidden rounded-[12px] border border-border-strong bg-paper p-5 shadow-[var(--shadow-sheet)] border-t-[3px] border-t-missing-ink">
+            <span className="text-[13px] font-semibold text-missing-ink">{t.intelligence.missingLabel}</span>
+            <p className="editorial-title mt-3 tabular-nums text-[40px] font-medium leading-none text-ink">
               {counts.missing}
             </p>
-            <p className="mt-3 text-[12.5px] text-ink-muted">
+            <p className="mt-3 text-[12px] text-ink-muted">
               {isSample
                 ? 'Flagged by bakery e-commerce rules'
                 : `Flagged by ${analysis.projectRequest.projectDomain.replaceAll('_', ' ')} rules (sᵢ = 0)`}
@@ -230,21 +236,21 @@ export function IntelligencePage() {
 
           {/* Category-level readiness breakdown */}
           {categoryScores.length > 0 ? (
-            <div className="rounded-[10px] border border-border bg-surface p-4 shadow-[var(--shadow-sheet)] sm:col-span-3">
+            <div className="rounded-[12px] border border-border-strong bg-paper p-4 shadow-[var(--shadow-sheet)] sm:col-span-3">
               <h2 className="text-[13.5px] font-semibold text-ink">{t.intelligence.categoryTitle}</h2>
               <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                 {categoryScores.map((cs) => (
                   <div key={cs.category} className="text-[12.5px]">
                     <div className="flex items-center justify-between gap-2">
                       <span className="font-medium text-ink">{CATEGORY_LABELS[cs.category]}</span>
-                      <span className="tabular-nums text-ink-secondary">
+                      <span className="font-mono-data text-[11.5px] text-ink-secondary">
                         {cs.score.toFixed(0)}% ({cs.weightedConfirmed}/{cs.totalWeight})
                       </span>
                     </div>
-                    <div className="mt-1 h-1.5 w-full overflow-hidden rounded-[3px] bg-sage-soft">
+                    <div className="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-sage-soft">
                       <div
                         style={{ width: `${cs.score}%` }}
-                        className="h-full bg-olive"
+                        className="bar-grow h-full rounded-full bg-olive"
                       />
                     </div>
                   </div>
@@ -252,12 +258,12 @@ export function IntelligencePage() {
               </div>
             </div>
           ) : (
-            <div className="rounded-[10px] border border-border bg-sage-soft/60 p-4 sm:col-span-3">
+            <div className="rounded-[12px] border border-border-strong bg-desk/75 p-4 sm:col-span-3">
               <h2 className="text-[13.5px] font-semibold text-ink">About BriefReady Resolve</h2>
               <p className="mt-1 text-[13px] leading-relaxed text-ink-secondary">
                 Deterministic intelligence matching BuildWithBold.pdf Slide 6: weighted readiness{' '}
-                <code className="text-[12px]">100 × SUM(w_i × s_i) / SUM(w_i)</code>, RRPA{' '}
-                <code className="text-[12px]">P = 0.4C + 0.35D + 0.25R</code>, and NetworkX
+                <code className="font-mono-data text-[12px]">100 × SUM(w_i × s_i) / SUM(w_i)</code>, RRPA{' '}
+                <code className="font-mono-data text-[12px]">P = 0.4C + 0.35D + 0.25R</code>, and NetworkX
                 directed dependency analysis.
               </p>
             </div>
@@ -552,6 +558,7 @@ export function IntelligencePage() {
           </table>
         </div>
       </section>
+      </div>
     </div>
   )
 }

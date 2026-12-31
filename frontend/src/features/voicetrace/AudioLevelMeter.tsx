@@ -7,9 +7,11 @@ import { useEffect, useRef, useState } from 'react'
 export function AudioLevelMeter({
   stream,
   active,
+  tone = 'light',
 }: {
   stream: MediaStream | null
   active: boolean
+  tone?: 'light' | 'dark'
 }) {
   const [level, setLevel] = useState(0)
   const rafRef = useRef<number | null>(null)
@@ -71,10 +73,12 @@ export function AudioLevelMeter({
       aria-valuemin={0}
       aria-valuemax={100}
       aria-valuenow={pct}
-      className="flex h-3 w-full items-center overflow-hidden rounded-[4px] border border-border bg-cream"
+      className={`flex h-3 w-full items-center overflow-hidden rounded-[4px] border ${
+        tone === 'dark' ? 'border-forest-line bg-forest-deep' : 'border-border bg-cream'
+      }`}
     >
       <div
-        className="h-full bg-olive transition-[width] duration-75"
+        className={`h-full transition-[width] duration-75 ${tone === 'dark' ? 'bg-brass-bright' : 'bg-olive'}`}
         style={{ width: active ? `${Math.max(4, pct)}%` : '0%' }}
       />
     </div>
