@@ -2,7 +2,7 @@
 
 **Team:** Supreme Quads  
 **Schema Version:** `1.1.0-stage3`  
-**Stack:** Python 3.11+, FastAPI 0.115+, Pydantic v2 (`2.9.2`), `pydantic-settings 2.5.2`, `google-genai 1.56.0`, `groq 1.7.0`, `httpx 0.27.2`, Pytest `8.3.3`
+**Stack:** Python 3.11+, FastAPI 0.115+, Pydantic v2 (`2.9.2`), `pydantic-settings 2.5.2`, `google-genai 1.56.0`, `groq 1.7.0`, `httpx 0.28.1`, Pytest `8.3.3`
 
 ## 1. Verified Provider & Model Decisions
 
