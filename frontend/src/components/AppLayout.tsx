@@ -46,7 +46,14 @@ const WORKFLOW_STAGES: StageStep[] = [
     to: '/what-if',
     matchPaths: ['/what-if'],
   },
-  { number: 7, label: 'Brief', shortLabel: 'Brief', to: '/brief', matchPaths: ['/brief'] },
+  {
+    number: 7,
+    label: 'ScopeGuard',
+    shortLabel: 'ScopeGuard',
+    to: '/scopeguard',
+    matchPaths: ['/scopeguard'],
+  },
+  { number: 8, label: 'Brief', shortLabel: 'Brief', to: '/brief', matchPaths: ['/brief'] },
 ]
 
 export function AppLayout({ children }: { children: ReactNode }) {
@@ -62,6 +69,7 @@ export function AppLayout({ children }: { children: ReactNode }) {
     '/clarification': t.nav.clarify,
     '/recommendations': t.recommend.navLabel,
     '/what-if': t.whatIf.navLabel,
+    '/scopeguard': t.scopeGuard.navLabel,
     '/brief': t.nav.brief,
   }
 
@@ -88,7 +96,7 @@ export function AppLayout({ children }: { children: ReactNode }) {
                 <NavLink
                   key={stage.to}
                   to={stage.to}
-                  className={`inline-flex h-9 items-center whitespace-nowrap rounded-[8px] px-3 text-[14px] font-medium transition-colors duration-150 ${
+                  className={`inline-flex h-9 items-center whitespace-nowrap rounded-[8px] px-2 text-[13px] xl:px-2.5 xl:text-[13.5px] font-medium transition-colors duration-150 ${
                     isActive
                       ? 'bg-sage-soft text-ink'
                       : 'text-ink-secondary hover:bg-sage-soft/60 hover:text-ink'

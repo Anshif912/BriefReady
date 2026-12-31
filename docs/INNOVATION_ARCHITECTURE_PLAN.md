@@ -40,13 +40,10 @@ To keep latency, free-tier quotas, and model capabilities cleanly decoupled with
 - **Smart Clarification Planner:** Exact rational ceiling (`Fraction`), `minimum_questions` & `blocker_first` modes, bounded exact DP (`≤ 18` candidates / `25,000` states / `0.50 s`) vs honestly labelled `greedy_heuristic`, `unreachable` & `Already achieved` states.
 - **Safety & comparison:** Session-memory-only scenarios (max 3), automatic `scopeRevisionId` bump on real clarification recalc for stale detection, hypothetical `SIM-ADD-xx` recommendation previews, zero mutation of canonical brief or audio evidence. See [WHAT_IF_LAB_ARCHITECTURE.md](WHAT_IF_LAB_ARCHITECTURE.md).
 
-### Innovation 4: ScopeGuard (Versioned Snapshots & Downstream Change Impact)
-- **User flow:** Save named immutable client-side snapshots (`v1`, `v2`, ... inside opt-in browser storage / JSON export) → paste revised client request or add new message → `POST /api/v1/scopeguard/diff` matches requirements using stable IDs + lexical similarity + topic keys.
-- **Outputs:**
-  - **Added / Removed / Modified / Unchanged** requirement diff with side-by-side quote evidence.
-  - **Conflict detection:** Flags newly contradicted commitments (e.g., `v1` `"guest checkout only"` vs `v2` `"mandatory account signup"`).
-  - **Downstream blast radius:** NetworkX traversal listing every dependent deliverable/timeline impacted + exact **`ΔPRS`** and newly triggered critical blockers.
-- **Human gate:** Reviewer explicitly approves or rejects each proposed scope change before creating the next canonical snapshot.
+### Innovation 4: ScopeGuard (Versioned Snapshots & Downstream Change Impact) — **Implemented in Stage 6D.4 (`develop/v2`)**
+- **Implemented:** `POST /api/v1/scopeguard/{interpret,diff,preview,apply,compare,restore}`. Only `/interpret` invokes AI (explicit user action; `Gemini → Groq → deterministic parser`); all diff, preview, apply, compare, and restore calls use **zero external AI calls**.
+- **Modes & matching:** Explicit `partial_update` (safe default — omission ≠ removal) vs `complete_revision` (omission → `potentially_removed`). Deterministic 6-stage matcher (`M = 0.35T + 0.25L + 0.20C + 0.20A`) with hard incompatibility overrides (`dev budget` vs `reg fee`, `customer` vs `admin auth`, `native mobile app` vs `responsive web`).
+- **Metrics & versioning:** Exact `SCE` (`100 × SUM(w*_i × c_i) / SUM(w*_i)`), `DBR` (`|D \ C|` authoritative graphs), and `ΔPRS`. Immutable session-memory snapshots (max `10`), non-destructive restore (`V1→V2→V3→Restore V1 as V4`), audio-deletion preservation, and automatic What-If stale marking. See [SCOPEGUARD_ARCHITECTURE.md](SCOPEGUARD_ARCHITECTURE.md).
 
 ## 3. Shared Data-Contract Readiness (Prepared in Stage 6C)
 - `RequirementOrigin` (`source`, `domain_rule`, `ai_gap`, `user_edit`) is cleanly extensible to `audio_transcript` and `ai_recommendation`.

@@ -209,10 +209,18 @@ class ResolveEngine:
                 excluded = is_excluded_membership(membership)
             if excluded:
                 excluded_count += 1
+            # Conservative unresolved_membership policy: uncertain membership stays
+            # outside confirmed scope (status capped to 'unclear') pending human review.
+            eff_status = (
+                "unclear"
+                if (membership == "unresolved_membership" and req.status == "confirmed")
+                else req.status
+            )
             normalized_reqs.append(
                 req.model_copy(
                     update={
                         "id": assigned_id,
+                        "status": eff_status,
                         "scopeMembership": membership,
                         "excludedFromScore": excluded,
                     }

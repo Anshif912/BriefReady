@@ -547,14 +547,14 @@ def plan_clarifications(
     base_blockers = sorted(set(analysis.readiness.criticalBlockerIds))
     blocker_set = set(base_blockers)
 
-    # Deduplicate questions and map strictly to active unresolved requirements
+    # Deduplicate by requirementId (keeping highest-RRPA, lowest-QID question) so
+    # redundant duplicate questions covering the same blocker/requirement are never double-counted.
     seen_qids: Set[str] = set()
+    best_q_by_req: Dict[str, Tuple[Tuple[float, str], _PlannerCandidate]] = {}
     unresolved_ids = {r.id for r in active if r.status != "confirmed"}
     _, auth_g = _build_auth_and_full_graphs(analysis.requirements, analysis.dependencies)
     base_prereqs = _authoritative_blocker_map(auth_g, unresolved_ids)
 
-    candidates: List[_PlannerCandidate] = []
-    covered_req_union: Set[str] = set()
     for q in analysis.questions:
         if q.id in seen_qids:
             continue
@@ -562,24 +562,29 @@ def plan_clarifications(
         if q.requirementId not in unresolved_ids:
             continue
         req = req_by_id[q.requirementId]
-        # Compute individual DUC (how many nodes become unblocked by resolving q alone)
+        rrpa_val = float(q.rrpaScore100 if q.rrpaScore100 is not None else (req.rrpaScorePlaceholder or 0.0))
         sim_unres = unresolved_ids - {req.id}
-        duc = sum(
+        indiv_duc = sum(
             1 for node, pre in base_prereqs.items()
             if pre and all(p not in sim_unres for p in pre)
         )
-        candidates.append(
-            _PlannerCandidate(
-                question_id=q.id,
-                question=q.question,
-                covered_req_ids=(req.id,),
-                weight=req.importanceWeight,
-                clears_blockers=(req.id,) if req.id in blocker_set else (),
-                rrpa=float(q.rrpaScore100 if q.rrpaScore100 is not None else (req.rrpaScorePlaceholder or 0.0)),
-                duc=duc,
-            )
+        cand = _PlannerCandidate(
+            question_id=q.id,
+            question=q.question,
+            covered_req_ids=(req.id,),
+            weight=req.importanceWeight,
+            clears_blockers=(req.id,) if req.id in blocker_set else (),
+            rrpa=rrpa_val,
+            duc=indiv_duc,
         )
-        covered_req_union.add(req.id)
+        rank_key = (-rrpa_val, q.id)
+        prev_best = best_q_by_req.get(req.id)
+        if prev_best is None or rank_key < prev_best[0]:
+            best_q_by_req[req.id] = (rank_key, cand)
+
+    candidates: List[_PlannerCandidate] = [v[1] for v in best_q_by_req.values()]
+    candidates.sort(key=lambda c: (-c.weight, -len(c.clears_blockers), -c.rrpa, c.question_id))
+    covered_req_union: Set[str] = {rid for c in candidates for rid in c.covered_req_ids}
 
     max_add_w = sum(req_by_id[rid].importanceWeight for rid in covered_req_union)
     max_reach_prs = 100.0 * (conf_w + max_add_w) / total_w
@@ -665,27 +670,36 @@ def plan_clarifications(
             warnings=warnings,
         )
 
-    # Choose optimal exact solver vs bounded branch-and-bound vs deterministic greedy heuristic
+    # Mode B (`blocker_first`): select one non-redundant question per reachable critical blocker first
     mandatory_blocker_idxs: List[int] = []
+    covered_forced_reqs: Set[str] = set()
     if mode == "blocker_first":
-        # Pick all eligible questions covering critical blockers first
-        mandatory_blocker_idxs = sorted(
+        for i in sorted(
             [i for i, c in enumerate(candidates) if c.clears_blockers],
             key=lambda i: (-candidates[i].weight, -candidates[i].rrpa, candidates[i].question_id),
-        )
+        ):
+            if any(b not in covered_forced_reqs for b in candidates[i].clears_blockers):
+                mandatory_blocker_idxs.append(i)
+                covered_forced_reqs.update(candidates[i].covered_req_ids)
 
-    forced_w = sum(candidates[i].weight for i in mandatory_blocker_idxs)
+    forced_w = sum(req_by_id[rid].importanceWeight for rid in covered_forced_reqs)
     forced_set = set(mandatory_blocker_idxs)
     remaining_needed = max(0, needed_add_w - forced_w)
     pool_idxs = [i for i in range(len(candidates)) if i not in forced_set]
 
     states_explored = 0
     chosen_extra_idxs: List[int] = []
-    strategy: PlanningStrategy = "exact"
-    optimal = True
+    strategy: PlanningStrategy = "exact" if mode == "minimum_questions" else "bounded_exact"
+    optimal = (mode == "minimum_questions")
+
+    def _true_union_duc(selected_reqs: Set[str]) -> int:
+        sim_unres = unresolved_ids - selected_reqs
+        return sum(
+            1 for node, pre in base_prereqs.items()
+            if pre and all(p not in sim_unres for p in pre)
+        )
 
     if remaining_needed > 0:
-        # Sort pool deterministically descending by weight, blocker count, RRPA, DUC, stable QID
         pool_idxs.sort(
             key=lambda i: (
                 -candidates[i].weight,
@@ -695,10 +709,59 @@ def plan_clarifications(
                 candidates[i].question_id,
             )
         )
-        # Fast exact DP when pool is independent & weights are small integers (1..5):
-        # guarantees true MINIMUM question count in O(n * target_weight)!
-        if len(pool_idxs) <= MAX_EXACT_CANDIDATES and remaining_needed <= 250:
-            # DP state: dp[w] = best tuple (count, -blockers, -rrpa, -duc, qids_tuple, idxs_tuple)
+        # Exact branch-and-bound evaluating TRUE union coverage & TRUE non-additive DUC(S)
+        # for pool <= 12 (provably matches exhaustive oracle on every tie-breaker!).
+        if len(pool_idxs) <= 12:
+            best_obj: Optional[Tuple[int, int, float, int, Tuple[str, ...]]] = None
+            best_subset: List[int] = []
+            timed_out = False
+            n_pool = len(pool_idxs)
+            suffix_w = [0] * (n_pool + 1)
+            for k in range(n_pool - 1, -1, -1):
+                suffix_w[k] = suffix_w[k + 1] + candidates[pool_idxs[k]].weight
+
+            def _dfs(pos: int, cur_w: int, chosen: List[int]) -> None:
+                nonlocal best_obj, best_subset, states_explored, timed_out
+                if timed_out:
+                    return
+                states_explored += 1
+                if states_explored > MAX_SEARCH_STATES or (time.perf_counter() - started) > MAX_PLANNER_SECONDS:
+                    timed_out = True
+                    return
+                if best_obj is not None and len(chosen) > best_obj[0]:
+                    return
+                if cur_w >= remaining_needed:
+                    full_idxs = mandatory_blocker_idxs + chosen
+                    cov_reqs = {rid for idx in full_idxs for rid in candidates[idx].covered_req_ids}
+                    blks = len(cov_reqs.intersection(blocker_set))
+                    sum_rrpa = round(sum(candidates[idx].rrpa for idx in full_idxs), 4)
+                    duc_val = _true_union_duc(cov_reqs)
+                    qids = tuple(sorted(candidates[idx].question_id for idx in full_idxs))
+                    obj = (len(chosen), -blks, -sum_rrpa, -duc_val, qids)
+                    if best_obj is None or obj < best_obj:
+                        best_obj = obj
+                        best_subset = list(chosen)
+                    return
+                if pos >= n_pool or cur_w + suffix_w[pos] < remaining_needed:
+                    return
+                # Branch 1: include pool_idxs[pos]
+                chosen.append(pool_idxs[pos])
+                _dfs(pos + 1, cur_w + candidates[pool_idxs[pos]].weight, chosen)
+                chosen.pop()
+                # Branch 2: skip pool_idxs[pos]
+                _dfs(pos + 1, cur_w, chosen)
+
+            _dfs(0, 0, [])
+            if not timed_out and best_obj is not None:
+                chosen_extra_idxs = best_subset
+                strategy = "exact" if mode == "minimum_questions" else "bounded_exact"
+                optimal = (mode == "minimum_questions")
+            else:
+                chosen_extra_idxs = _greedy_select(candidates, pool_idxs, remaining_needed)
+                strategy = "greedy_heuristic"
+                optimal = False
+        elif len(pool_idxs) <= MAX_EXACT_CANDIDATES and remaining_needed <= 250:
+            # Disjoint single-req exact DP for minimum count (tie-break DUC is approximate on multi-prereq graphs)
             best_key = Tuple[int, int, float, int, Tuple[str, ...]]
             dp: Dict[int, Tuple[best_key, Tuple[int, ...]]] = {
                 0: ((0, 0, 0.0, 0, ()), ())
@@ -725,8 +788,8 @@ def plan_clarifications(
                         dp[nw] = (new_key, idxs_t + (idx,))
             if not timed_out and remaining_needed in dp:
                 chosen_extra_idxs = list(dp[remaining_needed][1])
-                strategy = "exact"
-                optimal = True
+                strategy = "bounded_exact"
+                optimal = (mode == "minimum_questions")
             else:
                 chosen_extra_idxs = _greedy_select(candidates, pool_idxs, remaining_needed)
                 strategy = "greedy_heuristic"

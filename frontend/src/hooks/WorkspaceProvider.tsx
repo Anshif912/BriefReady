@@ -28,6 +28,7 @@ import type {
   ScopeImpactSummary,
 } from '../types/recommendations'
 import type { SavedScenarioDraft } from '../types/whatIf'
+import type { ProjectVersionSnapshot } from '../types/scopeguard'
 import {
   WorkspaceContext,
   type AnswerDraft,
@@ -120,6 +121,7 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
   const [recommendMeta, setRecommendMeta] = useState<Omit<GenerateRecommendationsResponse, 'recommendations'> | null>(null)
   const [rejectedRecTitles, setRejectedRecTitles] = useState<string[]>([])
   const [whatIfScenarios, setWhatIfScenarios] = useState<SavedScenarioDraft[]>([])
+  const [versionSnapshots, setVersionSnapshots] = useState<ProjectVersionSnapshot[]>([])
   const [isGeneratingRecommendations, setIsGeneratingRecommendations] = useState(false)
   const [recommendError, setRecommendError] = useState<string | null>(null)
   const [scopePreview, setScopePreview] = useState<ScopeImpactSummary | null>(null)
@@ -323,6 +325,44 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
     setWhatIfScenarios((prev) => prev.filter((s) => s.id !== scenarioId))
   }, [])
 
+  const recordVersionSnapshot = useCallback(
+    (snapshot: ProjectVersionSnapshot, nextAnalysis: AnalysisResult) => {
+      setVersionSnapshots((prev) => {
+        if (prev.length === 0 && analysis) {
+          const baseSnap: ProjectVersionSnapshot = {
+            projectId: analysis.projectRequest.id,
+            snapshotId: 'SNAP-V1-BASE',
+            versionNumber: 1,
+            parentSnapshotId: null,
+            restoredFromSnapshotId: null,
+            scopeRevisionId: analysis.scopeRevisionId ?? 'rev-1',
+            createdAt: analysis.generatedAt,
+            versionName: 'V1 — Original request',
+            note: 'Immutable baseline snapshot.',
+            sourceDocuments: [
+              {
+                sourceId: 'SRC-V1-BASE',
+                kind: analysis.voiceSource ? 'voice_transcript' : 'original_request',
+                title: analysis.voiceSource ? 'Reviewed VoiceTrace transcript' : 'Original client request',
+                rawText: analysis.projectRequest.rawText,
+                createdAt: analysis.generatedAt,
+                versionNumber: 1,
+                isVoiceTranscript: Boolean(analysis.voiceSource),
+              },
+            ],
+            analysis,
+            changeCount: 0,
+            audioUnavailableIds: [],
+          }
+          return [baseSnap, snapshot]
+        }
+        return [...prev, snapshot]
+      })
+      setAnalysis(nextAnalysis)
+    },
+    [analysis],
+  )
+
   const clearRecommendationsState = useCallback(() => {
     setRecommendations([])
     setRecommendMeta(null)
@@ -331,6 +371,7 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
     setScopePreview(null)
     setScopeError(null)
     setWhatIfScenarios([])
+    setVersionSnapshots([])
     recPrevStateRef.current = {}
   }, [])
 
@@ -921,6 +962,8 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
     saveWhatIfScenario,
     deleteWhatIfScenario,
     clearWhatIfScenarios,
+    versionSnapshots,
+    recordVersionSnapshot,
   }
 
   return <WorkspaceContext.Provider value={value}>{children}</WorkspaceContext.Provider>

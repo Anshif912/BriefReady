@@ -329,4 +329,27 @@ export interface TranslationDictionary {
     staleScenarioLabel: string
     reportHeading: string
   }
+  scopeGuard: {
+    navLabel: string
+    title: string
+    subtitle: string
+    modePartialTitle: string
+    modePartialDesc: string
+    modeCompleteTitle: string
+    modeCompleteDesc: string
+    updatePlaceholder: string
+    analyzeBtn: string
+    analyzingBtn: string
+    previewBtn: string
+    applyBtn: string
+    approvalCheckbox: string
+    retainConflictsCheckbox: string
+    timelineHeading: string
+    restoreBtn: string
+    copyReportBtn: string
+    emptyTitle: string
+    emptyBody: string
+    aiDisclosure: string
+    proposedHeading: string
+  }
 }

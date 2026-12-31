@@ -28,6 +28,9 @@ const RecommendationsPage = lazy(() =>
 const WhatIfPage = lazy(() =>
   import('./pages/WhatIfPage').then((m) => ({ default: m.WhatIfPage })),
 )
+const ScopeGuardPage = lazy(() =>
+  import('./pages/ScopeGuardPage').then((m) => ({ default: m.ScopeGuardPage })),
+)
 
 function RouteLoadingFallback() {
   return (
@@ -56,6 +59,7 @@ export function App() {
                 <Route path="/clarification" element={<ClarificationPage />} />
                 <Route path="/recommendations" element={<RecommendationsPage />} />
                 <Route path="/what-if" element={<WhatIfPage />} />
+                <Route path="/scopeguard" element={<ScopeGuardPage />} />
                 <Route path="/brief" element={<BriefPage />} />
                 <Route path="*" element={<Navigate to="/" replace />} />
               </Routes>

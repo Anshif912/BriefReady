@@ -17,6 +17,9 @@ FastAPI Routes (/api/v1/*)
   ├── POST /api/v1/voicetrace/align    ──► Deterministic Audio Evidence Alignment Engine (0 AI calls)
   ├── POST /api/v1/recommendations/generate ──► requirement_recommendation (dedicated GROQ_RECOMMENDATION_API_KEY → Gemini → domain rules)
   ├── POST /api/v1/recommendations/{preview-scope,apply-scope} ──► Deterministic ReRPA / Scope Simulation Engine (0 AI calls)
+  ├── POST /api/v1/what-if/{simulate,plan,compare} ──► Deterministic MRG / DUC / Planner Engine (0 AI calls)
+  ├── POST /api/v1/scopeguard/interpret ──► scope_change_interpretation (Gemini → Groq → deterministic parser; explicit trigger only)
+  ├── POST /api/v1/scopeguard/{diff,preview,apply,compare,restore} ──► Deterministic SCE / DBR / Version Engine (0 AI calls)
   └── POST /api/v1/resolve/recalculate ──► Deterministic BriefReady Resolve Engine (0 AI calls)
 ```
 

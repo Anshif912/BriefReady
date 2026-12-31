@@ -162,16 +162,16 @@ class TaskGateway:
             ),
             "scope_change_interpretation": TaskConfig(
                 task_id="scope_change_interpretation",
-                provider="planned_scopeguard",
-                model="unassigned",
-                credential_source="unavailable",
-                enabled=False,
-                request_timeout_seconds=0.0,
-                total_timeout_seconds=0.0,
+                provider="gemini" if s.has_gemini_key else ("groq" if s.has_groq_key else "deterministic_rules"),
+                model=s.gemini_model if s.has_gemini_key else (s.groq_model if s.has_groq_key else "scopeguard-rules-v1"),
+                credential_source="inherited_provider_credential" if (s.has_gemini_key or s.has_groq_key) else "unavailable",
+                enabled=True,
+                request_timeout_seconds=min(20.0, s.ai_request_timeout_seconds),
+                total_timeout_seconds=min(35.0, s.ai_total_timeout_seconds),
                 max_retries=0,
-                max_concurrent_requests=1,
-                fallback_policy="deterministic_diff",
-                verification_status="planned",
+                max_concurrent_requests=2,
+                fallback_policy="gemini -> groq -> deterministic_scopeguard_rules",
+                verification_status="configured" if (s.has_gemini_key or s.has_groq_key) else "unavailable",
             ),
         }
 
@@ -231,6 +231,14 @@ class TaskGateway:
                 "status": rec_cfg.verification_status,
                 "credentialSource": rec_cfg.credential_source,
                 "maxResults": self.settings.recommend_max_results,
+            },
+            "scopeGuard": {
+                "enabled": cfgs["scope_change_interpretation"].enabled,
+                "provider": cfgs["scope_change_interpretation"].provider,
+                "model": cfgs["scope_change_interpretation"].model,
+                "status": cfgs["scope_change_interpretation"].verification_status,
+                "credentialSource": cfgs["scope_change_interpretation"].credential_source,
+                "maxVersions": 10,
             },
         }
 

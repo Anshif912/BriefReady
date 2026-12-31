@@ -12,6 +12,7 @@ import type {
   ScopeImpactSummary,
 } from '../types/recommendations'
 import type { SavedScenarioDraft } from '../types/whatIf'
+import type { ProjectVersionSnapshot } from '../types/scopeguard'
 
 export interface AnswerDraft {
   text: string
@@ -92,6 +93,8 @@ export interface WorkspaceContextValue {
   saveWhatIfScenario: (scenario: SavedScenarioDraft) => void
   deleteWhatIfScenario: (scenarioId: string) => void
   clearWhatIfScenarios: () => void
+  versionSnapshots: ProjectVersionSnapshot[]
+  recordVersionSnapshot: (snapshot: ProjectVersionSnapshot, nextAnalysis: AnalysisResult) => void
 }
 
 export const WorkspaceContext = createContext<WorkspaceContextValue | null>(null)

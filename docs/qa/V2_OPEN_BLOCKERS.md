@@ -1,11 +1,13 @@
 # BriefReady v2.0 — Open Blockers & Limitations Register
 
 **Branch:** `develop/v2`  
-**Last Updated:** Stage 6D.3 (December 31, 2026)  
+**Last Updated:** Stage 6D.4 (December 31, 2026)  
 **Protected release:** `v1.0.0` at `ae1b082` (`main` untouched)
 
 | ID | Severity | Feature | Description | Root Cause | Fix / Mitigation | Verification Evidence | Status | Remaining Action / Owner |
 |---|---|---|---|---|---|---|---|---|
+| **PLN-DUC-01** | **P1 (Resolved)** | What-If Planner | DP summed individual `DUC` values instead of true union `DUC(S)` and could pick duplicate blocker questions | Single-weight DP state lost covered-requirement identity | Exact bitmask branch-and-bound (`pool ≤ 12`), per-requirement dedup, honest `bounded_exact` vs `exact` vs `greedy_heuristic` labels | 15/15 seeded oracle fixtures + non-additive `DUC` tie-break (`STAGE6D3B_ALGORITHM_CORRECTNESS_REPORT.md`) | **Closed** | None |
+| **WEBM-01** | **P1 (Resolved)** | VoiceTrace Security | Truncated EBML bytes (`\x1aE\xdf\xa3` + zeros) bypassed duration rejection | Deferred streaming check lacked Matroska structure check | Require `Segment` + `Cluster` bytes when `Info.Duration` is absent | 7/7 malformed audio container tests pass | **Closed** | None |
 | **EX-DEF-01** | **P1 (Resolved)** | Exclusion Classification | Saved `RC-01` returned `"Excluded mobile application in phase one"` with `excludedFromScore: false` | Evidence certainty conflated with active scope membership | Canonical semantic classifier `exclusion.py` (`scopeMembership` separated from `status`); guards data-filter counterexamples and EN/HI/TA/Hinglish/Tanglish cues | 22/22 adversarial cases + `RC-01` replay (`PRS 50%→44%`, moved to `excludedScope`) | **Closed** | None |
 | **REC-LINK-01** | **P2 (Resolved)** | Recommend Linking | Live Groq frequently emitted `relatedRequirementIds: []` | Prompt-only linking | Added deterministic `link_related_requirements()` + `relationshipType` (`project_wide` stays honestly `[]`) | `test_recommendation_contextual_linking_and_project_wide_honesty` | **Closed** | None |
 | **RATE-01** | **P2 (Resolved)** | Local Compute UX | Zero-AI compute routes shared the `12/min` AI-endpoint rate limiter | Single shared limiter | Added dedicated `compute_rate_limiter` (`120/min`) for deterministic zero-AI routes while keeping `12/min` on AI routes | Full E2E + `pytest` pass | **Closed** | None |

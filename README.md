@@ -27,6 +27,7 @@ BriefReady helps freelancers, small software development teams, and project mana
    - **VoiceTrace** (English-only speech input via Groq Whisper, mandatory transcript review, timestamped audio evidence alignment; human voice eval `BLK-01` pending).
    - **BriefReady Recommend** (optional context-aware additions ranked with `ReRPA`, hard exclusion/duplicate validation, zero-AI preview/apply/withdraw with explicit human approval — see [docs/RECOMMEND_ARCHITECTURE.md](docs/RECOMMEND_ARCHITECTURE.md)).
    - **BriefReady What-If Lab** (zero-AI deterministic simulation, `MRG`, `DUC`, exact/bounded-heuristic Smart Clarification Planner, recommendation scope-expansion preview, session-only scenario comparison with stale detection — see [docs/WHAT_IF_LAB_ARCHITECTURE.md](docs/WHAT_IF_LAB_ARCHITECTURE.md)).
+   - **BriefReady ScopeGuard** (versioned snapshots, partial vs complete revision modes, 6-stage matching, `SCE`, `DBR`, `ΔPRS`, non-destructive restore, human-gated version commits — see [docs/SCOPEGUARD_ARCHITECTURE.md](docs/SCOPEGUARD_ARCHITECTURE.md)).
 
 ---
 

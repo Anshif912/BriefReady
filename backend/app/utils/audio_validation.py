@@ -427,6 +427,13 @@ def validate_audio_bytes(
                 f"Could not verify duration from the uploaded {detected.upper()} container header. Re-export or use WAV/MP3/WebM.",
                 400,
             )
+        # Allow streaming WebM without Info.Duration ONLY if real Matroska Segment + Cluster exist.
+        if b"\x18\x53\x80\x67" not in data or b"\x1f\x43\xb6\x75" not in data:
+            raise AudioValidationError(
+                "INVALID_WEBM_CONTAINER",
+                "Uploaded WebM file is truncated or missing required audio segments.",
+                400,
+            )
         # Streaming WebM without Info.Duration or Cluster timestamp must still obey strict post-STT duration checks
         duration_source = "deferred_to_provider_duration"
     else:

@@ -18,6 +18,13 @@ from app.intelligence.recommendation_scope import (
     withdraw_approved_additions,
 )
 from app.intelligence.recalculate import recalculate_analysis
+from app.intelligence.scopeguard import (
+    apply_scope_changes,
+    compare_snapshots,
+    compute_scope_diff,
+    preview_scope_changes,
+    restore_snapshot_as_new_version,
+)
 from app.intelligence.what_if import (
     compare_scenarios,
     plan_clarifications,
@@ -25,6 +32,7 @@ from app.intelligence.what_if import (
 )
 from app.providers.base import ProviderError, ProviderErrorCode
 from app.providers.recommendation_provider import generate_recommendations
+from app.providers.scopeguard_provider import interpret_scope_update
 from app.schemas.contract import (
     AnalysisResult,
     AnalyzeRequestPayload,
@@ -37,6 +45,14 @@ from app.schemas.recommendations import (
     ScopeApplyPayload,
 )
 from app.schemas.voicetrace import AudioAlignmentRequest, TranscriptionResponse
+from app.schemas.scopeguard import (
+    ScopeApprovalRequest,
+    ScopeCompareRequest,
+    ScopeDiffRequest,
+    ScopeInterpretRequest,
+    ScopePreviewRequest,
+    ScopeRestoreRequest,
+)
 from app.schemas.what_if import (
     ClarificationPlanRequest,
     ScenarioComparisonRequest,
@@ -676,3 +692,129 @@ async def what_if_compare(body: ScenarioComparisonRequest, request: Request):
             recoverable=True,
         )
     return res.model_dump()
+
+
+@router.post("/scopeguard/interpret")
+async def scopeguard_interpret(body: ScopeInterpretRequest, request: Request):
+    """Explicit-trigger AI interpretation of new client text (Gemini -> Groq -> rules)."""
+    rate_limiter = request.app.state.rate_limiter
+    client_ip = _resolve_client_ip(request)
+    if not rate_limiter.allow(client_ip):
+        return _error_response(
+            status_code=429,
+            code="RATE_LIMITED",
+            message="Too many interpretation requests. Wait a moment and try again.",
+            recoverable=True,
+        )
+    settings = request.app.state.settings
+    res = await interpret_scope_update(
+        analysis=body.analysis,
+        update_text=body.updateText,
+        mode=body.mode,
+        settings=settings,
+    )
+    return res.model_dump()
+
+
+@router.post("/scopeguard/diff")
+async def scopeguard_diff(body: ScopeDiffRequest, request: Request):
+    """Pure deterministic 6-stage requirement diff, SCE, DBR & delta PRS (ZERO AI calls)."""
+    rate_limiter = request.app.state.compute_rate_limiter
+    client_ip = _resolve_client_ip(request)
+    if not rate_limiter.allow(client_ip):
+        return _error_response(status_code=429, code="RATE_LIMITED", message="Too many diff requests.", recoverable=True)
+    res = compute_scope_diff(
+        analysis=body.analysis,
+        update_text=body.updateText,
+        mode=body.mode,
+        source_document=body.sourceDocument,
+        interpreted_clauses=body.interpretedClauses or None,
+        existing_recommendations=body.existingRecommendations,
+        baseline_version_number=body.baselineVersionNumber,
+    )
+    return res.model_dump()
+
+
+@router.post("/scopeguard/preview")
+async def scopeguard_preview(body: ScopePreviewRequest, request: Request):
+    """Pure preview before version commit (ZERO mutation, ZERO AI calls)."""
+    rate_limiter = request.app.state.compute_rate_limiter
+    client_ip = _resolve_client_ip(request)
+    if not rate_limiter.allow(client_ip):
+        return _error_response(status_code=429, code="RATE_LIMITED", message="Too many preview requests.", recoverable=True)
+    res = preview_scope_changes(
+        analysis=body.analysis,
+        baseline_version_number=body.baselineVersionNumber,
+        changes=body.changes,
+        decisions=body.decisions,
+        existing_recommendations=body.existingRecommendations,
+    )
+    return res.model_dump()
+
+
+@router.post("/scopeguard/apply")
+async def scopeguard_apply(body: ScopeApprovalRequest, request: Request):
+    """Commit approved ScopeGuard changes into a new immutable snapshot (ZERO AI calls)."""
+    rate_limiter = request.app.state.compute_rate_limiter
+    client_ip = _resolve_client_ip(request)
+    if not rate_limiter.allow(client_ip):
+        return _error_response(status_code=429, code="RATE_LIMITED", message="Too many apply requests.", recoverable=True)
+    try:
+        res = apply_scope_changes(
+            analysis=body.analysis,
+            expected_revision_id=body.expectedRevisionId,
+            explicit_approval_confirmed=body.explicitApprovalConfirmed,
+            version_name=body.versionName,
+            source_document=body.sourceDocument,
+            existing_source_documents=body.existingSourceDocuments,
+            existing_version_count=body.existingVersionCount,
+            parent_snapshot_id=body.parentSnapshotId,
+            changes=body.changes,
+            decisions=body.decisions,
+            retain_unresolved_conflicts=body.retainUnresolvedConflicts,
+            existing_recommendations=body.existingRecommendations,
+            applied_change_ids=body.appliedChangeIds,
+        )
+    except RuntimeError as exc:
+        return _error_response(status_code=409, code="STALE_REVISION", message=str(exc), recoverable=True)
+    except OverflowError as exc:
+        return _error_response(status_code=400, code="VERSION_LIMIT_REACHED", message=str(exc), recoverable=True)
+    except ValueError as exc:
+        return _error_response(status_code=400, code="INVALID_APPROVAL", message=str(exc), recoverable=True)
+    return res.model_dump()
+
+
+@router.post("/scopeguard/compare")
+async def scopeguard_compare(body: ScopeCompareRequest, request: Request):
+    """Compare any two immutable historical snapshots (ZERO AI calls)."""
+    rate_limiter = request.app.state.compute_rate_limiter
+    client_ip = _resolve_client_ip(request)
+    if not rate_limiter.allow(client_ip):
+        return _error_response(status_code=429, code="RATE_LIMITED", message="Too many compare requests.", recoverable=True)
+    res = compare_snapshots(body.baseSnapshot, body.targetSnapshot)
+    return res.model_dump()
+
+
+@router.post("/scopeguard/restore")
+async def scopeguard_restore(body: ScopeRestoreRequest, request: Request):
+    """Restore an earlier snapshot strictly as a new version (ZERO AI calls)."""
+    rate_limiter = request.app.state.compute_rate_limiter
+    client_ip = _resolve_client_ip(request)
+    if not rate_limiter.allow(client_ip):
+        return _error_response(status_code=429, code="RATE_LIMITED", message="Too many restore requests.", recoverable=True)
+    try:
+        snap = restore_snapshot_as_new_version(
+            current_analysis=body.currentAnalysis,
+            expected_revision_id=body.expectedRevisionId,
+            restore_snapshot=body.restoreSnapshot,
+            existing_version_count=body.existingVersionCount,
+            explicit_confirm=body.explicitConfirm,
+            deleted_audio_ids=body.deletedAudioIds,
+        )
+    except RuntimeError as exc:
+        return _error_response(status_code=409, code="STALE_REVISION", message=str(exc), recoverable=True)
+    except OverflowError as exc:
+        return _error_response(status_code=400, code="VERSION_LIMIT_REACHED", message=str(exc), recoverable=True)
+    except ValueError as exc:
+        return _error_response(status_code=400, code="INVALID_RESTORE", message=str(exc), recoverable=True)
+    return snap.model_dump()
