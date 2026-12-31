@@ -1,4 +1,5 @@
 import { useState, type ReactNode } from 'react'
+import { motion, useScroll, useSpring } from 'framer-motion'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { Menu, X } from 'lucide-react'
 import { BriefReadyLogo } from './BriefReadyLogo'
@@ -10,50 +11,19 @@ import { AnalysisModeBadge } from './StatusBadge'
 interface StageStep {
   number: number
   label: string
-  shortLabel: string
   to: string
   matchPaths: string[]
 }
 
 const WORKFLOW_STAGES: StageStep[] = [
-  { number: 1, label: 'Request', shortLabel: 'Request', to: '/request', matchPaths: ['/request'] },
-  { number: 2, label: 'Review', shortLabel: 'Review', to: '/review', matchPaths: ['/review'] },
-  {
-    number: 3,
-    label: 'Resolve',
-    shortLabel: 'Resolve',
-    to: '/intelligence',
-    matchPaths: ['/intelligence'],
-  },
-  {
-    number: 4,
-    label: 'Clarify',
-    shortLabel: 'Clarify',
-    to: '/clarification',
-    matchPaths: ['/clarification'],
-  },
-  {
-    number: 5,
-    label: 'Recommend',
-    shortLabel: 'Recommend',
-    to: '/recommendations',
-    matchPaths: ['/recommendations'],
-  },
-  {
-    number: 6,
-    label: 'What-If',
-    shortLabel: 'What-If',
-    to: '/what-if',
-    matchPaths: ['/what-if'],
-  },
-  {
-    number: 7,
-    label: 'ScopeGuard',
-    shortLabel: 'ScopeGuard',
-    to: '/scopeguard',
-    matchPaths: ['/scopeguard'],
-  },
-  { number: 8, label: 'Brief', shortLabel: 'Brief', to: '/brief', matchPaths: ['/brief'] },
+  { number: 1, label: 'Request', to: '/request', matchPaths: ['/request'] },
+  { number: 2, label: 'Review', to: '/review', matchPaths: ['/review'] },
+  { number: 3, label: 'Resolve', to: '/intelligence', matchPaths: ['/intelligence'] },
+  { number: 4, label: 'Clarify', to: '/clarification', matchPaths: ['/clarification'] },
+  { number: 5, label: 'Recommend', to: '/recommendations', matchPaths: ['/recommendations'] },
+  { number: 6, label: 'What-If', to: '/what-if', matchPaths: ['/what-if'] },
+  { number: 7, label: 'ScopeGuard', to: '/scopeguard', matchPaths: ['/scopeguard'] },
+  { number: 8, label: 'Brief', to: '/brief', matchPaths: ['/brief'] },
 ]
 
 export function AppLayout({ children }: { children: ReactNode }) {
@@ -62,6 +32,13 @@ export function AppLayout({ children }: { children: ReactNode }) {
   const { t, uiLang } = useI18n()
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const useWideNavBreakpoint = uiLang === 'ta' || uiLang === 'hi'
+
+  const { scrollYProgress } = useScroll()
+  const readingScale = useSpring(scrollYProgress, {
+    stiffness: 220,
+    damping: 32,
+    restDelta: 0.001,
+  })
 
   const navLabels: Record<string, string> = {
     '/request': t.nav.request,
@@ -80,27 +57,37 @@ export function AppLayout({ children }: { children: ReactNode }) {
     activeStageIndex >= 0 ? Math.round(((activeStageIndex + 1) / WORKFLOW_STAGES.length) * 100) : 0
 
   return (
-    <div className={`flex min-h-screen flex-col ${isLanding ? 'bg-cream text-ink' : 'bg-cream text-ink'}`}>
+    <div className="flex min-h-screen flex-col bg-cream text-ink">
       <a href="#main-content" className="skip-link">
         {t.app.skipToMain}
       </a>
 
+      {/* Scroll-linked Signal Spruce reading hairline */}
+      <motion.div
+        aria-hidden="true"
+        className="no-print fixed left-0 right-0 top-0 z-50 h-[2px] origin-left bg-olive"
+        style={{ scaleX: readingScale }}
+      />
+
+      {/* Modern floating pill navigation on airy translucent backdrop */}
       <header
-        className={`no-print sticky top-0 z-40 border-b backdrop-blur-sm transition-colors duration-200 ${
+        className={`no-print sticky top-0 z-40 transition-colors duration-200 ${
           isLanding
-            ? 'forest-band border-forest-line bg-forest/95 text-forest-ink'
-            : 'border-border bg-cream/95 text-ink'
+            ? 'bg-cream/72 backdrop-blur-md'
+            : 'border-b border-border/80 bg-white/90 backdrop-blur-md'
         }`}
       >
-        <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
-          <Link to="/" className="shrink-0 rounded-[6px] focus-visible:outline-offset-4">
-            <BriefReadyLogo size="md" tone={isLanding ? 'dark' : 'light'} />
+        <div className="mx-auto flex h-[68px] max-w-[1440px] items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
+          <Link to="/" className="shrink-0 rounded-[8px] focus-visible:outline-offset-4">
+            <BriefReadyLogo size="md" />
           </Link>
 
-          {/* Desktop navigation (polysyllabic HI/TA collapse cleanly at lg to prevent 1024px overflow) */}
+          {/* Centered floating segmented pill bar with spring-animated shared-element indicator */}
           <nav
             aria-label="Primary navigation"
-            className={`hidden items-center gap-0.5 ${useWideNavBreakpoint ? 'xl:flex' : 'lg:flex'}`}
+            className={`hidden items-center gap-0.5 rounded-full border border-ink/[0.08] bg-white/92 p-1 shadow-[var(--shadow-nav)] ${
+              useWideNavBreakpoint ? 'xl:flex' : 'lg:flex'
+            }`}
           >
             {WORKFLOW_STAGES.map((stage) => {
               const isActive = stage.matchPaths.includes(pathname)
@@ -108,40 +95,46 @@ export function AppLayout({ children }: { children: ReactNode }) {
                 <NavLink
                   key={stage.to}
                   to={stage.to}
-                  className={`inline-flex h-9 items-center whitespace-nowrap rounded-[8px] px-2 text-[13px] font-medium transition-[background-color,color] duration-150 xl:px-2.5 xl:text-[13.5px] ${
-                    isLanding
-                      ? isActive
-                        ? 'nav-link-active nav-link-active-dark bg-forest-elevated text-forest-ink'
-                        : 'text-forest-muted hover:bg-forest-elevated/80 hover:text-forest-ink'
-                      : isActive
-                        ? 'nav-link-active bg-sage-soft/75 text-ink'
-                        : 'text-ink-secondary hover:bg-sage-soft/55 hover:text-ink'
+                  className={`relative inline-flex h-8 items-center whitespace-nowrap rounded-full px-3 text-[13px] font-medium transition-colors duration-150 ${
+                    isActive ? 'text-white' : 'text-ink-secondary hover:text-ink'
                   }`}
                 >
-                  <span>{navLabels[stage.to] ?? stage.label}</span>
+                  {isActive ? (
+                    <motion.span
+                      layoutId="nav-active-pill"
+                      transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                      className="absolute inset-0 rounded-full bg-forest"
+                      aria-hidden="true"
+                    />
+                  ) : null}
+                  <span className="relative z-10">{navLabels[stage.to] ?? stage.label}</span>
                 </NavLink>
               )
             })}
           </nav>
 
-          <div className={`hidden items-center gap-2.5 ${useWideNavBreakpoint ? 'xl:flex' : 'lg:flex'}`}>
+          <div
+            className={`hidden items-center gap-2 ${
+              useWideNavBreakpoint ? 'xl:flex' : 'lg:flex'
+            }`}
+          >
             {analysis && !isLanding ? (
               <span className="hidden xl:inline-flex">
                 <AnalysisModeBadge mode={analysis.mode} />
               </span>
             ) : null}
-            <LanguageSelector tone={isLanding ? 'dark' : 'light'} />
+            <LanguageSelector />
             {isLanding ? (
               <Link
                 to="/request"
-                className="inline-flex h-9 shrink-0 items-center whitespace-nowrap rounded-[8px] bg-sage px-4 text-[13.5px] font-semibold text-forest transition-[background-color,transform] duration-150 hover:bg-paper active:scale-[0.98]"
+                className="inline-flex h-9 shrink-0 items-center whitespace-nowrap rounded-full bg-forest px-4 text-[13px] font-medium text-white transition-[background-color,transform] duration-150 hover:bg-forest-elevated active:scale-[0.98]"
               >
                 {t.nav.reviewRequestCta}
               </Link>
             ) : (
               <Link
                 to="/request"
-                className="inline-flex h-9 shrink-0 items-center whitespace-nowrap rounded-[8px] border border-border-strong bg-surface px-3.5 text-[13px] font-medium text-ink transition-colors duration-150 hover:bg-sage-soft"
+                className="inline-flex h-9 shrink-0 items-center whitespace-nowrap rounded-full border border-border-strong bg-white px-3.5 text-[13px] font-medium text-ink transition-colors duration-150 hover:bg-sage-soft"
               >
                 {hasSavedDraft ? t.nav.draftSavedCta : t.nav.editRequestCta}
               </Link>
@@ -149,16 +142,16 @@ export function AppLayout({ children }: { children: ReactNode }) {
           </div>
 
           {/* Mobile & tablet language + menu toggle */}
-          <div className={`flex shrink-0 items-center gap-2 ${useWideNavBreakpoint ? 'xl:hidden' : 'lg:hidden'}`}>
-            <LanguageSelector compact tone={isLanding ? 'dark' : 'light'} />
+          <div
+            className={`flex shrink-0 items-center gap-2 ${
+              useWideNavBreakpoint ? 'xl:hidden' : 'lg:hidden'
+            }`}
+          >
+            <LanguageSelector compact />
             <button
               type="button"
               onClick={() => setMobileMenuOpen((prev) => !prev)}
-              className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[8px] border ${
-                isLanding
-                  ? 'border-forest-line bg-forest-elevated text-forest-ink'
-                  : 'border-border-strong bg-surface text-ink'
-              }`}
+              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-border-strong bg-white text-ink shadow-[var(--shadow-sheet)]"
               aria-expanded={mobileMenuOpen}
               aria-controls="mobile-nav-panel"
               aria-label={mobileMenuOpen ? t.app.closeMenu : t.app.openMenu}
@@ -172,9 +165,9 @@ export function AppLayout({ children }: { children: ReactNode }) {
           </div>
         </div>
 
-        {/* Six-stage contextual indicator strip inside workspace views */}
+        {/* Sleek six-stage contextual indicator inside workspace views */}
         {!isLanding && activeStageIndex >= 0 ? (
-          <div className="relative border-t border-border/80 bg-surface/85">
+          <div className="relative border-t border-border/80 bg-cream/85">
             <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-2 sm:px-6 lg:px-8">
               <ol
                 aria-label="BriefReady six-stage workflow"
@@ -189,7 +182,7 @@ export function AppLayout({ children }: { children: ReactNode }) {
                   { id: 6, label: t.stages.s6, active: pathname === '/brief' },
                 ].map((step, idx, arr) => {
                   const stageReached =
-                    (step.id === 1 && true) ||
+                    step.id === 1 ||
                     (step.id === 2 && Boolean(analysis)) ||
                     (step.id === 3 && activeStageIndex >= 1) ||
                     (step.id === 4 && activeStageIndex >= 2) ||
@@ -199,37 +192,30 @@ export function AppLayout({ children }: { children: ReactNode }) {
                   return (
                     <li key={step.id} className="flex items-center gap-1.5">
                       <span
-                        className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-[5px] px-2 py-0.5 transition-colors duration-200 ${
+                        className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-0.5 transition-colors duration-200 ${
                           step.active
-                            ? 'bg-forest font-semibold text-forest-ink'
+                            ? 'bg-olive font-medium text-white'
                             : stageReached
                               ? 'text-ink-secondary'
                               : 'text-ink-muted'
                         }`}
                       >
-                        <span
-                          className={`font-mono-data text-[10.5px] ${
-                            step.active ? 'text-brass-bright' : ''
-                          }`}
-                        >
-                          {step.id}
-                        </span>
+                        <span className="font-mono-data text-[10.5px]">{step.id}</span>
                         <span>{step.label}</span>
                       </span>
                       {idx < arr.length - 1 ? (
-                        <span className="hidden h-px w-2.5 bg-border-strong sm:inline-block" aria-hidden="true" />
+                        <span className="hidden h-px w-2 bg-border-strong sm:inline-block" aria-hidden="true" />
                       ) : null}
                     </li>
                   )
                 })}
               </ol>
               {analysis ? (
-                <p className="hidden shrink-0 font-medium text-[12px] text-ink-muted xl:block">
+                <p className="hidden shrink-0 text-[12px] font-medium text-ink-muted xl:block">
                   {analysis.projectRequest.projectName}
                 </p>
               ) : null}
             </div>
-            {/* Live horizontal progress hairline */}
             <div className="h-[2px] w-full bg-border/60" aria-hidden="true">
               <div
                 className="h-full bg-olive transition-[width] duration-300 ease-[var(--ease-editorial)]"
@@ -239,15 +225,13 @@ export function AppLayout({ children }: { children: ReactNode }) {
           </div>
         ) : null}
 
-        {/* Mobile & tablet navigation drawer */}
+        {/* Mobile & tablet navigation sheet */}
         {mobileMenuOpen ? (
           <nav
             id="mobile-nav-panel"
             aria-label="Mobile navigation"
-            className={`border-t px-4 py-3 ${useWideNavBreakpoint ? 'xl:hidden' : 'lg:hidden'} ${
-              isLanding
-                ? 'border-forest-line bg-forest text-forest-ink'
-                : 'border-border bg-surface text-ink'
+            className={`border-t border-border bg-white px-4 py-3 shadow-[var(--shadow-popover)] ${
+              useWideNavBreakpoint ? 'xl:hidden' : 'lg:hidden'
             }`}
           >
             <div className="flex flex-col gap-1">
@@ -255,14 +239,8 @@ export function AppLayout({ children }: { children: ReactNode }) {
                 to="/"
                 onClick={() => setMobileMenuOpen(false)}
                 className={({ isActive }) =>
-                  `flex h-10 items-center rounded-[8px] px-3 text-[14px] font-medium ${
-                    isLanding
-                      ? isActive
-                        ? 'bg-forest-elevated text-forest-ink'
-                        : 'text-forest-muted'
-                      : isActive
-                        ? 'bg-sage-soft text-ink'
-                        : 'text-ink-secondary'
+                  `flex h-10 items-center rounded-[10px] px-3 text-[14px] font-medium ${
+                    isActive ? 'bg-forest text-white' : 'text-ink-secondary hover:bg-sage-soft'
                   }`
                 }
               >
@@ -274,30 +252,18 @@ export function AppLayout({ children }: { children: ReactNode }) {
                   to={stage.to}
                   onClick={() => setMobileMenuOpen(false)}
                   className={({ isActive }) =>
-                    `flex h-10 items-center gap-2 rounded-[8px] px-3 text-[14px] font-medium ${
-                      isLanding
-                        ? isActive
-                          ? 'bg-forest-elevated text-forest-ink'
-                          : 'text-forest-muted'
-                        : isActive
-                          ? 'bg-sage-soft text-ink'
-                          : 'text-ink-secondary'
+                    `flex h-10 items-center gap-2.5 rounded-[10px] px-3 text-[14px] font-medium ${
+                      isActive ? 'bg-forest text-white' : 'text-ink-secondary hover:bg-sage-soft'
                     }`
                   }
                 >
-                  <span
-                    className={`font-mono-data text-[12px] ${
-                      isLanding ? 'text-brass-bright' : 'text-ink-muted'
-                    }`}
-                  >
-                    {stage.number}
-                  </span>
+                  <span className="font-mono-data text-[12px] opacity-70">{stage.number}</span>
                   <span>{navLabels[stage.to] ?? stage.label}</span>
                 </NavLink>
               ))}
               {analysis ? (
-                <div className={`mt-2 border-t pt-2 ${isLanding ? 'border-forest-line' : 'border-border'}`}>
-                  <AnalysisModeBadge mode={analysis.mode} tone={isLanding ? 'dark' : 'light'} />
+                <div className="mt-2 border-t border-border pt-2">
+                  <AnalysisModeBadge mode={analysis.mode} />
                 </div>
               ) : null}
             </div>
@@ -306,32 +272,19 @@ export function AppLayout({ children }: { children: ReactNode }) {
       </header>
 
       <main id="main-content" className="flex-1">
-        {/* Route-keyed entrance wrapper keeps WorkspaceProvider & Header mounted (zero state/audio reset) */}
         <div key={pathname} className={isLanding ? '' : 'route-enter'}>
           {children}
         </div>
       </main>
 
-      <footer
-        className={`no-print border-t ${
-          isLanding
-            ? 'forest-band border-forest-line bg-forest-deep text-forest-muted'
-            : 'border-border bg-cream text-ink-muted'
-        }`}
-      >
-        <div className="mx-auto flex max-w-[1440px] flex-col gap-3 px-4 py-6 text-[13px] lg:flex-row lg:items-center lg:justify-between lg:px-8">
-          <div className="flex flex-wrap items-baseline gap-x-5 gap-y-1">
-            <span
-              className={`editorial-title text-[16px] font-medium ${
-                isLanding ? 'text-forest-ink' : 'text-ink'
-              }`}
-            >
-              BriefReady
-            </span>
+      <footer className="no-print border-t border-border bg-white">
+        <div className="mx-auto flex max-w-[1440px] flex-col gap-3 px-4 py-6 text-[13px] text-ink-muted lg:flex-row lg:items-center lg:justify-between lg:px-8">
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
+            <span className="font-semibold tracking-[-0.02em] text-ink">BriefReady</span>
             <span>{t.app.tagline}</span>
             <span>Team Supreme Quads</span>
           </div>
-          <div className="flex flex-wrap items-baseline gap-x-5 gap-y-1 font-mono-data text-[12px]">
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-1 font-mono-data text-[11.5px]">
             <span>{t.app.intelligenceLabel}</span>
             <span>{t.app.noLogin}</span>
             <span>Schema v1.2.0</span>

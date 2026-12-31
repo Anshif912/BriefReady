@@ -594,7 +594,7 @@ export function RequestPage() {
                 type="checkbox"
                 checked={draftPersistenceEnabled}
                 onChange={(e) => setDraftPersistenceEnabled(e.target.checked)}
-                className="mt-0.5 h-4 w-4 accent-[#3D4B2D]"
+                className="mt-0.5 h-4 w-4 accent-[#0F5C4D]"
               />
               <span>
                 {t.request.saveLocalLabel}

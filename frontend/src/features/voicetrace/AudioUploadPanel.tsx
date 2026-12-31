@@ -160,7 +160,7 @@ export function AudioUploadPanel({
               type="checkbox"
               checked={consentChecked}
               onChange={(e) => onConsentChange(e.target.checked)}
-              className="mt-0.5 h-4 w-4 shrink-0 accent-[#3D4B2D]"
+              className="mt-0.5 h-4 w-4 shrink-0 accent-[#0F5C4D]"
             />
             <span>{t.voice.consentLabel}</span>
           </label>

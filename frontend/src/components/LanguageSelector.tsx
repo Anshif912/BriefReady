@@ -64,11 +64,11 @@ export function LanguageSelector({
         aria-expanded={open}
         aria-haspopup="dialog"
         aria-label={`${t.app.languageButton}: ${currentShort}`}
-        className={`inline-flex h-9 items-center gap-1.5 whitespace-nowrap rounded-[8px] border text-[13px] font-medium transition-colors duration-150 ${
+        className={`inline-flex h-9 items-center gap-1.5 whitespace-nowrap rounded-full border text-[13px] font-medium transition-colors duration-150 ${
           isDark
             ? 'border-forest-line bg-forest-elevated text-forest-ink hover:border-brass-bright/65 hover:bg-forest-line'
-            : 'border-border-strong bg-surface text-ink hover:bg-sage-soft'
-        } ${compact ? 'px-2.5' : 'px-3'}`}
+            : 'border-border-strong bg-white text-ink shadow-[var(--shadow-sheet)] hover:bg-sage-soft'
+        } ${compact ? 'px-2.5' : 'px-3.5'}`}
       >
         <Globe
           className={`h-3.5 w-3.5 ${isDark ? 'text-forest-muted' : 'text-ink-secondary'}`}

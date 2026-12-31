@@ -1,4 +1,5 @@
 import { Suspense, lazy } from 'react'
+import { MotionConfig } from 'framer-motion'
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import { AppLayout } from './components/AppLayout'
 import { WorkspaceProvider } from './hooks/WorkspaceProvider'
@@ -60,28 +61,30 @@ function RouteLoadingFallback() {
 
 export function App() {
   return (
-    <BrowserRouter>
-      <I18nProvider>
-        <WorkspaceProvider>
-          <AppLayout>
-            <Suspense fallback={<RouteLoadingFallback />}>
-              <Routes>
-                <Route path="/" element={<LandingPage />} />
-                <Route path="/request" element={<RequestPage />} />
-                <Route path="/review" element={<ReviewPage />} />
-                <Route path="/intelligence" element={<IntelligencePage />} />
-                <Route path="/clarification" element={<ClarificationPage />} />
-                <Route path="/recommendations" element={<RecommendationsPage />} />
-                <Route path="/what-if" element={<WhatIfPage />} />
-                <Route path="/scopeguard" element={<ScopeGuardPage />} />
-                <Route path="/brief" element={<BriefPage />} />
-                <Route path="*" element={<Navigate to="/" replace />} />
-              </Routes>
-            </Suspense>
-          </AppLayout>
-        </WorkspaceProvider>
-      </I18nProvider>
-    </BrowserRouter>
+    <MotionConfig reducedMotion="user">
+      <BrowserRouter>
+        <I18nProvider>
+          <WorkspaceProvider>
+            <AppLayout>
+              <Suspense fallback={<RouteLoadingFallback />}>
+                <Routes>
+                  <Route path="/" element={<LandingPage />} />
+                  <Route path="/request" element={<RequestPage />} />
+                  <Route path="/review" element={<ReviewPage />} />
+                  <Route path="/intelligence" element={<IntelligencePage />} />
+                  <Route path="/clarification" element={<ClarificationPage />} />
+                  <Route path="/recommendations" element={<RecommendationsPage />} />
+                  <Route path="/what-if" element={<WhatIfPage />} />
+                  <Route path="/scopeguard" element={<ScopeGuardPage />} />
+                  <Route path="/brief" element={<BriefPage />} />
+                  <Route path="*" element={<Navigate to="/" replace />} />
+                </Routes>
+              </Suspense>
+            </AppLayout>
+          </WorkspaceProvider>
+        </I18nProvider>
+      </BrowserRouter>
+    </MotionConfig>
   )
 }
 

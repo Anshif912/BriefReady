@@ -111,14 +111,14 @@ export function OriginalRequestPane({
       <div className="flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-border bg-cream/50 px-5 py-3 text-[12px] text-ink-muted">
         <span className="inline-flex items-center gap-2">
           <span
-            className="inline-block h-0.5 w-5 bg-[#5b7f60]"
+            className="inline-block h-0.5 w-5 bg-[#0F5C4D]"
             aria-hidden="true"
           />
           Confirmed quote
         </span>
         <span className="inline-flex items-center gap-2">
           <span
-            className="inline-block w-5 border-b-[1.5px] border-dashed border-[#b28232]"
+            className="inline-block w-5 border-b-[1.5px] border-dashed border-[#C27816]"
             aria-hidden="true"
           />
           Unclear / ambiguous phrase

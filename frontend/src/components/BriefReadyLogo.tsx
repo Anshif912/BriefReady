@@ -5,9 +5,8 @@ interface BriefReadyLogoProps {
 }
 
 /**
- * Original minimal geometric mark for BriefReady.
- * Combines a folded project document sheet, structured requirement lines,
- * and a verified bracket check — strictly flat ink, no gradients or sparkles.
+ * Modern flat geometric BriefReady mark: crisp Obsidian tile with an
+ * architectural folded corner and Signal Spruce verification stroke.
  */
 export function BriefReadyLogo({
   size = 'md',
@@ -16,10 +15,6 @@ export function BriefReadyLogo({
 }: BriefReadyLogoProps) {
   const iconSize = size === 'sm' ? 24 : 28
   const isDark = tone === 'dark'
-  const sheetFill = isDark ? '#26321d' : '#FFFFFF'
-  const strokeInk = isDark ? '#f4f6ee' : '#3D4B2D'
-  const checkInk = isDark ? '#e3c278' : '#3D4B2D'
-  const accentFill = isDark ? '#e3c278' : '#DCE5D3'
 
   return (
     <span className="inline-flex items-center gap-2.5 select-none">
@@ -32,55 +27,33 @@ export function BriefReadyLogo({
         aria-hidden="true"
         className="shrink-0"
       >
-        {/* Document outline with folded top-right corner */}
+        <rect
+          x="2"
+          y="2"
+          width="24"
+          height="24"
+          rx="7"
+          fill={isDark ? '#FFFFFF' : '#111315'}
+        />
         <path
-          d="M6.5 3.5H17L22.5 9V22.5C22.5 23.6046 21.6046 24.5 20.5 24.5H6.5C5.39543 24.5 4.5 23.6046 4.5 22.5V5.5C4.5 4.39543 5.39543 3.5 6.5 3.5Z"
-          fill={sheetFill}
-          stroke={strokeInk}
-          strokeWidth="1.75"
+          d="M8.5 8.5H16.5L19.5 11.5V19.5H8.5V8.5Z"
+          stroke={isDark ? '#111315' : '#FFFFFF'}
+          strokeWidth="1.5"
           strokeLinejoin="round"
         />
         <path
-          d="M17 3.5V9H22.5"
-          stroke={strokeInk}
-          strokeWidth="1.75"
+          d="M11 14.4L13.1 16.5L17 12.2"
+          stroke={isDark ? '#0F5C4D' : '#68D3B8'}
+          strokeWidth="1.9"
           strokeLinecap="round"
           strokeLinejoin="round"
         />
-        {/* Verified evidence bar lines */}
-        <line
-          x1="8.5"
-          y1="12.5"
-          x2="18.5"
-          y2="12.5"
-          stroke={strokeInk}
-          strokeWidth="1.6"
-          strokeLinecap="round"
-        />
-        <line
-          x1="8.5"
-          y1="16.5"
-          x2="13.5"
-          y2="16.5"
-          stroke={strokeInk}
-          strokeWidth="1.6"
-          strokeLinecap="round"
-        />
-        {/* Subtle evidence-verified checkmark bracket */}
-        <path
-          d="M8.5 20.5L10.3 22L14 18.7"
-          stroke={checkInk}
-          strokeWidth="1.75"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-        <rect x="15.5" y="19.5" width="3.2" height="1.8" rx="0.6" fill={accentFill} />
       </svg>
       <span className="flex flex-col leading-none">
         <span
-          className={`editorial-title font-medium tracking-[-0.015em] ${
-            isDark ? 'text-forest-ink' : 'text-ink'
-          } ${size === 'sm' ? 'text-[17px]' : 'text-[20px]'}`}
+          className={`font-semibold tracking-[-0.03em] ${
+            isDark ? 'text-white' : 'text-ink'
+          } ${size === 'sm' ? 'text-[15.5px]' : 'text-[17px]'}`}
         >
           BriefReady
         </span>

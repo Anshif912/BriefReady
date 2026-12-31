@@ -236,10 +236,10 @@ export function DependencyGraph({
         const isHighlighted =
           selectedId !== null && (dep.sourceId === selectedId || dep.targetId === selectedId)
         const strokeColor = dep.isCritical
-          ? '#842922'
+          ? '#962428'
           : isHighlighted
-            ? '#3D4B2D'
-            : '#8F9B87'
+            ? '#0F5C4D'
+            : '#8C959C'
 
         return {
           id: dep.id,
@@ -248,15 +248,15 @@ export function DependencyGraph({
           type: 'default',
           label: dep.type === 'blocks' ? 'blocks' : dep.type === 'clarifies' ? 'clarifies' : 'impacts',
           labelStyle: {
-            fill: isHighlighted ? '#1d2616' : '#43503a',
+            fill: isHighlighted ? '#14171a' : '#454c52',
             fontSize: 10,
             fontWeight: 500,
-            fontFamily: '"IBM Plex Mono", ui-monospace, monospace',
+            fontFamily: '"Geist Mono", ui-monospace, monospace',
           },
           labelBgStyle: {
-            fill: '#fdfdf9',
+            fill: '#ffffff',
             fillOpacity: 0.96,
-            stroke: '#c7d1bf',
+            stroke: '#d5d8d3',
             strokeWidth: 1,
           },
           labelBgPadding: [6, 3],
@@ -294,9 +294,9 @@ export function DependencyGraph({
         maxZoom={1.5}
         nodesDraggable={false}
         onNodeClick={(_event, node) => onSelectNode(node.id)}
-        style={{ backgroundColor: '#eef2e8' }}
+        style={{ backgroundColor: '#f6f6f3' }}
       >
-        <Background color="#c5cfbc" gap={22} size={1.15} />
+        <Background color="#d5d8d3" gap={22} size={1.15} />
         <Controls showInteractive={false} />
       </ReactFlow>
     </div>

@@ -43,21 +43,21 @@ export function ReadinessGauge({
   const arcLen = circumference * arcFraction
   const progressLen = score === null ? 0 : (drawnPct / maxScore) * arcLen
 
-  const trackColor = dark ? 'rgba(220, 229, 211, 0.16)' : '#dde4d5'
+  const trackColor = dark ? 'rgba(255, 255, 255, 0.14)' : '#e6eae8'
   const progressColor =
     score === null
       ? trackColor
       : score >= 90
-        ? dark ? '#7fd196' : '#2f6d40'
+        ? dark ? '#68d3b8' : '#0d5e43'
         : score >= 70
-          ? dark ? '#a8d18e' : '#3d4b2d'
+          ? dark ? '#7fd6be' : '#0f5c4d'
           : score >= 40
-            ? dark ? '#e3c278' : '#b58025'
-            : dark ? '#e6948c' : '#9c362e'
+            ? dark ? '#f0b865' : '#b86f14'
+            : dark ? '#f08c8f' : '#962428'
 
-  const tickColor = dark ? 'rgba(220, 229, 211, 0.38)' : '#94a289'
-  const textPrimary = dark ? '#f4f6ee' : '#1e2618'
-  const textMuted = dark ? '#c6d0ba' : '#58634e'
+  const tickColor = dark ? 'rgba(255, 255, 255, 0.32)' : '#aeb6b2'
+  const textPrimary = dark ? '#f5f7f6' : '#111315'
+  const textMuted = dark ? '#b5c0bc' : '#5d666d'
 
   // Compute threshold tick angles along the 240-degree sweep starting at 150 deg
   const ticks = [40, 70, 90].map((val) => {

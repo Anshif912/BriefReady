@@ -41,8 +41,8 @@ export function StatusBadge({
 
   return (
     <span
-      className={`inline-flex shrink-0 items-center gap-1.5 rounded-[5px] border font-medium leading-none whitespace-nowrap ${
-        compact ? 'px-2 py-1 text-[11px]' : 'px-2.5 py-1 text-[12px]'
+      className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border font-medium leading-none whitespace-nowrap ${
+        compact ? 'px-2.5 py-1 text-[11px]' : 'px-3 py-1 text-[12px]'
       } ${styles[status]}`}
     >
       <Icon className="h-3.5 w-3.5 shrink-0" strokeWidth={1.75} aria-hidden="true" />
@@ -68,7 +68,7 @@ export function PriorityBadge({ tier }: { tier: PriorityTier }) {
 
   return (
     <span
-      className={`inline-flex shrink-0 items-center rounded-[5px] border px-2 py-1 text-[11px] font-medium leading-none whitespace-nowrap ${styles[tier]}`}
+      className={`inline-flex shrink-0 items-center rounded-full border px-2.5 py-1 text-[11px] font-medium leading-none whitespace-nowrap ${styles[tier]}`}
     >
       {labels[tier]}
     </span>
@@ -92,8 +92,8 @@ export function AnalysisModeBadge({
     tone === 'dark'
       ? {
           sample: 'bg-forest-elevated text-forest-muted border-forest-line',
-          ai_assisted: 'bg-[#1f4c2b]/65 text-[#b7ecc6] border-[#7fd196]/45',
-          rule_based: 'bg-forest-elevated text-brass-bright border-brass-bright/45',
+          ai_assisted: 'bg-olive/35 text-brass-bright border-brass-bright/45',
+          rule_based: 'bg-forest-elevated text-[#f0b865] border-[#f0b865]/45',
         }
       : {
           sample: 'bg-sage-soft text-ink-secondary border-border-strong',
@@ -106,7 +106,7 @@ export function AnalysisModeBadge({
 
   return (
     <span
-      className={`inline-flex shrink-0 items-center gap-1.5 rounded-[5px] border px-2.5 py-1 text-[12px] font-medium leading-none whitespace-nowrap ${styles[mode]}`}
+      className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-1 text-[12px] font-medium leading-none whitespace-nowrap ${styles[mode]}`}
     >
       <Icon className="h-3.5 w-3.5 shrink-0" strokeWidth={1.75} aria-hidden="true" />
       <span>{labels[mode]}</span>

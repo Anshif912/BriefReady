@@ -263,7 +263,7 @@ export function TranscriptReviewWorkspace({
               id="voicetrace-approve-checkbox"
               checked={reviewerApproved}
               onChange={(e) => onApprovedChange(e.target.checked)}
-              className="mt-0.5 h-4 w-4 shrink-0 accent-[#3D4B2D]"
+              className="mt-0.5 h-4 w-4 shrink-0 accent-[#0F5C4D]"
             />
             <span>{t.voice.approveCheckbox}</span>
           </label>

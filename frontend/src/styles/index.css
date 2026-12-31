@@ -1,57 +1,57 @@
 @import "tailwindcss";
 
 @theme {
-  /* Core botanical-editorial palette (dark forest + linen desk + ivory folio) */
-  --color-forest-deep: #151c10;
-  --color-forest: #1d2616;
-  --color-forest-elevated: #26321d;
-  --color-forest-line: #344229;
-  --color-forest-ink: #f4f6ee;
-  --color-forest-muted: #c6d0ba;
+  /* Stage 6E.1C — Gallery Alabaster, Obsidian Ink & Signal Spruce */
+  --color-forest-deep: #0e1012;
+  --color-forest: #14171a;
+  --color-forest-elevated: #1d2227;
+  --color-forest-line: #2b3238;
+  --color-forest-ink: #f5f7f6;
+  --color-forest-muted: #b5c0bc;
 
-  --color-olive: #3d4b2d;
-  --color-olive-hover: #2f3b22;
-  --color-olive-active: #252e1a;
-  --color-brass: #b58932;
-  --color-brass-bright: #e3c278;
+  --color-olive: #0f5c4d;
+  --color-olive-hover: #0b463b;
+  --color-olive-active: #08342c;
+  --color-brass: #b86f14;
+  --color-brass-bright: #68d3b8;
 
-  --color-desk: #e8ece0;
-  --color-cream: #f4f6ed;
-  --color-sage: #dce5d3;
-  --color-sage-soft: #ebf0e6;
-  --color-sage-tint: #eef2e8;
-  --color-paper: #fdfdf9;
+  --color-desk: #efefea;
+  --color-cream: #f6f6f3;
+  --color-sage: #e4f0ec;
+  --color-sage-soft: #eef3f1;
+  --color-sage-tint: #f4f6f5;
+  --color-paper: #ffffff;
   --color-surface: #ffffff;
 
-  --color-ink: #1e2618;
-  --color-ink-secondary: #43503a;
-  --color-ink-muted: #58634e;
-  --color-border: #d2dacb;
-  --color-border-strong: #b4c0ab;
+  --color-ink: #111315;
+  --color-ink-secondary: #454c52;
+  --color-ink-muted: #5d666d;
+  --color-border: #e3e5e1;
+  --color-border-strong: #c8ccc7;
 
-  /* Semantic status palette (WCAG AA verified) */
-  --color-confirmed-ink: #1f4c2b;
-  --color-confirmed-bg: #e3f0e5;
-  --color-confirmed-border: #b2cbb6;
-  --color-unclear-ink: #724508;
-  --color-unclear-bg: #fbf0d9;
-  --color-unclear-border: #dfbe84;
-  --color-missing-ink: #82261f;
-  --color-missing-bg: #f9e6e3;
-  --color-missing-border: #dbb5af;
+  /* Semantic verification palette (WCAG AA >= 4.5:1 verified) */
+  --color-confirmed-ink: #0d5e43;
+  --color-confirmed-bg: #e9f5f0;
+  --color-confirmed-border: #a7d4c3;
+  --color-unclear-ink: #8a4805;
+  --color-unclear-bg: #fef4e6;
+  --color-unclear-border: #eac48e;
+  --color-missing-ink: #962428;
+  --color-missing-bg: #fceced;
+  --color-missing-border: #e3b2b4;
 
   /* Evidence highlight palette */
-  --color-ev-confirmed-hover: #e5efe6;
-  --color-ev-confirmed-active: #d9e5d1;
-  --color-ev-confirmed-line: #4d7854;
-  --color-ev-unclear-hover: #faedd0;
-  --color-ev-unclear-active: #f2daa2;
-  --color-ev-unclear-line: #b58025;
+  --color-ev-confirmed-hover: #dff0e9;
+  --color-ev-confirmed-active: #cde8dd;
+  --color-ev-confirmed-line: #0f5c4d;
+  --color-ev-unclear-hover: #fdead1;
+  --color-ev-unclear-active: #f8d8ab;
+  --color-ev-unclear-line: #c27816;
 
-  /* Typography */
-  --font-sans: "Manrope", "Noto Sans Devanagari", "Noto Sans Tamil", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-serif: "Newsreader", "Noto Sans Devanagari", "Noto Sans Tamil", Georgia, Cambria, "Times New Roman", serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  /* Typography — Geist + Instrument Serif counterpoint + Geist Mono */
+  --font-sans: "Geist", "Noto Sans Devanagari", "Noto Sans Tamil", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-serif: "Instrument Serif", "Noto Sans Devanagari", "Noto Sans Tamil", Georgia, Cambria, "Times New Roman", serif;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
   /* Motion design tokens */
   --ease-editorial: cubic-bezier(0.16, 1, 0.3, 1);
@@ -59,13 +59,13 @@
   --duration-fast: 150ms;
   --duration-std: 240ms;
   --duration-enter: 380ms;
-  --duration-hero: 680ms;
 
-  /* Layered neutral depth */
-  --shadow-sheet: 0 1px 2px rgba(21, 28, 16, 0.05), 0 4px 14px -6px rgba(21, 28, 16, 0.06);
-  --shadow-folio: 0 18px 46px -24px rgba(21, 28, 16, 0.22), 0 2px 6px rgba(21, 28, 16, 0.05);
-  --shadow-hero-stage: 0 34px 80px -24px rgba(8, 12, 6, 0.58), 0 1px 0 rgba(255, 255, 255, 0.14) inset;
-  --shadow-popover: 0 12px 32px -8px rgba(21, 28, 16, 0.16);
+  /* Refined layered gallery elevation */
+  --shadow-nav: 0 4px 20px -8px rgba(17, 19, 21, 0.12), 0 1px 2px rgba(17, 19, 21, 0.04);
+  --shadow-sheet: 0 1px 2px rgba(17, 19, 21, 0.04), 0 4px 12px -6px rgba(17, 19, 21, 0.05);
+  --shadow-folio: 0 22px 54px -26px rgba(17, 19, 21, 0.16), 0 2px 6px rgba(17, 19, 21, 0.04);
+  --shadow-hero-stage: 0 36px 90px -28px rgba(17, 19, 21, 0.22), 0 2px 8px rgba(17, 19, 21, 0.05);
+  --shadow-popover: 0 14px 36px -10px rgba(17, 19, 21, 0.14);
 }
 
 @layer base {
@@ -74,7 +74,7 @@
     font-family: var(--font-sans);
     background-color: var(--color-cream);
     color: var(--color-ink);
-    scroll-padding-top: 96px;
+    scroll-padding-top: 108px;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
@@ -89,13 +89,13 @@
   }
 
   ::selection {
-    background-color: #dce5d3;
-    color: #1d2616;
+    background-color: #d7ebe4;
+    color: #0e1012;
   }
 
   .forest-band ::selection {
-    background-color: #e3c278;
-    color: #151c10;
+    background-color: #68d3b8;
+    color: #0e1012;
   }
 
   h1,
@@ -133,10 +133,10 @@
   }
 }
 
-/* Custom browser scrollbars */
+/* Custom neutral scrollbars */
 * {
   scrollbar-width: thin;
-  scrollbar-color: #b4c0ab transparent;
+  scrollbar-color: #c8ccc7 transparent;
 }
 
 ::-webkit-scrollbar {
@@ -149,14 +149,14 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background-color: #bcc7b3;
-  border-radius: 6px;
+  background-color: #c8ccc7;
+  border-radius: 999px;
   border: 2px solid transparent;
   background-clip: content-box;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background-color: #8f9f84;
+  background-color: #939a9e;
 }
 
 .tabular-nums {
@@ -168,40 +168,63 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* Crisp Swiss display voice (Geist) — selective serif accent via .editorial-serif */
 .editorial-title {
+  font-family: var(--font-sans);
+  letter-spacing: -0.025em;
+}
+
+.editorial-serif {
   font-family: var(--font-serif);
-  font-optical-sizing: auto;
+  font-weight: 400;
+  letter-spacing: -0.01em;
 }
 
 .editorial-quote {
   font-family: var(--font-serif);
-  font-optical-sizing: auto;
+  font-size: 1.125em;
+  line-height: 1.62;
+  letter-spacing: 0;
 }
 
-/* Monumental landing headline — unlayered so Indic overrides always win cascade */
+/* Keep Indic quote text cleanly rendered in Noto Sans without tiny serif fallback */
+html[lang="hi"] .editorial-quote,
+html[lang="ta"] .editorial-quote,
+html[lang="hi"] .editorial-serif,
+html[lang="ta"] .editorial-serif {
+  font-family: var(--font-sans);
+  font-size: 1em;
+  letter-spacing: 0;
+}
+
+/* Monumental gallery hero headline — unlayered so Indic overrides always win cascade */
 .hero-headline {
-  font-size: clamp(2.65rem, 5.1vw, 4.55rem);
+  font-size: clamp(2.85rem, 5.6vw, 4.9rem);
   line-height: 0.99;
-  letter-spacing: -0.032em;
+  letter-spacing: -0.038em;
+  font-weight: 600;
 }
 
 html[lang="hi"] .hero-headline {
-  font-size: clamp(2rem, 3.6vw, 3.25rem);
+  font-size: clamp(2.05rem, 3.6vw, 3.35rem);
   line-height: 1.24;
   letter-spacing: 0;
+  font-weight: 600;
 }
 
 html[lang="ta"] .hero-headline {
   font-size: clamp(1.5rem, 2.5vw, 2.3rem);
   line-height: 1.38;
   letter-spacing: 0;
+  font-weight: 600;
   overflow-wrap: break-word;
 }
 
 .closing-headline {
-  font-size: clamp(1.7rem, 2.6vw, 2.25rem);
-  line-height: 1.2;
-  letter-spacing: -0.02em;
+  font-size: clamp(1.75rem, 2.8vw, 2.4rem);
+  line-height: 1.15;
+  letter-spacing: -0.028em;
+  font-weight: 600;
 }
 
 html[lang="hi"] .closing-headline {
@@ -217,26 +240,16 @@ html[lang="ta"] .closing-headline {
   overflow-wrap: break-word;
 }
 
-/* Quiet architectural drafting grid inside deep forest bands */
-.drafting-grid-dark {
-  background-image:
-    linear-gradient(to right, rgba(220, 229, 211, 0.055) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(220, 229, 211, 0.055) 1px, transparent 1px);
-  background-size: 48px 48px;
-}
-
-.drafting-grid-light {
-  background-image:
-    linear-gradient(to right, rgba(29, 38, 22, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(29, 38, 22, 0.04) 1px, transparent 1px);
-  background-size: 40px 40px;
-}
-
-/* Subtle linen workspace band */
+/* Clean airy workspace header band (no grid lines, pure hairline separation) */
 .workspace-header-band {
-  background-color: #edf1e6;
-  background-image: linear-gradient(180deg, #eff2e8 0%, #f4f6ed 100%);
+  background-color: #ffffff;
   border-bottom: 1px solid var(--color-border);
+}
+
+/* Quiet architectural dot texture exclusively inside selective obsidian bands */
+.drafting-grid-dark {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-size: 24px 24px;
 }
 
 .skip-link {
@@ -247,7 +260,7 @@ html[lang="ta"] .closing-headline {
   background-color: var(--color-forest);
   color: var(--color-forest-ink);
   padding: 8px 16px;
-  border-radius: 8px;
+  border-radius: 999px;
   font-size: 0.875rem;
   font-weight: 500;
 }
@@ -256,46 +269,13 @@ html[lang="ta"] .closing-headline {
   left: 16px;
 }
 
-/* Active nav underline animation */
-.nav-link-active {
-  position: relative;
-}
-
-.nav-link-active::after {
-  content: "";
-  position: absolute;
-  left: 10px;
-  right: 10px;
-  bottom: 2px;
-  height: 2px;
-  border-radius: 1px;
-  background-color: var(--color-olive);
-  transform-origin: center;
-  animation: nav-underline-in 240ms var(--ease-editorial) both;
-}
-
-.nav-link-active-dark::after {
-  background-color: var(--color-brass-bright);
-}
-
-@keyframes nav-underline-in {
-  from {
-    opacity: 0;
-    transform: scaleX(0.2);
-  }
-  to {
-    opacity: 1;
-    transform: scaleX(1);
-  }
-}
-
-/* Evidence spans inside the unchanged client request */
+/* Evidence spans inside unchanged client requests */
 .evidence-span {
   display: inline;
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
-  border-radius: 3px;
-  padding: 1px 2px;
+  border-radius: 4px;
+  padding: 1px 3px;
   transition: background-color var(--duration-fast) var(--ease-editorial),
     border-color var(--duration-fast) var(--ease-editorial),
     color var(--duration-fast) var(--ease-editorial);
@@ -303,7 +283,7 @@ html[lang="ta"] .closing-headline {
 
 .evidence-span-confirmed {
   border-bottom: 1.5px solid var(--color-ev-confirmed-line);
-  background-color: rgba(220, 229, 211, 0.28);
+  background-color: rgba(15, 92, 77, 0.08);
 }
 
 .evidence-span-confirmed:hover,
@@ -319,7 +299,7 @@ html[lang="ta"] .closing-headline {
 
 .evidence-span-unclear {
   border-bottom: 1.5px dashed var(--color-ev-unclear-line);
-  background-color: rgba(251, 240, 217, 0.45);
+  background-color: rgba(248, 216, 171, 0.36);
 }
 
 .evidence-span-unclear:hover,
@@ -333,14 +313,14 @@ html[lang="ta"] .closing-headline {
   color: var(--color-ink);
 }
 
-/* React Flow visual styling */
+/* React Flow gallery theme */
 .react-flow {
   color-scheme: light !important;
-  background-color: #f4f6ed !important;
-  --xy-background-color: #f4f6ed !important;
-  --xy-background-color-default: #f4f6ed !important;
+  background-color: #f6f6f3 !important;
+  --xy-background-color: #f6f6f3 !important;
+  --xy-background-color-default: #f6f6f3 !important;
   --xy-edge-label-background-color-default: #ffffff !important;
-  --xy-edge-label-color-default: #1e2618 !important;
+  --xy-edge-label-color-default: #111315 !important;
   color: var(--color-ink) !important;
 }
 
@@ -351,12 +331,12 @@ html[lang="ta"] .closing-headline {
 .react-flow__controls {
   box-shadow: var(--shadow-sheet) !important;
   border: 1px solid var(--color-border-strong) !important;
-  border-radius: 8px !important;
+  border-radius: 10px !important;
   overflow: hidden;
 }
 
 .react-flow__controls-button {
-  background-color: var(--color-surface) !important;
+  background-color: #ffffff !important;
   border-bottom-color: var(--color-border) !important;
   color: var(--color-ink) !important;
   transition: background-color var(--duration-fast) var(--ease-editorial);
@@ -368,43 +348,14 @@ html[lang="ta"] .closing-headline {
 
 .react-flow__attribution {
   font-size: 10px !important;
-  background-color: rgba(244, 246, 237, 0.92) !important;
+  background-color: rgba(255, 255, 255, 0.92) !important;
   color: var(--color-ink-muted) !important;
 }
 
-/* Coherent, unmistakable motion choreography */
-@keyframes hero-mask-rise {
-  from {
-    clip-path: inset(0 0 100% 0);
-    transform: translateY(22px);
-  }
-  to {
-    clip-path: inset(-8% -4% -16% -4%);
-    transform: translateY(0);
-  }
-}
-
-@keyframes hero-copy-rise {
-  from {
-    transform: translateY(16px);
-  }
-  to {
-    transform: translateY(0);
-  }
-}
-
-@keyframes hero-stage-in {
-  from {
-    transform: translateY(30px) scale(0.972);
-  }
-  to {
-    transform: translateY(0) scale(1);
-  }
-}
-
+/* Compositor-only motion helpers (Framer Motion drives primary choreography) */
 @keyframes route-enter {
   from {
-    opacity: 0.94;
+    opacity: 0.96;
     transform: translateY(10px);
   }
   to {
@@ -413,14 +364,12 @@ html[lang="ta"] .closing-headline {
   }
 }
 
-@keyframes showcase-swap {
+@keyframes bar-grow-x {
   from {
-    opacity: 0;
-    transform: translateY(12px) scale(0.988);
+    transform: scaleX(0);
   }
   to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: scaleX(1);
   }
 }
 
@@ -435,102 +384,33 @@ html[lang="ta"] .closing-headline {
   }
 }
 
-@keyframes bar-grow-x {
-  from {
-    transform: scaleX(0);
-  }
-  to {
-    transform: scaleX(1);
-  }
+@keyframes skeleton-breathe {
+  0%, 100% { opacity: 0.72; }
+  50% { opacity: 0.36; }
 }
 
-@keyframes subtle-rise {
-  from {
-    opacity: 0.92;
-    transform: translateY(12px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.hero-mask-enter {
-  animation: hero-mask-rise var(--duration-hero) var(--ease-editorial) both;
-}
-
-.hero-enter {
-  animation: hero-copy-rise 560ms var(--ease-editorial) both;
-}
-
-.hero-delay-1 {
-  animation-delay: 80ms;
-}
-
-.hero-delay-2 {
-  animation-delay: 150ms;
-}
-
-.hero-delay-3 {
-  animation-delay: 220ms;
-}
-
-.hero-preview-enter {
-  animation: hero-stage-in 760ms var(--ease-editorial) 110ms both;
+@keyframes rec-dot-live {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.92); }
 }
 
 .route-enter {
   animation: route-enter var(--duration-enter) var(--ease-editorial) both;
 }
 
-.showcase-swap {
-  animation: showcase-swap 340ms var(--ease-editorial) both;
-}
-
 .popover-enter {
   animation: popover-in var(--duration-std) var(--ease-editorial) both;
 }
 
-.animate-subtle-rise {
-  animation: subtle-rise var(--duration-enter) var(--ease-editorial) both;
-}
-
 .bar-grow {
   transform-origin: left center;
-  animation: bar-grow-x 780ms var(--ease-editorial) 120ms both;
-}
-
-/* Scroll-triggered reveals — compositor transform keeps 100% WCAG contrast at every scroll position */
-.reveal-section {
-  transition: transform 680ms var(--ease-editorial), clip-path 680ms var(--ease-editorial);
-}
-
-.reveal-section[data-revealed="false"] {
-  opacity: 1;
-  transform: translateY(28px);
-}
-
-.reveal-section[data-revealed="true"] {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-/* Restrained editorial loading skeleton */
-@keyframes skeleton-breathe {
-  0%, 100% { opacity: 0.72; }
-  50% { opacity: 0.36; }
+  animation: bar-grow-x 720ms var(--ease-editorial) 100ms both;
 }
 
 .skeleton-line {
-  background-color: var(--color-sage);
-  border-radius: 6px;
+  background-color: #e4e6e2;
+  border-radius: 8px;
   animation: skeleton-breathe 1.6s var(--ease-editorial) infinite;
-}
-
-/* VoiceTrace recording indicator (active only while actually recording!) */
-@keyframes rec-dot-live {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.45; transform: scale(0.92); }
 }
 
 .rec-dot-active {
@@ -548,19 +428,10 @@ html[lang="ta"] .closing-headline {
     scroll-behavior: auto !important;
   }
 
-  .hero-mask-enter,
-  .hero-enter,
-  .hero-preview-enter,
   .route-enter,
-  .showcase-swap,
-  .animate-subtle-rise,
   .popover-enter,
   .bar-grow,
-  .rec-dot-active,
-  .nav-link-active::after,
-  .reveal-section,
-  .reveal-section[data-revealed="false"],
-  .reveal-section[data-revealed="true"] {
+  .rec-dot-active {
     animation: none !important;
     transition: none !important;
     opacity: 1 !important;
@@ -599,7 +470,7 @@ html[lang="ta"] .closing-headline {
   .bg-desk {
     background-color: #ffffff !important;
     background: #ffffff !important;
-    color: #1e2618 !important;
+    color: #111315 !important;
     font-size: 10.5pt;
   }
 

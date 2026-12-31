@@ -432,7 +432,7 @@ export function RecommendationsPage() {
                           type="checkbox"
                           checked={markConfirmedIds.includes(it.id)}
                           onChange={() => toggleMarkConfirmed(it.id)}
-                          className="h-3.5 w-3.5 accent-[#3D4B2D]"
+                          className="h-3.5 w-3.5 accent-[#0F5C4D]"
                         />
                         <span>Mark details sufficiently confirmed</span>
                       </label>
@@ -481,7 +481,7 @@ export function RecommendationsPage() {
                       id="recommend-explicit-approve"
                       checked={explicitApproved}
                       onChange={(e) => setExplicitApproved(e.target.checked)}
-                      className="mt-0.5 h-4 w-4 shrink-0 accent-[#3D4B2D]"
+                      className="mt-0.5 h-4 w-4 shrink-0 accent-[#0F5C4D]"
                     />
                     <span>{t.recommend.approvalCheckbox}</span>
                   </label>
@@ -490,7 +490,7 @@ export function RecommendationsPage() {
                       type="checkbox"
                       checked={clientAuthAsserted}
                       onChange={(e) => setClientAuthAsserted(e.target.checked)}
-                      className="mt-0.5 h-3.5 w-3.5 shrink-0 accent-[#3D4B2D]"
+                      className="mt-0.5 h-3.5 w-3.5 shrink-0 accent-[#0F5C4D]"
                     />
                     <span>{t.recommend.clientAuthCheckbox}</span>
                   </label>

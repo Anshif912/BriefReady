@@ -348,7 +348,7 @@ export function BriefPage() {
             type="checkbox"
             checked={includeOriginalAppendix}
             onChange={(e) => setIncludeAppendixOverride(e.target.checked)}
-            className="h-3.5 w-3.5 accent-[#3D4B2D]"
+            className="h-3.5 w-3.5 accent-[#0F5C4D]"
           />
           <span>{t.brief.includeAppendixLabel}</span>
         </label>
@@ -403,9 +403,9 @@ export function BriefPage() {
               rows={2}
               value={currentTitle}
               onChange={(e) => updateBriefEdit('projectTitle', e.target.value)}
-              className="editorial-title print:hidden w-full resize-none rounded-[6px] border border-transparent bg-transparent py-1.5 text-[clamp(1.5rem,2.6vw,2.15rem)] font-medium leading-[1.32] text-ink [field-sizing:content] hover:border-border focus:border-olive focus:bg-cream/40 focus:px-2 focus:outline-none"
+              className="editorial-serif print:hidden w-full resize-none rounded-[8px] border border-transparent bg-transparent py-1 text-[clamp(2rem,3.4vw,2.75rem)] leading-[1.16] text-ink [field-sizing:content] hover:border-border focus:border-olive focus:bg-cream/40 focus:px-2 focus:outline-none"
             />
-            <h1 className="editorial-title hidden print:block text-[26px] font-medium leading-[1.42] text-ink">
+            <h1 className="editorial-serif hidden print:block text-[28px] leading-[1.28] text-ink">
               {currentTitle}
             </h1>
             <div className="mt-2 flex flex-wrap items-center gap-2">
@@ -609,7 +609,7 @@ export function BriefPage() {
                       type="checkbox"
                       checked={checked}
                       onChange={() => toggleChecklistItem(item.id)}
-                      className="mt-0.5 h-4 w-4 shrink-0 accent-[#3D4B2D]"
+                      className="mt-0.5 h-4 w-4 shrink-0 accent-[#0F5C4D]"
                     />
                     <span className={checked ? 'line-through text-ink-muted' : 'text-ink'}>
                       {trItem?.title ?? item.label}

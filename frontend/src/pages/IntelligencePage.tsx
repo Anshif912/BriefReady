@@ -88,7 +88,7 @@ export function IntelligencePage() {
                 type="checkbox"
                 checked={simulateDegradedBanner}
                 onChange={(e) => setSimulateDegradedBanner(e.target.checked)}
-                className="h-3.5 w-3.5 accent-[#3D4B2D]"
+                className="h-3.5 w-3.5 accent-[#0F5C4D]"
               />
               <span>Preview degraded rule-based fallback state</span>
             </label>
@@ -126,9 +126,9 @@ export function IntelligencePage() {
             <span
               className={`shrink-0 rounded-[5px] border px-2.5 py-0.5 font-mono-data text-[11px] font-medium ${
                 readiness.readyAllowed
-                  ? 'border-[#7fd196]/50 bg-[#1f4c2b]/60 text-[#b7ecc6]'
+                  ? 'border-[#68d3b8]/50 bg-[#0d4a3a]/60 text-[#a4ebd8]'
                   : blockers.length > 0
-                    ? 'border-[#e6948c]/55 bg-[#4a1e1a]/70 text-[#f9c9c4]'
+                    ? 'border-[#f08c8f]/55 bg-[#4a1b1f]/70 text-[#ffd0d2]'
                     : 'border-brass-bright/55 bg-forest-elevated text-brass-bright'
               }`}
             >
@@ -157,7 +157,7 @@ export function IntelligencePage() {
               {!isSample && readiness.totalWeight !== undefined && readiness.totalWeight > 0 ? (
                 <div className="grid grid-cols-3 gap-2 rounded-[9px] border border-forest-line bg-forest-elevated/90 p-3 text-center text-[11.5px]">
                   <div>
-                    <span className="font-mono-data block text-[16px] font-medium text-[#8dd8a1]">
+                    <span className="font-mono-data block text-[16px] font-medium text-[#68d3b8]">
                       {readiness.weightedConfirmed ?? 0}
                     </span>
                     <span className="text-forest-muted">Conf. wt</span>
@@ -169,7 +169,7 @@ export function IntelligencePage() {
                     <span className="text-forest-muted">Uncl. wt</span>
                   </div>
                   <div>
-                    <span className="font-mono-data block text-[16px] font-medium text-[#f2a8a1]">
+                    <span className="font-mono-data block text-[16px] font-medium text-[#f5a8aa]">
                       {readiness.weightedMissing ?? 0}
                     </span>
                     <span className="text-forest-muted">Miss. wt</span>
@@ -182,9 +182,9 @@ export function IntelligencePage() {
                 role="img"
                 aria-label={`${counts.confirmed} confirmed, ${counts.unclear} unclear, and ${counts.missing} missing out of ${counts.total} requirements`}
               >
-                <div style={{ width: `${confirmedPct}%` }} className="bar-grow bg-[#7fd196]" />
+                <div style={{ width: `${confirmedPct}%` }} className="bar-grow bg-[#68d3b8]" />
                 <div style={{ width: `${unclearPct}%` }} className="bar-grow bg-brass-bright" />
-                <div style={{ width: `${missingPct}%` }} className="bar-grow bg-[#e6948c]" />
+                <div style={{ width: `${missingPct}%` }} className="bar-grow bg-[#f08c8f]" />
               </div>
 
               {readiness.assessmentNote ? (
@@ -346,16 +346,16 @@ export function IntelligencePage() {
 
           <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 text-[12px] text-ink-muted">
             <span className="inline-flex items-center gap-2">
-              <span className="inline-block h-0.5 w-5 bg-[#842922]" aria-hidden="true" />
+              <span className="inline-block h-0.5 w-5 bg-[#962428]" aria-hidden="true" />
               {t.intelligence.blockerLabel}
             </span>
             <span className="inline-flex items-center gap-2">
-              <span className="inline-block h-0.5 w-5 bg-[#8F9B87]" aria-hidden="true" />
+              <span className="inline-block h-0.5 w-5 bg-[#8C959C]" aria-hidden="true" />
               {t.intelligence.confirmedDep}
             </span>
             <span className="inline-flex items-center gap-2">
               <span
-                className="inline-block w-5 border-b-2 border-dashed border-[#8F9B87]"
+                className="inline-block w-5 border-b-2 border-dashed border-[#8C959C]"
                 aria-hidden="true"
               />
               {t.intelligence.potentialDep}

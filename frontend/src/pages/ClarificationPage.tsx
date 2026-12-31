@@ -401,7 +401,7 @@ export function ClarificationPage() {
                               [checkKey(q.requirementId)]: e.target.checked,
                             }))
                           }
-                          className="h-4 w-4 accent-[#3D4B2D]"
+                          className="h-4 w-4 accent-[#0F5C4D]"
                         />
                         <span>{t.clarification.confirmCheck}</span>
                       </label>

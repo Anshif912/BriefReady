@@ -416,19 +416,19 @@ export function WhatIfPage() {
           <div className="flex flex-wrap items-center justify-between gap-2 font-mono-data text-[11px] text-ink-muted">
             <span>0%</span>
             <span>
-              Baseline (olive) vs hypothetical delta ({isGain ? 'brass gain' : 'reduction'})
+              Baseline (dark) vs hypothetical delta ({isGain ? 'spruce gain' : 'reduction'})
             </span>
             <span>100%</span>
           </div>
           <div className="relative mt-1.5 h-2.5 w-full overflow-hidden rounded-full bg-border/75" aria-hidden="true">
             <div
-              className="absolute inset-y-0 left-0 bg-olive transition-[width] duration-300"
+              className="absolute inset-y-0 left-0 bg-forest transition-[width] duration-300"
               style={{ width: `${deltaMin}%` }}
             />
             {deltaSpan > 0.05 ? (
               <div
                 className={`absolute inset-y-0 transition-[left,width] duration-300 ${
-                  isGain ? 'bg-brass' : 'bg-missing-ink'
+                  isGain ? 'bg-olive' : 'bg-missing-ink'
                 }`}
                 style={{ left: `${deltaMin}%`, width: `${deltaSpan}%` }}
               />
@@ -488,7 +488,7 @@ export function WhatIfPage() {
                           type="checkbox"
                           checked={checked}
                           onChange={() => toggleReq(m.requirementId)}
-                          className="mt-1 h-4 w-4 shrink-0 accent-[#3D4B2D]"
+                          className="mt-1 h-4 w-4 shrink-0 accent-[#0F5C4D]"
                         />
                         <div className="min-w-0 flex-1">
                           <div className="flex flex-wrap items-center justify-between gap-2">
@@ -691,7 +691,7 @@ export function WhatIfPage() {
                   step={1}
                   value={targetPrs}
                   onChange={(e) => setTargetPrs(Number(e.target.value))}
-                  className="mt-2 w-full accent-[#3D4B2D]"
+                  className="mt-2 w-full accent-[#0F5C4D]"
                 />
                 <div className="mt-2 flex flex-wrap gap-1.5">
                   {TARGET_PRESETS.map((p) => (

@@ -407,7 +407,7 @@ export function ScopeGuardPage() {
                     name="sg-mode"
                     checked={mode === 'partial_update'}
                     onChange={() => setMode('partial_update')}
-                    className="mt-1 accent-[#3D4B2D]"
+                    className="mt-1 accent-[#0F5C4D]"
                   />
                   <div>
                     <span className="block text-[13.5px] font-semibold text-ink">{t.scopeGuard.modePartialTitle}</span>
@@ -427,7 +427,7 @@ export function ScopeGuardPage() {
                     name="sg-mode"
                     checked={mode === 'complete_revision'}
                     onChange={() => setMode('complete_revision')}
-                    className="mt-1 accent-[#3D4B2D]"
+                    className="mt-1 accent-[#0F5C4D]"
                   />
                   <div>
                     <span className="block text-[13.5px] font-semibold text-ink">{t.scopeGuard.modeCompleteTitle}</span>
@@ -474,7 +474,7 @@ export function ScopeGuardPage() {
                 <span className="editorial-title mt-1.5 block tabular-nums text-[22px] font-medium leading-tight text-forest-ink">
                   {fmtPct(displayImpact.baselinePrsExact)} → {fmtPct(displayImpact.proposedPrsExact)}
                 </span>
-                <span className="font-mono-data mt-1 block text-[11.5px] text-[#8dd8a1]">{fmtDelta(displayImpact.prsDeltaPoints)}</span>
+                <span className="font-mono-data mt-1 block text-[11.5px] text-[#68d3b8]">{fmtDelta(displayImpact.prsDeltaPoints)}</span>
               </div>
               <div className="bg-forest-elevated p-4 text-forest-ink">
                 <span className="block text-[11px] font-semibold text-brass-bright">Scope Change Exposure (SCE)</span>
@@ -680,7 +680,7 @@ export function ScopeGuardPage() {
                     type="checkbox"
                     checked={explicitApproved}
                     onChange={(e) => setExplicitApproved(e.target.checked)}
-                    className="mt-0.5 h-4 w-4 shrink-0 accent-[#3D4B2D]"
+                    className="mt-0.5 h-4 w-4 shrink-0 accent-[#0F5C4D]"
                   />
                   <span>{t.scopeGuard.approvalCheckbox}</span>
                 </label>
@@ -690,7 +690,7 @@ export function ScopeGuardPage() {
                     type="checkbox"
                     checked={retainConflicts}
                     onChange={(e) => setRetainConflicts(e.target.checked)}
-                    className="mt-0.5 h-3.5 w-3.5 shrink-0 accent-[#3D4B2D]"
+                    className="mt-0.5 h-3.5 w-3.5 shrink-0 accent-[#0F5C4D]"
                   />
                   <span>{t.scopeGuard.retainConflictsCheckbox}</span>
                 </label>
