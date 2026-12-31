@@ -45,6 +45,15 @@ QuestionResolutionStatus = Literal["unanswered", "answered", "accepted_sample"]
 
 RequirementOrigin = Literal["source", "domain_rule", "ai_gap", "user_edit", "voice_transcript"]
 
+ScopeMembership = Literal[
+    "active",
+    "conditional_active",
+    "excluded",
+    "optional_unapproved",
+    "future_phase",
+    "unresolved_membership",
+]
+
 ReadinessStatus = Literal["sample_provisional", "pending_stage4", "insufficient_data", "ready"]
 
 
@@ -143,6 +152,7 @@ class Requirement(BaseModel):
     ambiguityFlags: List[str] = Field(default_factory=list)
     relatedQuestionId: Optional[str] = None
     origin: RequirementOrigin
+    scopeMembership: ScopeMembership = "active"
     excludedFromScore: bool = False
     importanceWeight: int = Field(default=3, ge=1, le=5)
     weightReason: Optional[str] = None

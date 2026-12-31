@@ -20,7 +20,12 @@ from groq import AsyncGroq
 from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator
 
 from app.config import Settings
-from app.intelligence.recommendations import compute_rerpa, effort_tier_to_float, validate_candidate
+from app.intelligence.recommendations import (
+    compute_rerpa,
+    effort_tier_to_float,
+    link_related_requirements,
+    validate_candidate,
+)
 from app.schemas.contract import AnalysisResult, Requirement
 from app.schemas.recommendations import (
     FilteredCandidateInfo,
@@ -453,6 +458,15 @@ def _process_and_rank(
             ProposedDependencyRef(sourceId=d.sourceId, label=strip_unsafe_markup(d.label)[:140], type=d.type)
             for d in cand.proposedDependencies if d.sourceId in valid_ids
         ]
+        linked_ids, rel_type, rel_reason = link_related_requirements(
+            title=title,
+            description=desc,
+            rationale=rationale,
+            category=cand.category,
+            explicit_ids=list(cand.relatedRequirementIds),
+            requirements=analysis.requirements,
+            domain_id=analysis.projectRequest.projectDomain,
+        )
         accepted_items.append(
             RecommendationItem(
                 id=f"REC-{idx:02d}",
@@ -461,7 +475,9 @@ def _process_and_rank(
                 description=desc,
                 category=cand.category,
                 rationale=rationale,
-                relatedRequirementIds=list(dict.fromkeys(cand.relatedRequirementIds)),
+                relatedRequirementIds=linked_ids,
+                relationshipType=rel_type,  # type: ignore[arg-type]
+                relationshipReason=rel_reason,
                 expectedBenefit=strip_unsafe_markup(cand.expectedBenefit)[:350],
                 potentialDisadvantages=strip_unsafe_markup(cand.potentialDisadvantages)[:350],
                 relativeComplexity=cand.relativeComplexity,

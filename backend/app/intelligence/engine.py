@@ -3,7 +3,8 @@
 from datetime import date
 from typing import Dict, List, Optional, Sequence, Set, Tuple
 
-from app.intelligence.deduplication import deduplicate_requirements, is_optional_suggestion
+from app.intelligence.deduplication import deduplicate_requirements
+from app.intelligence.exclusion import classify_scope_membership, is_excluded_membership
 from app.intelligence.dependency_engine import analyze_dependencies
 from app.intelligence.domain_rules import (
     COMMON_GENERAL_RULES,
@@ -200,13 +201,19 @@ class ResolveEngine:
             if req.id in critical_gate_ids:
                 new_critical_gates.add(assigned_id)
 
-            excluded = req.excludedFromScore if preserve_existing_weights else is_optional_suggestion(req)
+            if preserve_existing_weights:
+                membership = req.scopeMembership
+                excluded = req.excludedFromScore
+            else:
+                membership, _mem_reason = classify_scope_membership(req)
+                excluded = is_excluded_membership(membership)
             if excluded:
                 excluded_count += 1
             normalized_reqs.append(
                 req.model_copy(
                     update={
                         "id": assigned_id,
+                        "scopeMembership": membership,
                         "excludedFromScore": excluded,
                     }
                 )
@@ -305,7 +312,15 @@ class ResolveEngine:
                     r.model_copy(
                         update={
                             "importanceWeight": weights_by_id.get(r.id, 1),
-                            "weightReason": "Excluded from readiness score as optional or future scope.",
+                            "weightReason": (
+                                "Excluded from readiness score as explicitly excluded scope."
+                                if r.scopeMembership == "excluded"
+                                else (
+                                    "Excluded from readiness score as future-phase scope."
+                                    if r.scopeMembership == "future_phase"
+                                    else "Excluded from readiness score as optional or unapproved scope."
+                                )
+                            ),
                             "priorityRank": confirmed_rank_cursor,
                             "priorityTier": "low",
                             "isCriticalBlocker": False,

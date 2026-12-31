@@ -82,6 +82,8 @@ class RecommendationItem(BaseModel):
     ]
     rationale: str = Field(..., max_length=500)
     relatedRequirementIds: List[str] = Field(default_factory=list)
+    relationshipType: Literal["requirement_specific", "project_wide", "uncertain"] = "project_wide"
+    relationshipReason: Optional[str] = None
     expectedBenefit: str = Field(..., max_length=350)
     potentialDisadvantages: str = Field(..., max_length=350)
     relativeComplexity: QualitativeTier = "medium"

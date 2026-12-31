@@ -27,6 +27,7 @@ import type {
   RecommendationItem,
   ScopeImpactSummary,
 } from '../types/recommendations'
+import type { SavedScenarioDraft } from '../types/whatIf'
 import {
   WorkspaceContext,
   type AnswerDraft,
@@ -118,6 +119,7 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
   const [recommendations, setRecommendations] = useState<RecommendationItem[]>([])
   const [recommendMeta, setRecommendMeta] = useState<Omit<GenerateRecommendationsResponse, 'recommendations'> | null>(null)
   const [rejectedRecTitles, setRejectedRecTitles] = useState<string[]>([])
+  const [whatIfScenarios, setWhatIfScenarios] = useState<SavedScenarioDraft[]>([])
   const [isGeneratingRecommendations, setIsGeneratingRecommendations] = useState(false)
   const [recommendError, setRecommendError] = useState<string | null>(null)
   const [scopePreview, setScopePreview] = useState<ScopeImpactSummary | null>(null)
@@ -309,6 +311,18 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
     setCustomNotice(null)
   }, [])
 
+  const clearWhatIfScenarios = useCallback(() => {
+    setWhatIfScenarios([])
+  }, [])
+
+  const saveWhatIfScenario = useCallback((scenario: SavedScenarioDraft) => {
+    setWhatIfScenarios((prev) => (prev.length >= 3 ? prev : [...prev, scenario]))
+  }, [])
+
+  const deleteWhatIfScenario = useCallback((scenarioId: string) => {
+    setWhatIfScenarios((prev) => prev.filter((s) => s.id !== scenarioId))
+  }, [])
+
   const clearRecommendationsState = useCallback(() => {
     setRecommendations([])
     setRecommendMeta(null)
@@ -316,6 +330,7 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
     setRecommendError(null)
     setScopePreview(null)
     setScopeError(null)
+    setWhatIfScenarios([])
     recPrevStateRef.current = {}
   }, [])
 
@@ -902,6 +917,10 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
     runPreviewScope,
     runApplyScope,
     runWithdrawAddition,
+    whatIfScenarios,
+    saveWhatIfScenario,
+    deleteWhatIfScenario,
+    clearWhatIfScenarios,
   }
 
   return <WorkspaceContext.Provider value={value}>{children}</WorkspaceContext.Provider>

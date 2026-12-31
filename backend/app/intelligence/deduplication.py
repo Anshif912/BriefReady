@@ -3,43 +3,19 @@
 from typing import List, Sequence, Tuple
 
 from app.intelligence.domain_rules import infer_topic_key
+from app.intelligence.exclusion import classify_scope_membership, is_excluded_membership
 from app.schemas.contract import Requirement
 from app.utils.text import tokenize_content_words
 
-_OPTIONAL_HINTS = (
-    "nice to have",
-    "optional suggestion",
-    "is optional",
-    "attendance optional",
-    "future phase",
-    "phase 2",
-    "phase two",
-    "only in phase two",
-    "bonus feature",
-    "stretch goal",
-    "out of scope",
-    "not part of the current project",
-    "planned eventually",
-    "explicitly excluded",
-    "exclusion of ",
-    "excluded from the current",
-    "do not implement",
-    "do not want a ",
-    "no login, database",
-    "no online payments or booking",
-)
-
 
 def is_optional_suggestion(req: Requirement) -> bool:
-    """Detect clearly marked optional, future-phase, or explicitly excluded scope items.
+    """Delegate scope-exclusion classification to the canonical semantic classifier.
 
-    These stay visible in the review and project brief for transparency, while
-    being excluded from the PRS numerator/denominator and critical blockers.
+    Preserves evidence certainty (`status`) separately from active scope membership
+    (`scopeMembership`). Functional data-filtering constraints stay active.
     """
-    if req.origin == "domain_rule":
-        return False
-    combined = f"{req.title} {req.description}".lower()
-    return any(hint in combined for hint in _OPTIONAL_HINTS)
+    membership, _ = classify_scope_membership(req)
+    return is_excluded_membership(membership)
 
 
 def jaccard_similarity(text_a: str, text_b: str) -> float:

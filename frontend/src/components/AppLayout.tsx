@@ -39,7 +39,14 @@ const WORKFLOW_STAGES: StageStep[] = [
     to: '/recommendations',
     matchPaths: ['/recommendations'],
   },
-  { number: 6, label: 'Brief', shortLabel: 'Brief', to: '/brief', matchPaths: ['/brief'] },
+  {
+    number: 6,
+    label: 'What-If',
+    shortLabel: 'What-If',
+    to: '/what-if',
+    matchPaths: ['/what-if'],
+  },
+  { number: 7, label: 'Brief', shortLabel: 'Brief', to: '/brief', matchPaths: ['/brief'] },
 ]
 
 export function AppLayout({ children }: { children: ReactNode }) {
@@ -54,6 +61,7 @@ export function AppLayout({ children }: { children: ReactNode }) {
     '/intelligence': t.nav.resolve,
     '/clarification': t.nav.clarify,
     '/recommendations': t.recommend.navLabel,
+    '/what-if': t.whatIf.navLabel,
     '/brief': t.nav.brief,
   }
 

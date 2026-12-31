@@ -36,6 +36,12 @@ def create_app(settings_override: Settings | None = None) -> FastAPI:
         max_requests=settings.rate_limit_requests_per_minute,
         window_seconds=60.0,
     )
+    # Dedicated higher limit for zero-AI deterministic compute routes so rapid
+    # What-If checkbox toggling never consumes the external AI-endpoint quota.
+    app.state.compute_rate_limiter = InMemoryRateLimiter(
+        max_requests=120,
+        window_seconds=60.0,
+    )
 
     app.add_middleware(
         CORSMiddleware,

@@ -11,6 +11,7 @@ import type {
   RecommendationItem,
   ScopeImpactSummary,
 } from '../types/recommendations'
+import type { SavedScenarioDraft } from '../types/whatIf'
 
 export interface AnswerDraft {
   text: string
@@ -87,6 +88,10 @@ export interface WorkspaceContextValue {
     markConfirmedIds: string[]
   }) => Promise<boolean>
   runWithdrawAddition: (requirementId: string) => Promise<boolean>
+  whatIfScenarios: SavedScenarioDraft[]
+  saveWhatIfScenario: (scenario: SavedScenarioDraft) => void
+  deleteWhatIfScenario: (scenarioId: string) => void
+  clearWhatIfScenarios: () => void
 }
 
 export const WorkspaceContext = createContext<WorkspaceContextValue | null>(null)

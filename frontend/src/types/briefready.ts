@@ -122,6 +122,13 @@ export interface Requirement {
   ambiguityFlags: string[]
   relatedQuestionId: string | null
   origin: RequirementOrigin
+  scopeMembership?:
+    | 'active'
+    | 'conditional_active'
+    | 'excluded'
+    | 'optional_unapproved'
+    | 'future_phase'
+    | 'unresolved_membership'
   excludedFromScore?: boolean
   importanceWeight?: number
   weightReason?: string | null

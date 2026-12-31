@@ -171,11 +171,22 @@ def recalculate_analysis(
         )
 
     combined_warnings = list(dict.fromkeys([*resolve_out.warnings, *recalc_notes]))
+    import uuid as _uuid
+
+    changed = any(
+        (old_r.status != new_r.status) or (old_r.clarificationAnswer != new_r.clarificationAnswer)
+        for old_r, new_r in zip(
+            sorted(analysis.requirements, key=lambda r: r.id),
+            sorted(resolve_out.requirements, key=lambda r: r.id),
+        )
+    ) or len(analysis.requirements) != len(resolve_out.requirements)
+    new_rev_id = f"rev-{_uuid.uuid4().hex[:8]}" if changed else (analysis.scopeRevisionId or "rev-1")
 
     return analysis.model_copy(
         update={
             "schemaVersion": "1.2.0-stage4",
             "generatedAt": now_iso,
+            "scopeRevisionId": new_rev_id,
             "requirements": resolve_out.requirements,
             "dependencies": resolve_out.dependencies,
             "dependencyAnalysis": resolve_out.dependency_analysis,

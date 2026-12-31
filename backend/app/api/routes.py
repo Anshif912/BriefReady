@@ -18,6 +18,11 @@ from app.intelligence.recommendation_scope import (
     withdraw_approved_additions,
 )
 from app.intelligence.recalculate import recalculate_analysis
+from app.intelligence.what_if import (
+    compare_scenarios,
+    plan_clarifications,
+    simulate_what_if,
+)
 from app.providers.base import ProviderError, ProviderErrorCode
 from app.providers.recommendation_provider import generate_recommendations
 from app.schemas.contract import (
@@ -32,6 +37,11 @@ from app.schemas.recommendations import (
     ScopeApplyPayload,
 )
 from app.schemas.voicetrace import AudioAlignmentRequest, TranscriptionResponse
+from app.schemas.what_if import (
+    ClarificationPlanRequest,
+    ScenarioComparisonRequest,
+    WhatIfSimulationRequest,
+)
 from app.services.analysis_service import AnalysisValidationError
 from app.services.translation_service import TranslateRequestPayload, translate_brief_content
 from app.utils.audio_validation import AudioValidationError, validate_audio_bytes
@@ -162,7 +172,7 @@ async def resolve_recalculate(payload: RecalculateRequestPayload, request: Reque
     Server always recomputes statuses, readiness score, dependency blockers, RRPA
     priorities, and clarification questions; client-supplied scores are ignored.
     """
-    rate_limiter = request.app.state.rate_limiter
+    rate_limiter = request.app.state.compute_rate_limiter
     client_ip = _resolve_client_ip(request)
     if not rate_limiter.allow(client_ip):
         return _error_response(
@@ -343,7 +353,7 @@ async def transcribe_audio(
 @router.post("/voicetrace/align")
 async def align_voicetrace_evidence(payload: AudioAlignmentRequest, request: Request):
     """Deterministic Audio Evidence Alignment Engine (zero external AI calls)."""
-    rate_limiter = request.app.state.rate_limiter
+    rate_limiter = request.app.state.compute_rate_limiter
     client_ip = _resolve_client_ip(request)
     if not rate_limiter.allow(client_ip):
         return _error_response(
@@ -418,7 +428,7 @@ async def recommendations_generate(body: GenerateRecommendationsPayload, request
 @router.post("/recommendations/preview-scope")
 async def recommendations_preview_scope(body: PreviewScopePayload, request: Request):
     """Pure deterministic scope-impact simulation (zero AI calls, zero mutation)."""
-    rate_limiter = request.app.state.rate_limiter
+    rate_limiter = request.app.state.compute_rate_limiter
     client_ip = _resolve_client_ip(request)
     if not rate_limiter.allow(client_ip):
         return _error_response(
@@ -440,7 +450,7 @@ async def recommendations_preview_scope(body: PreviewScopePayload, request: Requ
 @router.post("/recommendations/apply-scope")
 async def recommendations_apply_scope(body: ApplyScopeRequest, request: Request):
     """Apply explicitly approved additions or withdraw prior additions (zero AI calls)."""
-    rate_limiter = request.app.state.rate_limiter
+    rate_limiter = request.app.state.compute_rate_limiter
     client_ip = _resolve_client_ip(request)
     if not rate_limiter.allow(client_ip):
         return _error_response(
@@ -592,3 +602,77 @@ async def recommendations_apply_scope(body: ApplyScopeRequest, request: Request)
         }
     )
     return updated.model_dump()
+
+
+@router.post("/what-if/simulate")
+async def what_if_simulate(body: WhatIfSimulationRequest, request: Request):
+    """Pure deterministic What-If simulation (ZERO external AI calls, ZERO mutation)."""
+    rate_limiter = request.app.state.compute_rate_limiter
+    client_ip = _resolve_client_ip(request)
+    if not rate_limiter.allow(client_ip):
+        return _error_response(
+            status_code=429,
+            code="RATE_LIMITED",
+            message="Too many simulation requests. Wait a moment and try again.",
+            recoverable=True,
+        )
+    try:
+        res = simulate_what_if(
+            body.analysis,
+            resolved_requirement_ids=body.resolvedRequirementIds,
+            proposed_recommendations=body.proposedRecommendations,
+            expected_revision_id=body.expectedRevisionId,
+        )
+    except ValueError as exc:
+        return _error_response(
+            status_code=400,
+            code="INVALID_SIMULATION_INPUT",
+            message=str(exc),
+            recoverable=True,
+        )
+    return res.model_dump()
+
+
+@router.post("/what-if/plan")
+async def what_if_plan(body: ClarificationPlanRequest, request: Request):
+    """Deterministic Smart Clarification Planner (ZERO external AI calls)."""
+    rate_limiter = request.app.state.compute_rate_limiter
+    client_ip = _resolve_client_ip(request)
+    if not rate_limiter.allow(client_ip):
+        return _error_response(
+            status_code=429,
+            code="RATE_LIMITED",
+            message="Too many planning requests. Wait a moment and try again.",
+            recoverable=True,
+        )
+    res = plan_clarifications(
+        body.analysis,
+        target_prs=body.targetPrs,
+        mode=body.mode,
+        expected_revision_id=body.expectedRevisionId,
+    )
+    return res.model_dump()
+
+
+@router.post("/what-if/compare")
+async def what_if_compare(body: ScenarioComparisonRequest, request: Request):
+    """Compare up to 3 hypothetical What-If scenarios (ZERO external AI calls)."""
+    rate_limiter = request.app.state.compute_rate_limiter
+    client_ip = _resolve_client_ip(request)
+    if not rate_limiter.allow(client_ip):
+        return _error_response(
+            status_code=429,
+            code="RATE_LIMITED",
+            message="Too many comparison requests. Wait a moment and try again.",
+            recoverable=True,
+        )
+    try:
+        res = compare_scenarios(body.analysis, body.scenarios)
+    except ValueError as exc:
+        return _error_response(
+            status_code=400,
+            code="INVALID_SCENARIO_INPUT",
+            message=str(exc),
+            recoverable=True,
+        )
+    return res.model_dump()

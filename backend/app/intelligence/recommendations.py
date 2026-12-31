@@ -211,3 +211,90 @@ def validate_candidate(
 
 def effort_tier_to_float(tier: QualitativeTier) -> float:
     return _EFFORT_TO_NUM.get(tier, 0.6)
+
+
+# Project-wide cross-cutting topics that honestly should NOT be forced onto one random R-xx ID
+_PROJECT_WIDE_RE = re.compile(
+    r"\b(?:seo|search\s+engine\s+optimi[sz]ation|analytics|google\s+analytics|"
+    r"site\s+performance\s+monitoring|monitoring|observability|wcag|accessibility\s+audit|"
+    r"responsive\s+design|backup\s+and\s+restore|security\s+headers|ssl|uptime)\b",
+    re.I,
+)
+
+
+def link_related_requirements(
+    *,
+    title: str,
+    description: str,
+    rationale: str,
+    category: str,
+    explicit_ids: List[str],
+    requirements: List[Requirement],
+    domain_id: str,
+) -> Tuple[List[str], str, Optional[str]]:
+    """Deterministically link requirement-specific suggestions to validated active R-xx IDs.
+
+    Returns `(related_ids, relationship_type, relationship_reason)`.
+    NEVER attaches random IDs solely to eliminate empty arrays — genuinely project-wide
+    suggestions remain `relatedRequirementIds=[]` with `relationshipType="project_wide"`.
+    """
+    from app.intelligence.domain_rules import infer_topic_key
+
+    active_reqs = [r for r in requirements if not r.excludedFromScore]
+    valid_active_ids = {r.id for r in active_reqs}
+    all_valid_ids = {r.id for r in requirements}
+
+    # 1. Preserve valid explicit IDs (excluding excluded items unless nonexistent already caught)
+    kept_explicit = [rid for rid in dict.fromkeys(explicit_ids) if rid in all_valid_ids and rid in valid_active_ids]
+    if kept_explicit:
+        return (
+            kept_explicit[:3],
+            "requirement_specific",
+            "Explicitly linked to validated active requirement(s).",
+        )
+
+    # 2. Infer topic + distinctive content-word overlap against active requirements
+    cand_text = f"{title} {description} {rationale}"
+    cand_topic = infer_topic_key(cand_text, category=category, domain_id=domain_id)
+    cand_tokens = tokenize_content_words(f"{title} {description}")
+
+    scored: List[Tuple[int, str, str]] = []
+    for req in active_reqs:
+        r_text = f"{req.title} {req.description}"
+        r_topic = infer_topic_key(r_text, category=req.category, domain_id=domain_id)
+        r_tokens = tokenize_content_words(r_text)
+        overlap = cand_tokens.intersection(r_tokens)
+        score = 0
+        reasons: List[str] = []
+        if cand_topic and r_topic and cand_topic == r_topic:
+            score += 3
+            reasons.append(f"shared topic ({cand_topic.replace('_', ' ')})")
+        if len(overlap) >= 2:
+            score += 2 * min(len(overlap), 3)
+            reasons.append(f"shared terms ({', '.join(sorted(overlap)[:3])})")
+        elif len(overlap) == 1 and cand_topic and r_topic and cand_topic == r_topic:
+            score += 1
+        if score > 0 and req.category == category:
+            score += 1
+        if score >= 3:
+            scored.append((score, req.id, f"Context link via {', '.join(reasons)}."))
+
+    if scored:
+        scored.sort(key=lambda t: (-t[0], t[1]))
+        top_ids = [s[1] for s in scored[:2]]
+        return (top_ids, "requirement_specific", scored[0][2])
+
+    # 3. Project-wide cross-cutting suggestion — honestly stay unlinked!
+    if _PROJECT_WIDE_RE.search(title):
+        return (
+            [],
+            "project_wide",
+            "Applies across the whole project rather than one isolated requirement.",
+        )
+
+    # 4. Weak/uncertain match — keep empty rather than guessing random IDs
+    return (
+        [],
+        "project_wide",
+        "No strong single-requirement link identified; review as an optional project-wide enhancement.",
+    )

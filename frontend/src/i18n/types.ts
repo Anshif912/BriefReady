@@ -298,4 +298,35 @@ export interface TranslationDictionary {
     approvedBadge: string
     contextOnlyNote: string
   }
+  whatIf: {
+    navLabel: string
+    title: string
+    subtitle: string
+    simulationBadge: string
+    actualPrsLabel: string
+    simulatedPrsLabel: string
+    deltaLabel: string
+    maxFixedLabel: string
+    maxReachableLabel: string
+    selectorHeading: string
+    selectorNote: string
+    excludedHeading: string
+    plannerHeading: string
+    targetLabel: string
+    modeMinQuestions: string
+    modeBlockerFirst: string
+    generatePlanBtn: string
+    simulatePlanBtn: string
+    copyPlanBtn: string
+    recImpactHeading: string
+    recImpactNote: string
+    dependencyHeading: string
+    scenariosHeading: string
+    saveScenarioBtn: string
+    resetBtn: string
+    emptyTitle: string
+    emptyBody: string
+    staleScenarioLabel: string
+    reportHeading: string
+  }
 }

@@ -45,6 +45,8 @@ export interface RecommendationItem {
   category: RequirementCategory
   rationale: string
   relatedRequirementIds: string[]
+  relationshipType?: 'requirement_specific' | 'project_wide' | 'uncertain'
+  relationshipReason?: string | null
   expectedBenefit: string
   potentialDisadvantages: string
   relativeComplexity: QualitativeTier

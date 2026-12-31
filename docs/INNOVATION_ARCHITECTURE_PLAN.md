@@ -34,13 +34,11 @@ To keep latency, free-tier quotas, and model capabilities cleanly decoupled with
 - **Explainable ranking (`ReRPA`):** `100 × (0.30V + 0.25F + 0.20R + 0.15D + 0.10(1 − E))` computed strictly on the backend after hard validation (exclusions, semantic duplicates, nonexistent IDs, prompt injection, unsupported guarantees, rejected titles, diversity).
 - **Human-controlled lifecycle:** `pending` | `accepted` (PRS unchanged) | `deferred` | `rejected` | `approved_for_scope` (`R-ADD-xx`, explicit approval gate + `409` optimistic revision lock + idempotency) | `withdrawn` (protects original `R-xx`). See [RECOMMEND_ARCHITECTURE.md](RECOMMEND_ARCHITECTURE.md).
 
-### Innovation 3: What-If Lab (Deterministic Readiness Simulation & Planning)
-- **Core idea:** **Zero external AI calls** — pure local/backend simulation over the exact frozen Slide 6 formulas!
-- **Metrics:**
-  - **Marginal Readiness Gain (MRG):** `ΔPRS_i = round(100 × w_i / SUM(w), 1)` if unresolved item `i` is resolved cleanly.
-  - **Dependency Unlock Count:** How many blocked downstream items become unblocked if prerequisite `i` resolves.
-  - **Target-Readiness Clarification Plan:** Greedy knapsack / priority-ordered smallest subset of questions needed to lift PRS from current value to target (e.g., `70%` or `85%`) while clearing all critical blockers.
-- **Safety:** Simulation runs against a deep-copied state (`isSimulation=true`) — **never** mutates actual project scope, saved drafts, or `rawText`.
+### Innovation 3: What-If Lab (Deterministic Readiness Simulation & Planning) — **Implemented in Stage 6D.3 (`develop/v2`)**
+- **Implemented:** `POST /api/v1/what-if/{simulate,plan,compare}` with **zero external AI calls** and pure deep-copy simulation against frozen Slide 6 formulas (`PRS` with `s_i ∈ {1,0}`, `RRPA = 0.4C + 0.35D + 0.25R`, `A → B` means `B` depends on `A`).
+- **Metrics:** Exact **Marginal Readiness Gain (`MRG_i = 100 × w_i × (1 − s_i) / W`)** and **Dependency Unlock Count (`DUC(S)`)** using authoritative unresolved prerequisites only.
+- **Smart Clarification Planner:** Exact rational ceiling (`Fraction`), `minimum_questions` & `blocker_first` modes, bounded exact DP (`≤ 18` candidates / `25,000` states / `0.50 s`) vs honestly labelled `greedy_heuristic`, `unreachable` & `Already achieved` states.
+- **Safety & comparison:** Session-memory-only scenarios (max 3), automatic `scopeRevisionId` bump on real clarification recalc for stale detection, hypothetical `SIM-ADD-xx` recommendation previews, zero mutation of canonical brief or audio evidence. See [WHAT_IF_LAB_ARCHITECTURE.md](WHAT_IF_LAB_ARCHITECTURE.md).
 
 ### Innovation 4: ScopeGuard (Versioned Snapshots & Downstream Change Impact)
 - **User flow:** Save named immutable client-side snapshots (`v1`, `v2`, ... inside opt-in browser storage / JSON export) → paste revised client request or add new message → `POST /api/v1/scopeguard/diff` matches requirements using stable IDs + lexical similarity + topic keys.
