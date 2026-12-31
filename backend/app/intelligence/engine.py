@@ -58,6 +58,7 @@ class ResolveEngine:
         existing_questions: Sequence[ClarificationQuestion] = (),
         follow_up_notes_by_req: Optional[Dict[str, str]] = None,
         add_domain_gaps: bool = True,
+        preserve_existing_weights: bool = False,
         reference_date: Optional[date] = None,
     ) -> ResolveOutput:
         domain_cfg = get_domain_config(project_domain, raw_text=raw_text)
@@ -199,7 +200,7 @@ class ResolveEngine:
             if req.id in critical_gate_ids:
                 new_critical_gates.add(assigned_id)
 
-            excluded = is_optional_suggestion(req)
+            excluded = req.excludedFromScore if preserve_existing_weights else is_optional_suggestion(req)
             if excluded:
                 excluded_count += 1
             normalized_reqs.append(
@@ -225,6 +226,10 @@ class ResolveEngine:
         weights_by_id: Dict[str, int] = {}
         weight_reasons_by_id: Dict[str, str] = {}
         for r in normalized_reqs:
+            if preserve_existing_weights and r.importanceWeight in (1, 2, 3, 4, 5):
+                weights_by_id[r.id] = r.importanceWeight
+                weight_reasons_by_id[r.id] = r.weightReason or "Preserved existing requirement weight."
+                continue
             rule = new_matched_rules.get(r.id)
             assessment = assess_importance(
                 title=r.title,

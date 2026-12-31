@@ -29,12 +29,10 @@ To keep latency, free-tier quotas, and model capabilities cleanly decoupled with
 - **Implemented:** `POST /api/v1/transcribe` (`whisper-large-v3-turbo`), `POST /api/v1/voicetrace/align` (deterministic interval + `SequenceMatcher` revision engine), `MediaRecorder` + drag-and-drop upload, mandatory transcript review, segment-level playback, PDF provenance section. See [VOICETRACE_ARCHITECTURE.md](VOICETRACE_ARCHITECTURE.md).
 - **Privacy:** Explicit consent notice before sending audio to Groq Cloud Whisper; session-only in-memory Blobs; one-click **Delete recording**.
 
-### Innovation 2: Recommend (Context-Aware Suggestions with Explicit Human Approval)
-- **User flow:** Given current domain, confirmed scope, and missing gaps, `POST /api/v1/recommend` proposes up to 5–8 context-aware, non-duplicative suggestions (e.g., allergen note, GST invoice, backup policy, accessibility WCAG check) — never duplicating excluded scope!
-- **Explainable ranking:** Deterministic score combining domain relevance, risk-avoidance impact, and implementation effort tier (`low`/`medium`/`high`).
-- **States:** `pending` | `accepted` (moves to `source`/clarified scope **only after explicit click + review**) | `rejected` | `deferred`.
-- **Excluded-scope protection:** Hard server filter checks `excludedScope` keywords/topics so rejected/excluded items (e.g., mobile app excluded in Phase 1) are never re-suggested as required deliverables.
-- **Provenance:** `origin="ai_recommendation"` with `approvalActor="reviewer_local"` (explicitly non-authenticated).
+### Innovation 2: Recommend (Context-Aware Suggestions with Explicit Human Approval) — **Implemented in Stage 6D.2 (`develop/v2`)**
+- **Implemented:** `POST /api/v1/recommendations/{generate,preview-scope,apply-scope}` routed through dedicated `GROQ_RECOMMENDATION_API_KEY` (`openai/gpt-oss-20b`, `reasoning_effort="low"`) → Gemini fallback → deterministic domain `_RULE_CATALOG`.
+- **Explainable ranking (`ReRPA`):** `100 × (0.30V + 0.25F + 0.20R + 0.15D + 0.10(1 − E))` computed strictly on the backend after hard validation (exclusions, semantic duplicates, nonexistent IDs, prompt injection, unsupported guarantees, rejected titles, diversity).
+- **Human-controlled lifecycle:** `pending` | `accepted` (PRS unchanged) | `deferred` | `rejected` | `approved_for_scope` (`R-ADD-xx`, explicit approval gate + `409` optimistic revision lock + idempotency) | `withdrawn` (protects original `R-xx`). See [RECOMMEND_ARCHITECTURE.md](RECOMMEND_ARCHITECTURE.md).
 
 ### Innovation 3: What-If Lab (Deterministic Readiness Simulation & Planning)
 - **Core idea:** **Zero external AI calls** — pure local/backend simulation over the exact frozen Slide 6 formulas!

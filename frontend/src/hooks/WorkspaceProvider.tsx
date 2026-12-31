@@ -4,6 +4,11 @@ import { useI18n } from '../i18n/useI18n'
 import { stopAllAudioPlayback } from '../features/voicetrace/audioPlaybackCoordinator'
 import { AnalysisApiError, getAnalysisService } from '../services/analysisService'
 import { alignAnalysisToAudio } from '../services/voiceTraceService'
+import {
+  applyScopeUpdate,
+  generateRecommendations,
+  previewScopeImpact,
+} from '../services/recommendationService'
 import type {
   AnalysisResult,
   CustomRequestNotice,
@@ -16,6 +21,12 @@ import type {
   VoiceSourceMetadata,
   VoiceTraceSession,
 } from '../types/voicetrace'
+import type {
+  GenerateRecommendationsResponse,
+  RecommendationDecision,
+  RecommendationItem,
+  ScopeImpactSummary,
+} from '../types/recommendations'
 import {
   WorkspaceContext,
   type AnswerDraft,
@@ -104,6 +115,15 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
   const [recalculateError, setRecalculateError] = useState<string | null>(null)
   const [recalculateSuccessMessage, setRecalculateSuccessMessage] = useState<string | null>(null)
   const [voiceSession, setVoiceSession] = useState<VoiceTraceSession | null>(null)
+  const [recommendations, setRecommendations] = useState<RecommendationItem[]>([])
+  const [recommendMeta, setRecommendMeta] = useState<Omit<GenerateRecommendationsResponse, 'recommendations'> | null>(null)
+  const [rejectedRecTitles, setRejectedRecTitles] = useState<string[]>([])
+  const [isGeneratingRecommendations, setIsGeneratingRecommendations] = useState(false)
+  const [recommendError, setRecommendError] = useState<string | null>(null)
+  const [scopePreview, setScopePreview] = useState<ScopeImpactSummary | null>(null)
+  const [isUpdatingScope, setIsUpdatingScope] = useState(false)
+  const [scopeError, setScopeError] = useState<string | null>(null)
+  const recPrevStateRef = useRef<Record<string, RecommendationDecision>>({})
   const voiceUrlRef = useRef<string | null>(null)
   const voiceExtRef = useRef<string>('.webm')
   const abortControllerRef = useRef<AbortController | null>(null)
@@ -289,10 +309,21 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
     setCustomNotice(null)
   }, [])
 
+  const clearRecommendationsState = useCallback(() => {
+    setRecommendations([])
+    setRecommendMeta(null)
+    setRejectedRecTitles([])
+    setRecommendError(null)
+    setScopePreview(null)
+    setScopeError(null)
+    recPrevStateRef.current = {}
+  }, [])
+
   const clearRequest = useCallback(() => {
     stopAllAudioPlayback()
     revokeVoiceUrl()
     setVoiceSession(null)
+    clearRecommendationsState()
     setProjectNameState('')
     setRawTextState('')
     setIsSampleTextLoaded(false)
@@ -302,7 +333,7 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
     setRecalculateError(null)
     setRecalculateSuccessMessage(null)
     setActiveRequirementId(null)
-  }, [revokeVoiceUrl])
+  }, [revokeVoiceUrl, clearRecommendationsState])
 
   const openSampleWorkspace = useCallback(async () => {
     setIsAnalyzing(true)
@@ -363,6 +394,7 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
         controller.signal,
       )
       clearVoiceSession()
+      clearRecommendationsState()
       setAnalysis(result)
       setIsSampleTextLoaded(result.mode === 'sample')
       setActiveRequirementId(result.requirements[0]?.id ?? null)
@@ -388,7 +420,7 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
       }
       setIsAnalyzing(false)
     }
-  }, [projectName, rawText, inputLangHint, service, clearVoiceSession])
+  }, [projectName, rawText, inputLangHint, service, clearVoiceSession, clearRecommendationsState])
 
   const runVoiceAnalysis = useCallback(async (): Promise<'analysis' | 'error'> => {
     if (!voiceSession || !voiceSession.transcription || !voiceSession.reviewerApproved) {
@@ -462,6 +494,7 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
       }
 
       setVoiceSession((prev) => (prev ? { ...prev, alignmentsByReqId: byReq } : prev))
+      clearRecommendationsState()
       setRawTextState(voiceSession.reviewedTranscript)
       setAnalysis(enriched)
       setIsSampleTextLoaded(false)
@@ -482,7 +515,191 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
       if (abortControllerRef.current === controller) abortControllerRef.current = null
       setIsAnalyzing(false)
     }
-  }, [voiceSession, projectName, service])
+  }, [voiceSession, projectName, service, clearRecommendationsState])
+
+  const runGenerateRecommendations = useCallback(async () => {
+    if (!analysis) return
+    setIsGeneratingRecommendations(true)
+    setRecommendError(null)
+    setScopeError(null)
+    setScopePreview(null)
+    try {
+      const resp = await generateRecommendations(analysis, rejectedRecTitles)
+      const { recommendations: items, ...meta } = resp
+      setRecommendMeta(meta)
+      setRecommendations((prev) => {
+        // Preserve previously approved/accepted decisions across regeneration
+        const kept = prev.filter(
+          (p) => p.decisionState === 'approved_for_scope' || p.decisionState === 'accepted',
+        )
+        const keptTitles = new Set(kept.map((k) => k.title.toLowerCase()))
+        const fresh = items.filter((i) => !keptTitles.has(i.title.toLowerCase()))
+        return [...kept, ...fresh]
+      })
+    } catch (err) {
+      setRecommendError(
+        err instanceof AnalysisApiError
+          ? err.message
+          : 'Could not generate recommendations. Canonical scope remains unchanged.',
+      )
+    } finally {
+      setIsGeneratingRecommendations(false)
+    }
+  }, [analysis, rejectedRecTitles])
+
+  const setRecommendationDecision = useCallback(
+    (recId: string, state: RecommendationDecision) => {
+      setScopePreview(null)
+      setRecommendations((prev) =>
+        prev.map((item) => {
+          if (item.id !== recId) return item
+          recPrevStateRef.current[recId] = item.decisionState
+          if (state === 'rejected') {
+            setRejectedRecTitles((old) =>
+              old.includes(item.title) ? old : [...old, item.title],
+            )
+          }
+          return {
+            ...item,
+            decisionState: state,
+            approvalActor: state === 'accepted' ? 'reviewer_accepted' : item.approvalActor,
+          }
+        }),
+      )
+    },
+    [],
+  )
+
+  const undoRecommendationDecision = useCallback((recId: string) => {
+    setScopePreview(null)
+    const prevState = recPrevStateRef.current[recId] ?? 'pending'
+    setRecommendations((prev) =>
+      prev.map((item) => {
+        if (item.id !== recId) return item
+        if (item.decisionState === 'rejected') {
+          setRejectedRecTitles((old) => old.filter((t) => t !== item.title))
+        }
+        return { ...item, decisionState: prevState }
+      }),
+    )
+  }, [])
+
+  const runPreviewScope = useCallback(
+    async (markConfirmedIds: string[]) => {
+      if (!analysis) return
+      const accepted = recommendations.filter((r) => r.decisionState === 'accepted')
+      if (accepted.length === 0) return
+      setIsUpdatingScope(true)
+      setScopeError(null)
+      try {
+        const preview = await previewScopeImpact(analysis, accepted, markConfirmedIds)
+        setScopePreview(preview)
+      } catch (err) {
+        setScopeError(
+          err instanceof AnalysisApiError ? err.message : 'Preview failed. Scope unchanged.',
+        )
+      } finally {
+        setIsUpdatingScope(false)
+      }
+    },
+    [analysis, recommendations],
+  )
+
+  const runApplyScope = useCallback(
+    async (params: {
+      explicitApprovalConfirmed: boolean
+      clientAuthorizationAsserted: boolean
+      markConfirmedIds: string[]
+    }): Promise<boolean> => {
+      if (!analysis) return false
+      const accepted = recommendations.filter((r) => r.decisionState === 'accepted')
+      if (accepted.length === 0 || !params.explicitApprovalConfirmed) return false
+      setIsUpdatingScope(true)
+      setScopeError(null)
+      try {
+        const updated = await applyScopeUpdate({
+          analysis,
+          action: 'approve',
+          expectedRevisionId: analysis.scopeRevisionId ?? 'rev-1',
+          explicitApprovalConfirmed: params.explicitApprovalConfirmed,
+          clientAuthorizationAsserted: params.clientAuthorizationAsserted,
+          recommendationIds: accepted.map((a) => a.id),
+          markConfirmedIds: params.markConfirmedIds,
+          recommendations: accepted,
+        })
+        setAnalysis(updated)
+        setScopePreview(null)
+        setRecommendations((prev) =>
+          prev.map((item) => {
+            if (item.decisionState !== 'accepted') return item
+            const matchedReq = updated.requirements.find(
+              (r) => r.title === item.title && r.id.startsWith('R-ADD-'),
+            )
+            return {
+              ...item,
+              decisionState: 'approved_for_scope',
+              projectRevisionId: updated.scopeRevisionId ?? item.projectRevisionId,
+              appliedRequirementId: matchedReq?.id ?? item.appliedRequirementId,
+              approvalActor: params.clientAuthorizationAsserted
+                ? 'client_authorization_asserted_by_reviewer'
+                : 'reviewer_approved_addition',
+            }
+          }),
+        )
+        return true
+      } catch (err) {
+        setScopeError(
+          err instanceof AnalysisApiError ? err.message : 'Could not apply approved scope.',
+        )
+        return false
+      } finally {
+        setIsUpdatingScope(false)
+      }
+    },
+    [analysis, recommendations],
+  )
+
+  const runWithdrawAddition = useCallback(
+    async (requirementId: string): Promise<boolean> => {
+      if (!analysis) return false
+      setIsUpdatingScope(true)
+      setScopeError(null)
+      try {
+        const updated = await applyScopeUpdate({
+          analysis,
+          action: 'withdraw',
+          expectedRevisionId: analysis.scopeRevisionId ?? 'rev-1',
+          explicitApprovalConfirmed: false,
+          clientAuthorizationAsserted: false,
+          recommendationIds: [requirementId],
+          markConfirmedIds: [],
+          recommendations: [],
+        })
+        setAnalysis(updated)
+        setScopePreview(null)
+        setRecommendations((prev) =>
+          prev.map((item) =>
+            item.appliedRequirementId === requirementId
+              ? {
+                  ...item,
+                  decisionState: 'withdrawn',
+                  projectRevisionId: updated.scopeRevisionId ?? item.projectRevisionId,
+                }
+              : item,
+          ),
+        )
+        return true
+      } catch (err) {
+        setScopeError(
+          err instanceof AnalysisApiError ? err.message : 'Could not withdraw addition.',
+        )
+        return false
+      } finally {
+        setIsUpdatingScope(false)
+      }
+    },
+    [analysis],
+  )
 
   const updateQuestionAnswer = useCallback((questionId: string, text: string) => {
     const updatedAt = new Date().toISOString()
@@ -672,6 +889,19 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
     deleteVoiceAudio,
     clearVoiceSession,
     runVoiceAnalysis,
+    recommendations,
+    recommendMeta,
+    isGeneratingRecommendations,
+    recommendError,
+    scopePreview,
+    isUpdatingScope,
+    scopeError,
+    runGenerateRecommendations,
+    setRecommendationDecision,
+    undoRecommendationDecision,
+    runPreviewScope,
+    runApplyScope,
+    runWithdrawAddition,
   }
 
   return <WorkspaceContext.Provider value={value}>{children}</WorkspaceContext.Provider>

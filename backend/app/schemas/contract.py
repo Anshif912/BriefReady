@@ -13,6 +13,7 @@ from typing import List, Literal, Optional
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from app.schemas.voicetrace import RequirementAudioEvidence, VoiceSourceMetadata
+from app.schemas.recommendations import DecisionHistoryEntry
 
 SchemaVersion = Literal["1.0.0-provisional", "1.1.0-stage3", "1.2.0-stage4"]
 
@@ -373,6 +374,8 @@ class AnalysisResult(BaseModel):
     brief: ProjectBrief
     metadata: Optional[AnalysisMetadata] = None
     voiceSource: Optional[VoiceSourceMetadata] = None
+    scopeRevisionId: str = "rev-1"
+    decisionHistory: List[DecisionHistoryEntry] = Field(default_factory=list)
 
 
 class ClarificationAnswerUpdate(BaseModel):

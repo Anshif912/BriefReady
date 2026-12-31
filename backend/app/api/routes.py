@@ -5,13 +5,32 @@ import uuid
 from fastapi import APIRouter, File, Form, Request, UploadFile
 from fastapi.responses import JSONResponse
 
+from pydantic import BaseModel, ConfigDict, Field
+
 from app.intelligence.audio_evidence_alignment import (
     align_evidence_to_audio,
     detect_review_highlights,
 )
+from app.intelligence.recommendation_scope import (
+    make_new_revision_id,
+    now_iso,
+    simulate_scope_addition,
+    withdraw_approved_additions,
+)
 from app.intelligence.recalculate import recalculate_analysis
 from app.providers.base import ProviderError, ProviderErrorCode
-from app.schemas.contract import AnalyzeRequestPayload, RecalculateRequestPayload
+from app.providers.recommendation_provider import generate_recommendations
+from app.schemas.contract import (
+    AnalysisResult,
+    AnalyzeRequestPayload,
+    BriefListItem,
+    RecalculateRequestPayload,
+)
+from app.schemas.recommendations import (
+    DecisionHistoryEntry,
+    RecommendationItem,
+    ScopeApplyPayload,
+)
 from app.schemas.voicetrace import AudioAlignmentRequest, TranscriptionResponse
 from app.services.analysis_service import AnalysisValidationError
 from app.services.translation_service import TranslateRequestPayload, translate_brief_content
@@ -353,3 +372,223 @@ async def align_voicetrace_evidence(payload: AudioAlignmentRequest, request: Req
             recoverable=True,
         )
     return res.model_dump()
+
+
+class GenerateRecommendationsPayload(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    analysis: AnalysisResult
+    rejectedTitles: list[str] = Field(default_factory=list, max_length=30)
+
+
+class PreviewScopePayload(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    analysis: AnalysisResult
+    recommendations: list[RecommendationItem] = Field(default_factory=list, max_length=12)
+    markConfirmedIds: list[str] = Field(default_factory=list, max_length=12)
+
+
+class ApplyScopeRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    analysis: AnalysisResult
+    payload: ScopeApplyPayload
+
+
+@router.post("/recommendations/generate")
+async def recommendations_generate(body: GenerateRecommendationsPayload, request: Request):
+    """Generate, validate, deduplicate, and ReRPA-rank optional recommendations."""
+    rate_limiter = request.app.state.rate_limiter
+    client_ip = _resolve_client_ip(request)
+    if not rate_limiter.allow(client_ip):
+        return _error_response(
+            status_code=429,
+            code="RATE_LIMITED",
+            message="Too many recommendation requests. Wait a moment and try again.",
+            recoverable=True,
+        )
+
+    settings = request.app.state.settings
+    result = await generate_recommendations(
+        analysis=body.analysis,
+        settings=settings,
+        rejected_titles=body.rejectedTitles,
+    )
+    return result.model_dump()
+
+
+@router.post("/recommendations/preview-scope")
+async def recommendations_preview_scope(body: PreviewScopePayload, request: Request):
+    """Pure deterministic scope-impact simulation (zero AI calls, zero mutation)."""
+    rate_limiter = request.app.state.rate_limiter
+    client_ip = _resolve_client_ip(request)
+    if not rate_limiter.allow(client_ip):
+        return _error_response(
+            status_code=429,
+            code="RATE_LIMITED",
+            message="Too many preview requests. Wait a moment and try again.",
+            recoverable=True,
+        )
+
+    _, summary = simulate_scope_addition(
+        analysis=body.analysis,
+        recommendations=body.recommendations,
+        mark_confirmed_ids=set(body.markConfirmedIds),
+        current_revision_id=body.analysis.scopeRevisionId or "rev-1",
+    )
+    return summary.model_dump()
+
+
+@router.post("/recommendations/apply-scope")
+async def recommendations_apply_scope(body: ApplyScopeRequest, request: Request):
+    """Apply explicitly approved additions or withdraw prior additions (zero AI calls)."""
+    rate_limiter = request.app.state.rate_limiter
+    client_ip = _resolve_client_ip(request)
+    if not rate_limiter.allow(client_ip):
+        return _error_response(
+            status_code=429,
+            code="RATE_LIMITED",
+            message="Too many scope-update requests. Wait a moment and try again.",
+            recoverable=True,
+        )
+
+    analysis = body.analysis
+    p = body.payload
+    cur_rev = analysis.scopeRevisionId or "rev-1"
+
+    # Stale revision guard
+    if p.expectedRevisionId != cur_rev:
+        return _error_response(
+            status_code=409,
+            code="STALE_REVISION",
+            message=f"Project revision mismatch (expected {p.expectedRevisionId}, current {cur_rev}). Refresh recommendations and retry.",
+            recoverable=True,
+        )
+
+    if p.action == "approve":
+        if not p.explicitApprovalConfirmed:
+            return _error_response(
+                status_code=400,
+                code="APPROVAL_REQUIRED",
+                message="Explicit reviewer approval is required before adding recommendations to scope.",
+                recoverable=True,
+            )
+
+        selected = [r for r in p.recommendations if r.id in set(p.recommendationIds)]
+        if not selected:
+            return _error_response(
+                status_code=400,
+                code="NO_RECOMMENDATIONS_SELECTED",
+                message="Select at least one proposed recommendation to approve.",
+                recoverable=True,
+            )
+
+        # Idempotent duplicate-approval prevention
+        already_titles = {r.title.strip().lower() for r in analysis.requirements}
+        new_recs = [r for r in selected if r.title.strip().lower() not in already_titles]
+        if not new_recs:
+            return analysis.model_dump()
+
+        # Verify recommendation project revision matches current revision (cross-project/stale protection)
+        if any(r.projectRevisionId != cur_rev for r in new_recs):
+            return _error_response(
+                status_code=409,
+                code="STALE_RECOMMENDATION",
+                message="One or more recommendations belong to a different project revision. Regenerate and review again.",
+                recoverable=True,
+            )
+
+        updated, _summary = simulate_scope_addition(
+            analysis=analysis,
+            recommendations=new_recs,
+            mark_confirmed_ids=set(p.markConfirmedIds),
+            current_revision_id=cur_rev,
+        )
+        new_rev = make_new_revision_id()
+        ts = now_iso()
+        actor = (
+            "client_authorization_asserted_by_reviewer"
+            if p.clientAuthorizationAsserted
+            else "reviewer_approved_addition"
+        )
+        new_history = list(analysis.decisionHistory)
+        added_brief_items = list(updated.brief.confirmedScope)
+        added_unres_items = list(updated.brief.unresolvedDetails)
+        for rec in new_recs:
+            is_conf = rec.id in set(p.markConfirmedIds)
+            new_history.append(
+                DecisionHistoryEntry(
+                    recommendationId=rec.id,
+                    title=rec.title,
+                    fromState=rec.decisionState,
+                    toState="approved_for_scope",
+                    timestamp=ts,
+                    actor=actor,
+                    note="Approved addition (not original client quote; not cryptographically authenticated sign-off).",
+                )
+            )
+            matched_req = next((req for req in updated.requirements if req.title == rec.title), None)
+            if matched_req:
+                b_item = BriefListItem(
+                    id=f"add-{matched_req.id}",
+                    label=f"{matched_req.title} (Approved addition)",
+                    detail=matched_req.description if is_conf else f"To be confirmed ({matched_req.description})",
+                    isConfirmed=is_conf,
+                    isUserEdited=True,
+                    sourceRequirementIds=[matched_req.id],
+                )
+                if is_conf:
+                    added_brief_items.append(b_item)
+                else:
+                    added_unres_items.append(b_item)
+
+        updated = updated.model_copy(
+            update={
+                "scopeRevisionId": new_rev,
+                "decisionHistory": new_history,
+                "brief": updated.brief.model_copy(
+                    update={
+                        "confirmedScope": added_brief_items,
+                        "unresolvedDetails": added_unres_items,
+                    }
+                ),
+            }
+        )
+        return updated.model_dump()
+
+    # Action: withdraw previously approved additions (never removes original client requirements!)
+    req_ids_to_remove = set(p.recommendationIds)
+    updated = withdraw_approved_additions(analysis, req_ids_to_remove)
+    new_rev = make_new_revision_id()
+    ts = now_iso()
+    new_history = list(analysis.decisionHistory)
+    for rid in sorted(req_ids_to_remove):
+        if rid.startswith("R-ADD-"):
+            new_history.append(
+                DecisionHistoryEntry(
+                    recommendationId=rid,
+                    title=rid,
+                    fromState="approved_for_scope",
+                    toState="withdrawn",
+                    timestamp=ts,
+                    actor="reviewer_local",
+                    note="Explicitly withdrawn by reviewer.",
+                )
+            )
+    updated = updated.model_copy(
+        update={
+            "scopeRevisionId": new_rev,
+            "decisionHistory": new_history,
+            "brief": updated.brief.model_copy(
+                update={
+                    "confirmedScope": [
+                        x for x in updated.brief.confirmedScope
+                        if not any(rid in x.sourceRequirementIds for rid in req_ids_to_remove)
+                    ],
+                    "unresolvedDetails": [
+                        x for x in updated.brief.unresolvedDetails
+                        if not any(rid in x.sourceRequirementIds for rid in req_ids_to_remove)
+                    ],
+                }
+            ),
+        }
+    )
+    return updated.model_dump()

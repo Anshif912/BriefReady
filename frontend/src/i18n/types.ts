@@ -273,4 +273,29 @@ export interface TranslationDictionary {
     pdfProvenanceHeading: string
     pdfNoAudioEmbedded: string
   }
+  recommend: {
+    navLabel: string
+    title: string
+    subtitle: string
+    generateBtn: string
+    generatingBtn: string
+    acceptBtn: string
+    deferBtn: string
+    rejectBtn: string
+    undoBtn: string
+    withdrawBtn: string
+    previewBtn: string
+    applyBtn: string
+    proposedHeading: string
+    unchangedPrsNote: string
+    approvalCheckbox: string
+    clientAuthCheckbox: string
+    approvalDisclaimer: string
+    emptyTitle: string
+    emptyBody: string
+    noResults: string
+    pdfSuggestedHeading: string
+    approvedBadge: string
+    contextOnlyNote: string
+  }
 }

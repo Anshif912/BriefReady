@@ -5,6 +5,12 @@ import type {
   QuestionResolutionStatus,
 } from '../types/briefready'
 import type { TranscriptionResponse, VoiceTraceSession } from '../types/voicetrace'
+import type {
+  GenerateRecommendationsResponse,
+  RecommendationDecision,
+  RecommendationItem,
+  ScopeImpactSummary,
+} from '../types/recommendations'
 
 export interface AnswerDraft {
   text: string
@@ -64,6 +70,23 @@ export interface WorkspaceContextValue {
   deleteVoiceAudio: () => void
   clearVoiceSession: () => void
   runVoiceAnalysis: () => Promise<'analysis' | 'error'>
+  recommendations: RecommendationItem[]
+  recommendMeta: Omit<GenerateRecommendationsResponse, 'recommendations'> | null
+  isGeneratingRecommendations: boolean
+  recommendError: string | null
+  scopePreview: ScopeImpactSummary | null
+  isUpdatingScope: boolean
+  scopeError: string | null
+  runGenerateRecommendations: () => Promise<void>
+  setRecommendationDecision: (recId: string, state: RecommendationDecision) => void
+  undoRecommendationDecision: (recId: string) => void
+  runPreviewScope: (markConfirmedIds: string[]) => Promise<void>
+  runApplyScope: (params: {
+    explicitApprovalConfirmed: boolean
+    clientAuthorizationAsserted: boolean
+    markConfirmedIds: string[]
+  }) => Promise<boolean>
+  runWithdrawAddition: (requirementId: string) => Promise<boolean>
 }
 
 export const WorkspaceContext = createContext<WorkspaceContextValue | null>(null)

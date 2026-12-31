@@ -15,7 +15,8 @@ FastAPI Routes (/api/v1/*)
   ├── POST /api/v1/translate           ──► content_translation (Gemini → Groq → Localized Passthrough)
   ├── POST /api/v1/transcribe          ──► speech_to_text (dedicated GROQ_STT_API_KEY, Whisper, EN only)
   ├── POST /api/v1/voicetrace/align    ──► Deterministic Audio Evidence Alignment Engine (0 AI calls)
-  ├── (Phase D gated) recommendations  ──► requirement_recommendation (dedicated GROQ_RECOMMENDATION_API_KEY)
+  ├── POST /api/v1/recommendations/generate ──► requirement_recommendation (dedicated GROQ_RECOMMENDATION_API_KEY → Gemini → domain rules)
+  ├── POST /api/v1/recommendations/{preview-scope,apply-scope} ──► Deterministic ReRPA / Scope Simulation Engine (0 AI calls)
   └── POST /api/v1/resolve/recalculate ──► Deterministic BriefReady Resolve Engine (0 AI calls)
 ```
 

@@ -49,7 +49,7 @@ def generate_prioritised_questions(
             why = existing.whyItMatters or "Clarifying this item reduces scope ambiguity."
             answer_type = existing.answerType
             options = list(existing.suggestedOptions)
-        elif rule and rule.question_template:
+        elif rule and rule.question_template and not req.id.startswith("R-ADD-"):
             q_text = rule.question_template
             why = rule.why_it_matters or "Clarifying this rule avoids architectural rework."
             answer_type = rule.answer_type
@@ -110,6 +110,8 @@ def generate_prioritised_questions(
 
 
 def _build_fallback_question(req: Requirement, topic: Optional[str]) -> str:
+    if req.id.startswith("R-ADD-"):
+        return f"For the approved addition '{req.title}', please confirm exact scope, timing, and acceptance criteria with the client."
     if req.ambiguityFlags:
         terms = ", ".join(f'"{t}"' for t in req.ambiguityFlags[:4])
         return f"For '{req.title}', can you replace {terms} with concrete examples or measurable criteria?"

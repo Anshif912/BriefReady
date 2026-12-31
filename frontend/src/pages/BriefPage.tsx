@@ -19,14 +19,24 @@ function ProvenanceTag({
   isConfirmed,
   isClarified,
   isUserEdited,
+  isApprovedAddition,
   derivedNote,
 }: {
   isConfirmed: boolean
   isClarified?: boolean
   isUserEdited: boolean
+  isApprovedAddition?: boolean
   derivedNote?: string | null
 }) {
   const { t } = useI18n()
+  if (isApprovedAddition) {
+    return (
+      <span className="inline-flex items-center gap-1 rounded-[5px] border border-olive/35 bg-sage-soft px-2 py-0.5 text-[11px] font-medium text-olive whitespace-nowrap">
+        <CheckCircle2 className="h-3 w-3" strokeWidth={1.75} aria-hidden="true" />
+        {t.recommend.approvedBadge}
+      </span>
+    )
+  }
   if (isUserEdited) {
     return (
       <span className="inline-flex items-center gap-1 rounded-[5px] border border-border-strong bg-sage-soft px-2 py-0.5 text-[11px] font-medium text-olive whitespace-nowrap">
@@ -102,6 +112,7 @@ function BriefSectionList({
                     isConfirmed={item.isConfirmed}
                     isClarified={item.isClarified}
                     isUserEdited={item.isUserEdited}
+                    isApprovedAddition={item.sourceRequirementIds.some((id) => id.startsWith('R-ADD-'))}
                   />
                 </div>
               </div>
@@ -124,6 +135,7 @@ export function BriefPage() {
     answers,
     briefEdits,
     checklistState,
+    recommendations,
     updateBriefEdit,
     resetBriefField,
     toggleChecklistItem,
@@ -253,6 +265,10 @@ export function BriefPage() {
   const completedChecklistCount = brief.deliverablesChecklist.filter(
     (item) => checklistState[item.id] ?? item.completed,
   ).length
+
+  const unapprovedSuggestions = recommendations.filter(
+    (r) => r.decisionState === 'pending' || r.decisionState === 'accepted' || r.decisionState === 'deferred',
+  )
 
   return (
     <div className="mx-auto max-w-[1040px] px-4 py-6 print:p-0 sm:px-6 lg:px-8 lg:py-8">
@@ -627,6 +643,34 @@ export function BriefPage() {
             </ol>
           )}
         </section>
+
+        {/* Optional Suggested Additions — strictly outside approved scope */}
+        {unapprovedSuggestions.length > 0 ? (
+          <section className="border-t border-border py-6">
+            <h2 className="editorial-title break-after-avoid text-[21px] font-medium text-ink">
+              {t.recommend.pdfSuggestedHeading}
+            </h2>
+            <p className="mt-1 text-[12.5px] text-ink-muted">
+              {t.recommend.unchangedPrsNote}
+            </p>
+            <ul className="mt-3 space-y-2.5">
+              {unapprovedSuggestions.map((rec) => (
+                <li
+                  key={rec.id}
+                  className="print-avoid-break rounded-[8px] border border-dashed border-border-strong bg-cream/35 px-4 py-3 text-[13px]"
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="font-semibold text-ink">{rec.title}</span>
+                    <span className="rounded-[5px] border border-border bg-surface px-2 py-0.5 text-[11px] text-ink-muted">
+                      {rec.decisionState === 'accepted' ? 'Accepted (unapproved)' : rec.decisionState} · ReRPA {rec.rerpa.displayScore.toFixed(1)}
+                    </span>
+                  </div>
+                  <p className="mt-1 text-ink-secondary">{rec.description}</p>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ) : null}
 
         {/* VoiceTrace source provenance (never embeds raw audio inside PDF) */}
         {analysis.voiceSource ? (

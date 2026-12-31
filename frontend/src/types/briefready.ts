@@ -1,4 +1,5 @@
 import type { RequirementAudioEvidence, VoiceSourceMetadata } from './voicetrace'
+import type { DecisionHistoryEntry } from './recommendations'
 
 export type SchemaVersion = '1.0.0-provisional' | '1.1.0-stage3' | '1.2.0-stage4'
 
@@ -298,6 +299,8 @@ export interface AnalysisResult {
   brief: ProjectBrief
   metadata?: AnalysisMetadata | null
   voiceSource?: VoiceSourceMetadata | null
+  scopeRevisionId?: string
+  decisionHistory?: DecisionHistoryEntry[]
 }
 
 export interface AnalyzeRequestInput {

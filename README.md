@@ -22,6 +22,10 @@ BriefReady helps freelancers, small software development teams, and project mana
 4. **BriefReady Resolve (deterministic intelligence engine)** — Original engineering layer separated from external LLMs: conditional domain rules, weighted importance (`1–5`), **Project Readiness Score (PRS)**, **NetworkX dependency DAG & cycle/SCC detection**, and **Requirement Resolution Priority Algorithm (RRPA)**.
 5. **Adaptive clarification** — Priority-ordered client questions with stable IDs (`Q-R-xx`), separate answer provenance (`client_clarification`), vague-answer guards, explicit human review confirmation, and **zero-AI-call** deterministic recalculation.
 6. **Final editable project brief & export** — Confirmed-only scope folio, explicit `"To be confirmed"` fields, derived-date disclosure (`Calculated / inferred`), preserved **Out of scope & excluded items**, deliverables checklist, copy actions, and multilingual **A4 print-to-PDF** export.
+7. **BriefReady v2.0 additions (`develop/v2` branch only — protected `v1.0.0` remains live on `main`):**
+   - **EN / HI / TA multilingual UI & brief translation** (`POST /api/v1/translate`, static zero-dep dictionaries, cross-script evidence verification).
+   - **VoiceTrace** (English-only speech input via Groq Whisper, mandatory transcript review, timestamped audio evidence alignment; human voice eval `BLK-01` pending).
+   - **BriefReady Recommend** (optional context-aware additions ranked with `ReRPA`, hard exclusion/duplicate validation, zero-AI preview/apply/withdraw with explicit human approval — see [docs/RECOMMEND_ARCHITECTURE.md](docs/RECOMMEND_ARCHITECTURE.md)).
 
 ---
 

@@ -22,6 +22,9 @@ const ClarificationPage = lazy(() =>
 const BriefPage = lazy(() =>
   import('./pages/BriefPage').then((m) => ({ default: m.BriefPage })),
 )
+const RecommendationsPage = lazy(() =>
+  import('./pages/RecommendationsPage').then((m) => ({ default: m.RecommendationsPage })),
+)
 
 function RouteLoadingFallback() {
   return (
@@ -48,6 +51,7 @@ export function App() {
                 <Route path="/review" element={<ReviewPage />} />
                 <Route path="/intelligence" element={<IntelligencePage />} />
                 <Route path="/clarification" element={<ClarificationPage />} />
+                <Route path="/recommendations" element={<RecommendationsPage />} />
                 <Route path="/brief" element={<BriefPage />} />
                 <Route path="*" element={<Navigate to="/" replace />} />
               </Routes>
