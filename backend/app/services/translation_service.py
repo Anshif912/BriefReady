@@ -79,16 +79,43 @@ class TranslateResponsePayload(BaseModel):
 
 _LANG_NAMES = {"en": "English", "hi": "Hindi (Devanagari script)", "ta": "Tamil script"}
 
+UNCERTAINTY_PREFIXES: dict[TargetLang, str] = {
+    "en": "To be confirmed",
+    "hi": "पुष्टि शेष",
+    "ta": "உறுதிப்படுத்தப்பட வேண்டும்",
+}
+
 _TRANSLATION_SYSTEM_PROMPT = """You are BriefReady's faithful technical translator.
 Translate the provided structured JSON fields into the requested target language.
 
 STRICT FIDELITY RULES:
 - Return ONLY valid JSON matching the exact input schema and keeping EVERY `id` unchanged.
 - Preserve ALL numbers, dates, currency symbols (₹, $, €, £), proper nouns (Razorpay, Vercel, Render, API, SMS, QR, PDF, CSV), and acronyms verbatim.
-- Preserve ALL exclusions, negations, conditions, and uncertainty ("To be confirmed", "pending", "optional", "if budget allows") — NEVER convert an unclear or missing item into a confirmed commitment.
+- Translate the status phrase "To be confirmed" strictly as:
+  - Hindi (hi): "पुष्टि शेष"
+  - Tamil (ta): "உறுதிப்படுத்தப்பட வேண்டும்"
+  - English (en): "To be confirmed"
+- Preserve ALL exclusions, negations, conditions, and uncertainty — NEVER convert an unclear or missing item into a confirmed commitment.
 - Do NOT add new requirements, explanations, or invented details.
 - Output plain text only — no HTML tags or markdown fences.
 """
+
+
+def _enforce_localized_uncertainty(resp: TranslateResponsePayload, target_lang: TargetLang) -> TranslateResponsePayload:
+    """Deterministically localize any leftover English 'To be confirmed' labels."""
+    prefix = UNCERTAINTY_PREFIXES[target_lang]
+    if target_lang == "en":
+        return resp
+
+    def _fix(txt: str) -> str:
+        s = txt.strip()
+        if s.lower() == "to be confirmed":
+            return prefix
+        if s.lower().startswith("to be confirmed"):
+            return prefix + s[len("to be confirmed") :]
+        return txt
+
+    return resp.model_copy(update={"timeline": _fix(resp.timeline)})
 
 
 def _passthrough_response(payload: TranslateRequestPayload, notice: str) -> TranslateResponsePayload:
@@ -149,18 +176,21 @@ async def translate_brief_content(
             txt = (resp.text or "").strip()
             parsed = TranslatedContentOutput.model_validate_json(txt)
             if len(parsed.requirements) == len(payload.requirements) and len(parsed.questions) == len(payload.questions):
-                return TranslateResponsePayload(
-                    targetLanguage=payload.targetLanguage,
-                    provider="gemini",
-                    modelUsed=gemini_model,
-                    isFallback=False,
-                    notice=f"Translated to {_LANG_NAMES[payload.targetLanguage]}. Canonical requirement IDs, evidence quotes, weights, and scores remain unchanged.",
-                    projectTitle=parsed.projectTitle,
-                    overview=parsed.overview,
-                    timeline=parsed.timeline,
-                    requirements=parsed.requirements,
-                    questions=parsed.questions,
-                    excludedItems=parsed.excludedItems,
+                return _enforce_localized_uncertainty(
+                    TranslateResponsePayload(
+                        targetLanguage=payload.targetLanguage,
+                        provider="gemini",
+                        modelUsed=gemini_model,
+                        isFallback=False,
+                        notice=f"Translated to {_LANG_NAMES[payload.targetLanguage]}. Canonical requirement IDs, evidence quotes, weights, and scores remain unchanged.",
+                        projectTitle=parsed.projectTitle,
+                        overview=parsed.overview,
+                        timeline=parsed.timeline,
+                        requirements=parsed.requirements,
+                        questions=parsed.questions,
+                        excludedItems=parsed.excludedItems,
+                    ),
+                    payload.targetLanguage,
                 )
         except Exception:
             pass
@@ -195,18 +225,21 @@ async def translate_brief_content(
             content = (comp.choices[0].message.content or "").strip()
             parsed = TranslatedContentOutput.model_validate_json(content)
             if len(parsed.requirements) == len(payload.requirements) and len(parsed.questions) == len(payload.questions):
-                return TranslateResponsePayload(
-                    targetLanguage=payload.targetLanguage,
-                    provider="groq",
-                    modelUsed=settings.groq_model,
-                    isFallback=False,
-                    notice=f"Translated to {_LANG_NAMES[payload.targetLanguage]} via secondary provider. Canonical data unchanged.",
-                    projectTitle=parsed.projectTitle,
-                    overview=parsed.overview,
-                    timeline=parsed.timeline,
-                    requirements=parsed.requirements,
-                    questions=parsed.questions,
-                    excludedItems=parsed.excludedItems,
+                return _enforce_localized_uncertainty(
+                    TranslateResponsePayload(
+                        targetLanguage=payload.targetLanguage,
+                        provider="groq",
+                        modelUsed=settings.groq_model,
+                        isFallback=False,
+                        notice=f"Translated to {_LANG_NAMES[payload.targetLanguage]} via secondary provider. Canonical data unchanged.",
+                        projectTitle=parsed.projectTitle,
+                        overview=parsed.overview,
+                        timeline=parsed.timeline,
+                        requirements=parsed.requirements,
+                        questions=parsed.questions,
+                        excludedItems=parsed.excludedItems,
+                    ),
+                    payload.targetLanguage,
                 )
         except Exception:
             pass

@@ -10,10 +10,12 @@ Separate **task capabilities** so audio transcription never gets forced through 
 
 ```
 FastAPI Routes (/api/v1/*)
-  ├── POST /api/v1/analyze       ──► ProviderManager (Gemini → Groq → Deterministic Rules)
-  ├── POST /api/v1/translate     ──► translation_service (Gemini Translation/Primary → Groq → Original)
-  ├── POST /api/v1/transcribe    ──► TaskGateway.stt (Groq Whisper whisper-large-v3-turbo, EN only)
-  ├── POST /api/v1/voicetrace/align ──► Deterministic Audio Evidence Alignment Engine (0 AI calls)
+  ├── POST /api/v1/analyze             ──► requirement_extraction (Gemini → Groq → Deterministic Rules)
+  │                                        + semantic_evidence_verification (Layers A/C/D/E batched)
+  ├── POST /api/v1/translate           ──► content_translation (Gemini → Groq → Localized Passthrough)
+  ├── POST /api/v1/transcribe          ──► speech_to_text (dedicated GROQ_STT_API_KEY, Whisper, EN only)
+  ├── POST /api/v1/voicetrace/align    ──► Deterministic Audio Evidence Alignment Engine (0 AI calls)
+  ├── (Phase D gated) recommendations  ──► requirement_recommendation (dedicated GROQ_RECOMMENDATION_API_KEY)
   └── POST /api/v1/resolve/recalculate ──► Deterministic BriefReady Resolve Engine (0 AI calls)
 ```
 

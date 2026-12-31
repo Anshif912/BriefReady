@@ -28,6 +28,11 @@ from app.schemas.contract import (
 )
 from app.schemas.voicetrace import VoiceSourceMetadata
 from app.utils.evidence import locate_and_verify_quote, py_index_to_utf16_offset
+from app.utils.multilingual_verify import (
+    check_multilingual_consistency,
+    is_cross_script_pair,
+    run_batched_semantic_verification,
+)
 from app.utils.security import (
     detect_injection_signals,
     sanitize_client_text_for_checks,
@@ -97,6 +102,7 @@ class AnalysisService:
         evidence_counter = 1
         evidence_rejected = 0
         evidence_downgraded = 0
+        cross_script_candidates: List[Tuple[int, str, str, str, str, str]] = []
 
         for idx, raw_req in enumerate(extracted.requirements, start=1):
             stable_id = f"R-{idx:02d}"
@@ -165,11 +171,45 @@ class AnalysisService:
                     evidence_counter += 1
 
                     if verified.support_check == "weak_lexical_match" and status == "confirmed":
-                        status = "unclear"
-                        evidence_downgraded += 1
-                        explanation_parts.append(
-                            "Downgraded from Confirmed because the matched quotation shows limited keyword overlap with this requirement; please verify manually."
-                        )
+                        if is_cross_script_pair(verified.quote, f"{title} {description}"):
+                            layer_c = check_multilingual_consistency(verified.quote, title, description)
+                            if layer_c.outcome == "negation_conflict":
+                                status = "unclear"
+                                evidence_downgraded += 1
+                                evidence_list[-1] = evidence_list[-1].model_copy(
+                                    update={
+                                        "supportCheck": "contradicted",
+                                        "verificationMethod": "layer_c_negation_guard",
+                                        "verificationStatus": "contradicted",
+                                        "verificationReason": layer_c.reason,
+                                        "note": layer_c.reason,
+                                    }
+                                )
+                                explanation_parts.append(layer_c.reason)
+                            else:
+                                # Defer conservative decision until batched Layer D check runs below
+                                cross_script_candidates.append(
+                                    (
+                                        len(grounded_requirements),
+                                        stable_id,
+                                        verified.quote,
+                                        title,
+                                        description,
+                                        layer_c.outcome,
+                                    )
+                                )
+                                evidence_list[-1] = evidence_list[-1].model_copy(
+                                    update={
+                                        "verificationMethod": "layer_cd_pending",
+                                        "verificationReason": layer_c.reason,
+                                    }
+                                )
+                        else:
+                            status = "unclear"
+                            evidence_downgraded += 1
+                            explanation_parts.append(
+                                "Downgraded from Confirmed because the matched quotation shows limited keyword overlap with this requirement; please verify manually."
+                            )
                     elif verified.support_check == "ambiguous_repeat" and status == "confirmed":
                         status = "unclear"
                         evidence_downgraded += 1
@@ -241,6 +281,71 @@ class AnalysisService:
                     isAuthoritative=False,
                 )
             )
+
+        # 3a. Layer D+E batched cross-script semantic verification (single bounded call max!)
+        if cross_script_candidates and provider != "deterministic_rules":
+            batch_input = [
+                {"id": sid, "quote": q, "title": t, "description": d}
+                for _, sid, q, t, d, _ in cross_script_candidates
+            ]
+            verdicts = await run_batched_semantic_verification(batch_input, self._settings)
+            for req_idx, sid, _q, _t, _d, layer_c_out in cross_script_candidates:
+                req_obj = grounded_requirements[req_idx]
+                ev_obj = req_obj.evidence[0]
+                v_outcome, v_reason = verdicts.get(
+                    sid,
+                    ("verification_unavailable", "Verifier omitted item; human review required."),
+                )
+                if v_outcome == "supported":
+                    # Layer E: promote ONLY when Layer D returned supported AND Layer C had zero negation conflict
+                    new_ev = ev_obj.model_copy(
+                        update={
+                            "supportCheck": "supported",
+                            "verificationMethod": f"layer_d_batched+{layer_c_out}",
+                            "verificationStatus": "supported",
+                            "verificationReason": v_reason,
+                            "note": f"Cross-script verified: {v_reason}",
+                        }
+                    )
+                    grounded_requirements[req_idx] = req_obj.model_copy(
+                        update={"evidence": [new_ev]}
+                    )
+                elif v_outcome == "contradicted":
+                    evidence_downgraded += 1
+                    new_ev = ev_obj.model_copy(
+                        update={
+                            "supportCheck": "contradicted",
+                            "verificationMethod": "layer_d_batched",
+                            "verificationStatus": "contradicted",
+                            "verificationReason": v_reason,
+                            "note": f"Cross-script contradiction: {v_reason}",
+                        }
+                    )
+                    grounded_requirements[req_idx] = req_obj.model_copy(
+                        update={
+                            "status": "unclear",
+                            "evidence": [new_ev],
+                            "explanation": f"Downgraded from Confirmed due to cross-script contradiction: {v_reason}".strip(),
+                        }
+                    )
+                else:
+                    evidence_downgraded += 1
+                    new_ev = ev_obj.model_copy(
+                        update={
+                            "supportCheck": "weak_lexical_match",
+                            "verificationMethod": "layer_d_batched",
+                            "verificationStatus": v_outcome,
+                            "verificationReason": v_reason,
+                            "note": v_reason,
+                        }
+                    )
+                    grounded_requirements[req_idx] = req_obj.model_copy(
+                        update={
+                            "status": "unclear",
+                            "evidence": [new_ev],
+                            "explanation": f"Downgraded from Confirmed pending cross-script human review ({v_reason}).".strip(),
+                        }
+                    )
 
         # 3b. Provider-independent ambiguity & conditional-config validation (shared across Gemini, Groq & rules)
         grounded_requirements, seed_questions = apply_provider_independent_validation(

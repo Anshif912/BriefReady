@@ -47,7 +47,11 @@ export interface Evidence {
   ambiguityTerms: string[]
   note?: string | null
   offsetVerified?: boolean
-  supportCheck?: 'supported' | 'weak_lexical_match' | 'ambiguous_repeat'
+  supportCheck?: 'supported' | 'weak_lexical_match' | 'ambiguous_repeat' | 'contradicted'
+  verificationMethod?: string | null
+  verificationStatus?: 'supported' | 'contradicted' | 'insufficient_evidence' | 'verification_unavailable' | null
+  verificationReason?: string | null
+  sourceLanguage?: string | null
 }
 
 export type DependencyProvenance = 'explicit_client' | 'domain_rule' | 'inferred_candidate'

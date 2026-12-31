@@ -5,9 +5,11 @@ back to genuine timestamped segments of the original machine-generated transcrip
 
 Algorithm & Complexity:
 1. Original segments are validated and sorted by UTF-16 start offset `S_i = [u_i, v_i)`.
-2. For unchanged transcripts, binary search (`bisect_right` on `u_i` / `v_i`) finds the
-   first candidate segment overlapping `E = [a, b)`, then scans intersecting segments
-   where `max(a, u_i) < min(b, v_i)`. Time complexity: `O(E log S + K)`.
+2. For unchanged transcripts, binary search (`bisect_right` on `u_i`) finds the
+   rightmost candidate segment starting before `b`, then scans backwards with prefix-max
+   pruning checking `max(a, u_i) < min(b, v_i)`.
+   Exact complexity: `O(E (log S + K))` for non-overlapping ordered segments;
+   `O(E · S)` worst-case when intervals overlap arbitrarily.
 3. For reviewer-edited transcripts, `difflib.SequenceMatcher(autojunk=False)` maps ONLY
    exact `equal` blocks between original and reviewed Python indices (converted to UTF-16
    offsets). If an evidence span intersects ANY insert/delete/replace region — or maps
@@ -292,6 +294,24 @@ def align_evidence_to_audio(
     evidence_items: List[AlignmentEvidenceItem],
 ) -> AudioAlignmentResponse:
     """Align validated requirement evidence quotes conservatively to original audio segments."""
+    if audio_duration_seconds is not None and (
+        not math.isfinite(audio_duration_seconds) or audio_duration_seconds < 0
+    ):
+        raise ValueError("audioDurationSeconds must be a finite non-negative number.")
+
+    seen_seg_ids: set[str] = set()
+    for seg in segments:
+        if seg.id in seen_seg_ids:
+            raise ValueError(f"Duplicate segment id: {seg.id}")
+        seen_seg_ids.add(seg.id)
+
+    seen_ev_keys: set[tuple[str, str]] = set()
+    for item in evidence_items:
+        key = (item.requirementId, item.evidenceId)
+        if key in seen_ev_keys:
+            raise ValueError(f"Duplicate evidence pair: {item.requirementId}/{item.evidenceId}")
+        seen_ev_keys.add(key)
+
     valid_segments, _ = _filter_valid_segments(
         segments, original_transcript, audio_duration_seconds
     )

@@ -334,14 +334,22 @@ async def align_voicetrace_evidence(payload: AudioAlignmentRequest, request: Req
             recoverable=True,
         )
 
-    res = align_evidence_to_audio(
-        original_transcript=payload.originalTranscript,
-        reviewed_transcript=payload.reviewedTranscript,
-        transcript_revision_id=payload.transcriptRevisionId,
-        segments=payload.segments,
-        audio_duration_seconds=payload.audioDurationSeconds,
-        timestamp_granularity=payload.timestampGranularity,
-        audio_deleted=payload.audioDeleted,
-        evidence_items=payload.evidenceItems,
-    )
+    try:
+        res = align_evidence_to_audio(
+            original_transcript=payload.originalTranscript,
+            reviewed_transcript=payload.reviewedTranscript,
+            transcript_revision_id=payload.transcriptRevisionId,
+            segments=payload.segments,
+            audio_duration_seconds=payload.audioDurationSeconds,
+            timestamp_granularity=payload.timestampGranularity,
+            audio_deleted=payload.audioDeleted,
+            evidence_items=payload.evidenceItems,
+        )
+    except ValueError as exc:
+        return _error_response(
+            status_code=400,
+            code="INVALID_ALIGNMENT_PAYLOAD",
+            message=str(exc),
+            recoverable=True,
+        )
     return res.model_dump()

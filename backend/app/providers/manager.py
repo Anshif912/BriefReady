@@ -46,9 +46,9 @@ class ProviderCooldownTracker:
 
     def __init__(self, cooldown_seconds: float) -> None:
         self._cooldown_seconds = cooldown_seconds
-        self._until: Dict[AIProvider, float] = {}
+        self._until: Dict[str, float] = {}
 
-    def is_cooling_down(self, provider: AIProvider) -> bool:
+    def is_cooling_down(self, provider: str) -> bool:
         deadline = self._until.get(provider)
         if deadline is None:
             return False
@@ -57,13 +57,13 @@ class ProviderCooldownTracker:
             return False
         return True
 
-    def remaining_seconds(self, provider: AIProvider) -> float:
+    def remaining_seconds(self, provider: str) -> float:
         deadline = self._until.get(provider)
         if deadline is None:
             return 0.0
         return max(0.0, deadline - time.monotonic())
 
-    def trip(self, provider: AIProvider) -> None:
+    def trip(self, provider: str) -> None:
         self._until[provider] = time.monotonic() + self._cooldown_seconds
 
     def clear(self) -> None:

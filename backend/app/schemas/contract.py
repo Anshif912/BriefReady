@@ -78,7 +78,11 @@ class Evidence(BaseModel):
     ambiguityTerms: List[str] = Field(default_factory=list)
     note: Optional[str] = None
     offsetVerified: bool = True
-    supportCheck: Literal["supported", "weak_lexical_match", "ambiguous_repeat"] = "supported"
+    supportCheck: Literal["supported", "weak_lexical_match", "ambiguous_repeat", "contradicted"] = "supported"
+    verificationMethod: Optional[str] = None
+    verificationStatus: Optional[Literal["supported", "contradicted", "insufficient_evidence", "verification_unavailable"]] = None
+    verificationReason: Optional[str] = None
+    sourceLanguage: Optional[str] = None
 
     @model_validator(mode="after")
     def validate_span_order(self) -> "Evidence":

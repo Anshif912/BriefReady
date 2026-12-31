@@ -46,7 +46,8 @@ INPUT: original_tx, reviewed_tx, segments[], audio_duration, granularity, audio_
 
 ## 3. Complexity & Guarantees
 
-- **Interval lookup:** `O(E log S + K)` where `E` = evidence items, `S` = sorted segments, `K` = intersecting segments (using `bisect_right` + prefix-max pruning).
+- **Interval lookup:** `O(E (log S + K))` for non-overlapping ordered segments (`E` = evidence items, `S` = sorted segments, `K` = intersecting segments) using `bisect_right` + prefix-max pruning; **`O(E · S)` worst-case** when arbitrary intervals overlap.
+- **Stateless trust boundary:** `POST /api/v1/voicetrace/align` rejects duplicate `segment.id`, duplicate `(requirementId, evidenceId)`, and non-finite/negative `audioDurationSeconds` (`HTTP 400`), but client-carried timestamps/transcripts are **not** cryptographically authenticated.
 - **Revision diff:** `O(L_orig + L_rev)` typical via `difflib.SequenceMatcher(autojunk=False)` on capped transcripts (`≤ 50,000` chars).
 - **Strict non-fabrication guarantees:**
   - Never synthesizes word timestamps from segment durations.

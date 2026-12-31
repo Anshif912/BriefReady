@@ -33,21 +33,35 @@ class Settings(BaseSettings):
     groq_api_key: SecretStr = Field(default=SecretStr(""))
     groq_model: str = "openai/gpt-oss-20b"
 
-    # Optional Task-Specific AI Gateway Credentials (Stage 6C — never rotate accounts)
+    # Optional Task-Specific AI Gateway Credentials (never rotate accounts to bypass quotas)
     gemini_translation_api_key: SecretStr = Field(default=SecretStr(""))
     gemini_translation_model: str = ""
-    # VoiceTrace English Speech-to-Text (Stage 6D.1 — inherits GROQ_API_KEY if GROQ_STT_API_KEY unset)
+    gemini_verification_api_key: SecretStr = Field(default=SecretStr(""))
+    gemini_verification_model: str = ""
+
+    # VoiceTrace English Speech-to-Text (Stage 6D.1 / 6D.1B)
     voicetrace_enabled: bool = True
     groq_stt_api_key: SecretStr = Field(default=SecretStr(""))
     groq_stt_model: str = "whisper-large-v3-turbo"
+    stt_allow_key_inheritance: bool = True
     stt_language: str = "en"
     stt_max_audio_duration_seconds: float = Field(default=120.0, ge=5.0, le=600.0)
     stt_max_upload_bytes: int = Field(default=10_485_760, ge=65_536, le=26_214_400)
     stt_request_timeout_seconds: float = Field(default=30.0, ge=5.0, le=120.0)
     stt_max_retries: int = Field(default=1, ge=0, le=2)
     stt_max_concurrent_requests: int = Field(default=2, ge=1, le=8)
+
+    # BriefReady Recommend configuration (used in Phase D once gate opens)
+    recommend_enabled: bool = True
     groq_recommendation_api_key: SecretStr = Field(default=SecretStr(""))
-    groq_recommendation_model: str = ""
+    groq_recommendation_model: str = "openai/gpt-oss-20b"
+    recommend_allow_key_inheritance: bool = True
+    recommend_max_candidates: int = Field(default=10, ge=1, le=20)
+    recommend_max_results: int = Field(default=6, ge=1, le=12)
+    recommend_request_timeout_seconds: float = Field(default=25.0, ge=5.0, le=90.0)
+    recommend_total_timeout_seconds: float = Field(default=40.0, ge=5.0, le=120.0)
+    recommend_max_retries: int = Field(default=1, ge=0, le=2)
+    recommend_max_concurrent_requests: int = Field(default=2, ge=1, le=8)
 
     # Reliability, timeouts, retries & quota management
     ai_request_timeout_seconds: float = Field(default=18.0, ge=1.0, le=120.0)
@@ -88,17 +102,64 @@ class Settings(BaseSettings):
         return self.gemini_translation_api_key.get_secret_value().strip()
 
     @property
+    def gemini_verification_key_value(self) -> str:
+        return self.gemini_verification_api_key.get_secret_value().strip()
+
+    @property
+    def groq_stt_dedicated_key_value(self) -> str:
+        return self.groq_stt_api_key.get_secret_value().strip()
+
+    @property
     def groq_stt_key_value(self) -> str:
-        """Task-specific STT key, explicitly inheriting GROQ_API_KEY when unset."""
-        return self.groq_stt_api_key.get_secret_value().strip() or self.groq_key_value
+        """Prefer dedicated GROQ_STT_API_KEY; inherit GROQ_API_KEY only when allowed."""
+        dedicated = self.groq_stt_dedicated_key_value
+        if dedicated:
+            return dedicated
+        return self.groq_key_value if self.stt_allow_key_inheritance else ""
+
+    @property
+    def groq_stt_credential_source(self) -> str:
+        if self.groq_stt_dedicated_key_value:
+            return "dedicated_task_credential"
+        if self.stt_allow_key_inheritance and self.groq_key_value:
+            return "inherited_provider_credential"
+        return "unavailable"
+
+    @property
+    def groq_recommendation_dedicated_key_value(self) -> str:
+        return self.groq_recommendation_api_key.get_secret_value().strip()
+
+    @property
+    def groq_recommendation_key_value(self) -> str:
+        """Prefer dedicated GROQ_RECOMMENDATION_API_KEY; inherit GROQ_API_KEY only when allowed."""
+        dedicated = self.groq_recommendation_dedicated_key_value
+        if dedicated:
+            return dedicated
+        return self.groq_key_value if self.recommend_allow_key_inheritance else ""
+
+    @property
+    def groq_recommendation_credential_source(self) -> str:
+        if self.groq_recommendation_dedicated_key_value:
+            return "dedicated_task_credential"
+        if self.recommend_allow_key_inheritance and self.groq_key_value:
+            return "inherited_provider_credential"
+        return "unavailable"
 
     @property
     def effective_groq_stt_model(self) -> str:
         return self.groq_stt_model.strip() or "whisper-large-v3-turbo"
 
     @property
+    def effective_groq_recommendation_model(self) -> str:
+        return self.groq_recommendation_model.strip() or self.groq_model
+
+    @property
     def has_stt_key(self) -> bool:
         return bool(self.groq_stt_key_value)
+
+    @property
+    def has_recommendation_key(self) -> bool:
+        return bool(self.groq_recommendation_key_value)
 
     @property
     def has_gemini_key(self) -> bool:
@@ -116,8 +177,9 @@ class Settings(BaseSettings):
                 self.gemini_key_value,
                 self.groq_key_value,
                 self.gemini_translation_key_value,
-                self.groq_stt_api_key.get_secret_value().strip(),
-                self.groq_recommendation_api_key.get_secret_value().strip(),
+                self.gemini_verification_key_value,
+                self.groq_stt_dedicated_key_value,
+                self.groq_recommendation_dedicated_key_value,
             )
             if val
         ]

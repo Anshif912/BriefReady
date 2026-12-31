@@ -171,6 +171,14 @@ export function BriefPage() {
         .map((id) => reqTranslationMap.get(id))
         .find(Boolean)
       if (!tr) return item
+      if (!item.isConfirmed && !item.isClarified) {
+        // Keep localized uncertainty prefix deterministically so translation never implies commitment
+        return {
+          ...item,
+          label: tr.title,
+          detail: `${t.brief.toBeConfirmed} (${tr.description})`,
+        }
+      }
       return {
         ...item,
         label: tr.title,
