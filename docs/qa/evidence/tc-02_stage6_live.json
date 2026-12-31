@@ -1,0 +1,1460 @@
+{
+  "schemaVersion": "1.2.0-stage4",
+  "analysisId": "analysis-d3f46e1ac307",
+  "mode": "ai_assisted",
+  "provider": "gemini",
+  "degradedReason": null,
+  "generatedAt": "2026-12-31T11:26:08.359812Z",
+  "warnings": [
+    "Successfully extracted 14 requirements across multiple categories.",
+    "Highlighted ambiguities regarding integration feasibility, privacy standards, and cancellation windows.",
+    "Identified missing commercial budget information."
+  ],
+  "projectRequest": {
+    "id": "req-aa16fa139d",
+    "projectName": "Regional Hospital Booking Platform",
+    "projectDomain": "general_software",
+    "rawText": "We need a web-based appointment booking platform for a hospital with five departments and 25 doctors. Patients should be able to book appointments without creating an account using their phone number. Doctors need a dashboard to manage availability. Receptionists should be able to book appointments on behalf of patients. Patients must receive SMS reminders 24 hours before appointments. We might also need WhatsApp reminders if the budget allows. Emergency patients should not use the booking system. The hospital already has a patient management system, but we don't know whether integration is possible. The system must be secure and comply with applicable privacy requirements. Appointment cancellations should be allowed, but the cancellation window is undecided. We want online consultation eventually, but it is not part of the current project. The hospital IT team will manage hosting after handover. We need a working pilot in eight weeks.",
+    "characterCount": 949,
+    "submittedAt": "2026-12-31T11:26:08.359812Z",
+    "isSample": false
+  },
+  "requirements": [
+    {
+      "id": "R-14",
+      "title": "Budget allocation details",
+      "category": "commercial",
+      "status": "missing",
+      "description": "Financial budget range and payment terms are not specified.",
+      "evidence": [],
+      "clarificationAnswer": null,
+      "explanation": "No budget or financial terms were mentioned in the request.",
+      "ambiguityFlags": [],
+      "relatedQuestionId": "Q-R-14",
+      "origin": "ai_gap",
+      "excludedFromScore": false,
+      "importanceWeight": 5,
+      "weightReason": "Critical project decision (payment) with broad architectural or scope impact.",
+      "priorityRank": 1,
+      "priorityTier": "high",
+      "rrpaScorePlaceholder": 63.1,
+      "rrpa": {
+        "formulaId": "proposal_rrpa_v1",
+        "rawScore": 0.63125,
+        "score100": 63.1,
+        "tier": "high",
+        "criticality": 1.0,
+        "dependencyImpact": 0.0,
+        "reworkRisk": 0.925,
+        "uncertaintyFactor": 1.0,
+        "timeSensitivity": 0.5,
+        "deadlineState": "unknown",
+        "weightedCriticality": 0.4,
+        "weightedDependency": 0.0,
+        "weightedRework": 0.2312,
+        "explanation": "P = 0.4(1.00) + 0.35(0.00) + 0.25(0.92) = 0.631 (63.1/100). Weight 5/5, 0 unique downstream item(s), missing status. No deadline information supplied; neutral default T = 0.5 applied (no urgency fabricated)."
+      },
+      "isCriticalBlocker": false,
+      "directDownstreamCount": 0,
+      "transitiveDownstreamCount": 0,
+      "blockedByIds": [],
+      "missingRuleSource": "No budget or financial terms were mentioned in the request."
+    },
+    {
+      "id": "R-12",
+      "title": "Appointment cancellation policy",
+      "category": "operations",
+      "status": "unclear",
+      "description": "Appointment cancellations should be allowed, but the cancellation window is undecided.",
+      "evidence": [
+        {
+          "id": "EV-10",
+          "quote": "Appointment cancellations should be allowed, but the cancellation window is undecided.",
+          "startOffset": 683,
+          "endOffset": 769,
+          "ambiguityTerms": [
+            "cancellation window is undecided"
+          ],
+          "note": null,
+          "offsetVerified": true,
+          "supportCheck": "supported"
+        }
+      ],
+      "clarificationAnswer": null,
+      "explanation": "Missing the exact timeframe constraint for when patients can cancel appointments.",
+      "ambiguityFlags": [
+        "cancellation window is undecided"
+      ],
+      "relatedQuestionId": "Q-R-12",
+      "origin": "source",
+      "excludedFromScore": false,
+      "importanceWeight": 5,
+      "weightReason": "Critical project decision (fulfilment) with broad architectural or scope impact.",
+      "priorityRank": 2,
+      "priorityTier": "high",
+      "rrpaScorePlaceholder": 55.6,
+      "rrpa": {
+        "formulaId": "proposal_rrpa_v1",
+        "rawScore": 0.55625,
+        "score100": 55.6,
+        "tier": "high",
+        "criticality": 1.0,
+        "dependencyImpact": 0.0,
+        "reworkRisk": 0.625,
+        "uncertaintyFactor": 0.5,
+        "timeSensitivity": 0.5,
+        "deadlineState": "unknown",
+        "weightedCriticality": 0.4,
+        "weightedDependency": 0.0,
+        "weightedRework": 0.1562,
+        "explanation": "P = 0.4(1.00) + 0.35(0.00) + 0.25(0.62) = 0.556 (55.6/100). Weight 5/5, 0 unique downstream item(s), unclear status. No deadline information supplied; neutral default T = 0.5 applied (no urgency fabricated)."
+      },
+      "isCriticalBlocker": false,
+      "directDownstreamCount": 0,
+      "transitiveDownstreamCount": 0,
+      "blockedByIds": [],
+      "missingRuleSource": null
+    },
+    {
+      "id": "R-10",
+      "title": "Patient management system integration",
+      "category": "technical",
+      "status": "unclear",
+      "description": "Integration with the existing patient management system is currently unknown.",
+      "evidence": [
+        {
+          "id": "EV-08",
+          "quote": "The hospital already has a patient management system, but we don't know whether integration is possible.",
+          "startOffset": 503,
+          "endOffset": 607,
+          "ambiguityTerms": [
+            "don't know whether integration is possible"
+          ],
+          "note": null,
+          "offsetVerified": true,
+          "supportCheck": "supported"
+        }
+      ],
+      "clarificationAnswer": null,
+      "explanation": "Technical feasibility and API access have not been verified.",
+      "ambiguityFlags": [
+        "don't know whether integration is possible"
+      ],
+      "relatedQuestionId": "Q-R-10",
+      "origin": "source",
+      "excludedFromScore": false,
+      "importanceWeight": 4,
+      "weightReason": "Technical decisions shape architecture, storage, and integrations.",
+      "priorityRank": 3,
+      "priorityTier": "high",
+      "rrpaScorePlaceholder": 50.5,
+      "rrpa": {
+        "formulaId": "proposal_rrpa_v1",
+        "rawScore": 0.505417,
+        "score100": 50.5,
+        "tier": "high",
+        "criticality": 0.8,
+        "dependencyImpact": 0.0833,
+        "reworkRisk": 0.625,
+        "uncertaintyFactor": 0.5,
+        "timeSensitivity": 0.5,
+        "deadlineState": "unknown",
+        "weightedCriticality": 0.32,
+        "weightedDependency": 0.0292,
+        "weightedRework": 0.1562,
+        "explanation": "P = 0.4(0.80) + 0.35(0.08) + 0.25(0.62) = 0.505 (50.5/100). Weight 4/5, 1 unique downstream item(s), unclear status. No deadline information supplied; neutral default T = 0.5 applied (no urgency fabricated)."
+      },
+      "isCriticalBlocker": false,
+      "directDownstreamCount": 1,
+      "transitiveDownstreamCount": 1,
+      "blockedByIds": [],
+      "missingRuleSource": null
+    },
+    {
+      "id": "R-11",
+      "title": "Security and privacy compliance",
+      "category": "constraint",
+      "status": "unclear",
+      "description": "The system must be secure and comply with applicable privacy requirements.",
+      "evidence": [
+        {
+          "id": "EV-09",
+          "quote": "The system must be secure and comply with applicable privacy requirements.",
+          "startOffset": 608,
+          "endOffset": 682,
+          "ambiguityTerms": [
+            "secure",
+            "applicable privacy requirements"
+          ],
+          "note": null,
+          "offsetVerified": true,
+          "supportCheck": "supported"
+        }
+      ],
+      "clarificationAnswer": null,
+      "explanation": "Does not specify exact regulatory frameworks (e.g., HIPAA, GDPR) or security standards.",
+      "ambiguityFlags": [
+        "secure",
+        "applicable privacy requirements"
+      ],
+      "relatedQuestionId": "Q-R-11",
+      "origin": "source",
+      "excludedFromScore": false,
+      "importanceWeight": 4,
+      "weightReason": "Compliance or safety constraint requiring upfront data fields.",
+      "priorityRank": 4,
+      "priorityTier": "high",
+      "rrpaScorePlaceholder": 50.2,
+      "rrpa": {
+        "formulaId": "proposal_rrpa_v1",
+        "rawScore": 0.502292,
+        "score100": 50.2,
+        "tier": "high",
+        "criticality": 0.8,
+        "dependencyImpact": 0.0833,
+        "reworkRisk": 0.6125,
+        "uncertaintyFactor": 0.5,
+        "timeSensitivity": 0.5,
+        "deadlineState": "unknown",
+        "weightedCriticality": 0.32,
+        "weightedDependency": 0.0292,
+        "weightedRework": 0.1531,
+        "explanation": "P = 0.4(0.80) + 0.35(0.08) + 0.25(0.61) = 0.502 (50.2/100). Weight 4/5, 1 unique downstream item(s), unclear status. No deadline information supplied; neutral default T = 0.5 applied (no urgency fabricated)."
+      },
+      "isCriticalBlocker": false,
+      "directDownstreamCount": 1,
+      "transitiveDownstreamCount": 1,
+      "blockedByIds": [],
+      "missingRuleSource": null
+    },
+    {
+      "id": "R-13",
+      "title": "Working pilot timeline",
+      "category": "timeline",
+      "status": "unclear",
+      "description": "We need a working pilot in eight weeks.",
+      "evidence": [
+        {
+          "id": "EV-13",
+          "quote": "We need a working pilot in eight weeks.",
+          "startOffset": 910,
+          "endOffset": 949,
+          "ambiguityTerms": [
+            "eight weeks"
+          ],
+          "note": null,
+          "offsetVerified": true,
+          "supportCheck": "supported"
+        }
+      ],
+      "clarificationAnswer": null,
+      "explanation": "Relative duration without a specific starting calendar date.",
+      "ambiguityFlags": [
+        "eight weeks"
+      ],
+      "relatedQuestionId": "Q-R-13",
+      "origin": "source",
+      "excludedFromScore": false,
+      "importanceWeight": 4,
+      "weightReason": "Schedule bounds MVP scope, phasing, and sprint capacity.",
+      "priorityRank": 5,
+      "priorityTier": "medium",
+      "rrpaScorePlaceholder": 47.0,
+      "rrpa": {
+        "formulaId": "proposal_rrpa_v1",
+        "rawScore": 0.47,
+        "score100": 47.0,
+        "tier": "medium",
+        "criticality": 0.8,
+        "dependencyImpact": 0.0,
+        "reworkRisk": 0.6,
+        "uncertaintyFactor": 0.5,
+        "timeSensitivity": 0.5,
+        "deadlineState": "unknown",
+        "weightedCriticality": 0.32,
+        "weightedDependency": 0.0,
+        "weightedRework": 0.15,
+        "explanation": "P = 0.4(0.80) + 0.35(0.00) + 0.25(0.60) = 0.470 (47.0/100). Weight 4/5, 0 unique downstream item(s), unclear status. No deadline information supplied; neutral default T = 0.5 applied (no urgency fabricated)."
+      },
+      "isCriticalBlocker": false,
+      "directDownstreamCount": 0,
+      "transitiveDownstreamCount": 0,
+      "blockedByIds": [],
+      "missingRuleSource": null
+    },
+    {
+      "id": "R-09",
+      "title": "Optional WhatsApp reminders",
+      "category": "feature",
+      "status": "unclear",
+      "description": "WhatsApp reminders if the budget allows.",
+      "evidence": [
+        {
+          "id": "EV-06",
+          "quote": "We might also need WhatsApp reminders if the budget allows.",
+          "startOffset": 389,
+          "endOffset": 448,
+          "ambiguityTerms": [
+            "if the budget allows"
+          ],
+          "note": null,
+          "offsetVerified": true,
+          "supportCheck": "supported"
+        }
+      ],
+      "clarificationAnswer": null,
+      "explanation": "Conditional requirement dependent on undefined budget limits.",
+      "ambiguityFlags": [
+        "if the budget allows"
+      ],
+      "relatedQuestionId": "Q-R-09",
+      "origin": "source",
+      "excludedFromScore": false,
+      "importanceWeight": 3,
+      "weightReason": "Standard functional requirement affecting product capability.",
+      "priorityRank": 6,
+      "priorityTier": "medium",
+      "rrpaScorePlaceholder": 38.7,
+      "rrpa": {
+        "formulaId": "proposal_rrpa_v1",
+        "rawScore": 0.386875,
+        "score100": 38.7,
+        "tier": "medium",
+        "criticality": 0.6,
+        "dependencyImpact": 0.0,
+        "reworkRisk": 0.5875,
+        "uncertaintyFactor": 0.5,
+        "timeSensitivity": 0.5,
+        "deadlineState": "unknown",
+        "weightedCriticality": 0.24,
+        "weightedDependency": 0.0,
+        "weightedRework": 0.1469,
+        "explanation": "P = 0.4(0.60) + 0.35(0.00) + 0.25(0.59) = 0.387 (38.7/100). Weight 3/5, 0 unique downstream item(s), unclear status. No deadline information supplied; neutral default T = 0.5 applied (no urgency fabricated)."
+      },
+      "isCriticalBlocker": false,
+      "directDownstreamCount": 0,
+      "transitiveDownstreamCount": 0,
+      "blockedByIds": [],
+      "missingRuleSource": null
+    },
+    {
+      "id": "R-01",
+      "title": "Web-based appointment booking platform",
+      "category": "deliverable",
+      "status": "confirmed",
+      "description": "A web-based appointment booking platform for a hospital with five departments and 25 doctors.",
+      "evidence": [
+        {
+          "id": "EV-01",
+          "quote": "We need a web-based appointment booking platform for a hospital with five departments and 25 doctors.",
+          "startOffset": 0,
+          "endOffset": 101,
+          "ambiguityTerms": [],
+          "note": null,
+          "offsetVerified": true,
+          "supportCheck": "supported"
+        }
+      ],
+      "clarificationAnswer": null,
+      "explanation": "Grounded verbatim in the original client request.",
+      "ambiguityFlags": [],
+      "relatedQuestionId": null,
+      "origin": "source",
+      "excludedFromScore": false,
+      "importanceWeight": 4,
+      "weightReason": "Major user-facing deliverable defining core project scope.",
+      "priorityRank": 7,
+      "priorityTier": "low",
+      "rrpaScorePlaceholder": 0.0,
+      "rrpa": {
+        "formulaId": "proposal_rrpa_v1",
+        "rawScore": 0.0,
+        "score100": 0.0,
+        "tier": "low",
+        "criticality": 0.8,
+        "dependencyImpact": 0.0,
+        "reworkRisk": 0.0,
+        "uncertaintyFactor": 0.0,
+        "timeSensitivity": 0.5,
+        "deadlineState": "unknown",
+        "weightedCriticality": 0.32,
+        "weightedDependency": 0.0,
+        "weightedRework": 0.0,
+        "explanation": "Confirmed requirement (weight 4/5); no clarification priority needed (P = 0.000). Downstream items: 0."
+      },
+      "isCriticalBlocker": false,
+      "directDownstreamCount": 0,
+      "transitiveDownstreamCount": 0,
+      "blockedByIds": [
+        "R-10",
+        "R-11"
+      ],
+      "missingRuleSource": null
+    },
+    {
+      "id": "R-02",
+      "title": "Guest booking via phone number",
+      "category": "feature",
+      "status": "confirmed",
+      "description": "Patients should be able to book appointments without creating an account using their phone number.",
+      "evidence": [
+        {
+          "id": "EV-02",
+          "quote": "Patients should be able to book appointments without creating an account using their phone number.",
+          "startOffset": 102,
+          "endOffset": 200,
+          "ambiguityTerms": [],
+          "note": null,
+          "offsetVerified": true,
+          "supportCheck": "supported"
+        }
+      ],
+      "clarificationAnswer": null,
+      "explanation": "Grounded verbatim in the original client request.",
+      "ambiguityFlags": [],
+      "relatedQuestionId": null,
+      "origin": "source",
+      "excludedFromScore": false,
+      "importanceWeight": 3,
+      "weightReason": "Standard functional requirement affecting product capability.",
+      "priorityRank": 8,
+      "priorityTier": "low",
+      "rrpaScorePlaceholder": 0.0,
+      "rrpa": {
+        "formulaId": "proposal_rrpa_v1",
+        "rawScore": 0.0,
+        "score100": 0.0,
+        "tier": "low",
+        "criticality": 0.6,
+        "dependencyImpact": 0.0,
+        "reworkRisk": 0.0,
+        "uncertaintyFactor": 0.0,
+        "timeSensitivity": 0.5,
+        "deadlineState": "unknown",
+        "weightedCriticality": 0.24,
+        "weightedDependency": 0.0,
+        "weightedRework": 0.0,
+        "explanation": "Confirmed requirement (weight 3/5); no clarification priority needed (P = 0.000). Downstream items: 0."
+      },
+      "isCriticalBlocker": false,
+      "directDownstreamCount": 0,
+      "transitiveDownstreamCount": 0,
+      "blockedByIds": [],
+      "missingRuleSource": null
+    },
+    {
+      "id": "R-03",
+      "title": "Doctor availability management dashboard",
+      "category": "feature",
+      "status": "confirmed",
+      "description": "Doctors need a dashboard to manage availability.",
+      "evidence": [
+        {
+          "id": "EV-03",
+          "quote": "Doctors need a dashboard to manage availability.",
+          "startOffset": 201,
+          "endOffset": 249,
+          "ambiguityTerms": [],
+          "note": null,
+          "offsetVerified": true,
+          "supportCheck": "supported"
+        }
+      ],
+      "clarificationAnswer": null,
+      "explanation": "Grounded verbatim in the original client request.",
+      "ambiguityFlags": [],
+      "relatedQuestionId": null,
+      "origin": "source",
+      "excludedFromScore": false,
+      "importanceWeight": 3,
+      "weightReason": "Standard functional requirement affecting product capability.",
+      "priorityRank": 9,
+      "priorityTier": "low",
+      "rrpaScorePlaceholder": 0.0,
+      "rrpa": {
+        "formulaId": "proposal_rrpa_v1",
+        "rawScore": 0.0,
+        "score100": 0.0,
+        "tier": "low",
+        "criticality": 0.6,
+        "dependencyImpact": 0.0,
+        "reworkRisk": 0.0,
+        "uncertaintyFactor": 0.0,
+        "timeSensitivity": 0.5,
+        "deadlineState": "unknown",
+        "weightedCriticality": 0.24,
+        "weightedDependency": 0.0,
+        "weightedRework": 0.0,
+        "explanation": "Confirmed requirement (weight 3/5); no clarification priority needed (P = 0.000). Downstream items: 0."
+      },
+      "isCriticalBlocker": false,
+      "directDownstreamCount": 0,
+      "transitiveDownstreamCount": 0,
+      "blockedByIds": [],
+      "missingRuleSource": null
+    },
+    {
+      "id": "R-04",
+      "title": "Receptionist booking on behalf of patients",
+      "category": "feature",
+      "status": "confirmed",
+      "description": "Receptionists should be able to book appointments on behalf of patients.",
+      "evidence": [
+        {
+          "id": "EV-04",
+          "quote": "Receptionists should be able to book appointments on behalf of patients.",
+          "startOffset": 250,
+          "endOffset": 322,
+          "ambiguityTerms": [],
+          "note": null,
+          "offsetVerified": true,
+          "supportCheck": "supported"
+        }
+      ],
+      "clarificationAnswer": null,
+      "explanation": "Grounded verbatim in the original client request.",
+      "ambiguityFlags": [],
+      "relatedQuestionId": null,
+      "origin": "source",
+      "excludedFromScore": false,
+      "importanceWeight": 3,
+      "weightReason": "Standard functional requirement affecting product capability.",
+      "priorityRank": 10,
+      "priorityTier": "low",
+      "rrpaScorePlaceholder": 0.0,
+      "rrpa": {
+        "formulaId": "proposal_rrpa_v1",
+        "rawScore": 0.0,
+        "score100": 0.0,
+        "tier": "low",
+        "criticality": 0.6,
+        "dependencyImpact": 0.0,
+        "reworkRisk": 0.0,
+        "uncertaintyFactor": 0.0,
+        "timeSensitivity": 0.5,
+        "deadlineState": "unknown",
+        "weightedCriticality": 0.24,
+        "weightedDependency": 0.0,
+        "weightedRework": 0.0,
+        "explanation": "Confirmed requirement (weight 3/5); no clarification priority needed (P = 0.000). Downstream items: 0."
+      },
+      "isCriticalBlocker": false,
+      "directDownstreamCount": 0,
+      "transitiveDownstreamCount": 0,
+      "blockedByIds": [],
+      "missingRuleSource": null
+    },
+    {
+      "id": "R-05",
+      "title": "Automated SMS appointment reminders",
+      "category": "feature",
+      "status": "confirmed",
+      "description": "Patients must receive SMS reminders 24 hours before appointments.",
+      "evidence": [
+        {
+          "id": "EV-05",
+          "quote": "Patients must receive SMS reminders 24 hours before appointments.",
+          "startOffset": 323,
+          "endOffset": 388,
+          "ambiguityTerms": [],
+          "note": null,
+          "offsetVerified": true,
+          "supportCheck": "supported"
+        }
+      ],
+      "clarificationAnswer": null,
+      "explanation": "Grounded verbatim in the original client request.",
+      "ambiguityFlags": [],
+      "relatedQuestionId": null,
+      "origin": "source",
+      "excludedFromScore": false,
+      "importanceWeight": 3,
+      "weightReason": "Standard functional requirement affecting product capability.",
+      "priorityRank": 11,
+      "priorityTier": "low",
+      "rrpaScorePlaceholder": 0.0,
+      "rrpa": {
+        "formulaId": "proposal_rrpa_v1",
+        "rawScore": 0.0,
+        "score100": 0.0,
+        "tier": "low",
+        "criticality": 0.6,
+        "dependencyImpact": 0.0,
+        "reworkRisk": 0.0,
+        "uncertaintyFactor": 0.0,
+        "timeSensitivity": 0.5,
+        "deadlineState": "unknown",
+        "weightedCriticality": 0.24,
+        "weightedDependency": 0.0,
+        "weightedRework": 0.0,
+        "explanation": "Confirmed requirement (weight 3/5); no clarification priority needed (P = 0.000). Downstream items: 0."
+      },
+      "isCriticalBlocker": false,
+      "directDownstreamCount": 0,
+      "transitiveDownstreamCount": 0,
+      "blockedByIds": [],
+      "missingRuleSource": null
+    },
+    {
+      "id": "R-06",
+      "title": "Emergency patient exclusion rule",
+      "category": "constraint",
+      "status": "confirmed",
+      "description": "Emergency patients should not use the booking system.",
+      "evidence": [
+        {
+          "id": "EV-07",
+          "quote": "Emergency patients should not use the booking system.",
+          "startOffset": 449,
+          "endOffset": 502,
+          "ambiguityTerms": [],
+          "note": null,
+          "offsetVerified": true,
+          "supportCheck": "supported"
+        }
+      ],
+      "clarificationAnswer": null,
+      "explanation": "Grounded verbatim in the original client request.",
+      "ambiguityFlags": [],
+      "relatedQuestionId": null,
+      "origin": "source",
+      "excludedFromScore": false,
+      "importanceWeight": 3,
+      "weightReason": "Constraint affecting compliance, safety, or target operating limits.",
+      "priorityRank": 12,
+      "priorityTier": "low",
+      "rrpaScorePlaceholder": 0.0,
+      "rrpa": {
+        "formulaId": "proposal_rrpa_v1",
+        "rawScore": 0.0,
+        "score100": 0.0,
+        "tier": "low",
+        "criticality": 0.6,
+        "dependencyImpact": 0.0,
+        "reworkRisk": 0.0,
+        "uncertaintyFactor": 0.0,
+        "timeSensitivity": 0.5,
+        "deadlineState": "unknown",
+        "weightedCriticality": 0.24,
+        "weightedDependency": 0.0,
+        "weightedRework": 0.0,
+        "explanation": "Confirmed requirement (weight 3/5); no clarification priority needed (P = 0.000). Downstream items: 0."
+      },
+      "isCriticalBlocker": false,
+      "directDownstreamCount": 0,
+      "transitiveDownstreamCount": 0,
+      "blockedByIds": [],
+      "missingRuleSource": null
+    },
+    {
+      "id": "R-07",
+      "title": "Excluded feature: Online consultation",
+      "category": "feature",
+      "status": "confirmed",
+      "description": "Online consultation is explicitly excluded from the current project scope.",
+      "evidence": [
+        {
+          "id": "EV-11",
+          "quote": "We want online consultation eventually, but it is not part of the current project.",
+          "startOffset": 770,
+          "endOffset": 852,
+          "ambiguityTerms": [],
+          "note": null,
+          "offsetVerified": true,
+          "supportCheck": "supported"
+        }
+      ],
+      "clarificationAnswer": null,
+      "explanation": "Grounded verbatim in the original client request.",
+      "ambiguityFlags": [],
+      "relatedQuestionId": null,
+      "origin": "source",
+      "excludedFromScore": true,
+      "importanceWeight": 3,
+      "weightReason": "Excluded from readiness score as optional or future scope.",
+      "priorityRank": 13,
+      "priorityTier": "low",
+      "rrpaScorePlaceholder": null,
+      "rrpa": null,
+      "isCriticalBlocker": false,
+      "directDownstreamCount": 0,
+      "transitiveDownstreamCount": 0,
+      "blockedByIds": [],
+      "missingRuleSource": null
+    },
+    {
+      "id": "R-08",
+      "title": "Hosting management responsibility",
+      "category": "responsibility",
+      "status": "confirmed",
+      "description": "The hospital IT team will manage hosting after handover.",
+      "evidence": [
+        {
+          "id": "EV-12",
+          "quote": "The hospital IT team will manage hosting after handover.",
+          "startOffset": 853,
+          "endOffset": 909,
+          "ambiguityTerms": [],
+          "note": null,
+          "offsetVerified": true,
+          "supportCheck": "supported"
+        }
+      ],
+      "clarificationAnswer": null,
+      "explanation": "Grounded verbatim in the original client request.",
+      "ambiguityFlags": [],
+      "relatedQuestionId": null,
+      "origin": "source",
+      "excludedFromScore": false,
+      "importanceWeight": 3,
+      "weightReason": "Launch-week DNS access and billing ownership prevent handover delays.",
+      "priorityRank": 14,
+      "priorityTier": "low",
+      "rrpaScorePlaceholder": 0.0,
+      "rrpa": {
+        "formulaId": "proposal_rrpa_v1",
+        "rawScore": 0.0,
+        "score100": 0.0,
+        "tier": "low",
+        "criticality": 0.6,
+        "dependencyImpact": 0.0,
+        "reworkRisk": 0.0,
+        "uncertaintyFactor": 0.0,
+        "timeSensitivity": 0.5,
+        "deadlineState": "unknown",
+        "weightedCriticality": 0.24,
+        "weightedDependency": 0.0,
+        "weightedRework": 0.0,
+        "explanation": "Confirmed requirement (weight 3/5); no clarification priority needed (P = 0.000). Downstream items: 0."
+      },
+      "isCriticalBlocker": false,
+      "directDownstreamCount": 0,
+      "transitiveDownstreamCount": 0,
+      "blockedByIds": [],
+      "missingRuleSource": null
+    }
+  ],
+  "dependencies": [
+    {
+      "id": "DEP-01",
+      "sourceId": "R-10",
+      "targetId": "R-01",
+      "type": "impacts",
+      "label": "Patient management system integration assessment impacts core platform architecture",
+      "reason": "Extracted relationship candidate (impacts).",
+      "provenance": "inferred_candidate",
+      "isCritical": false,
+      "isAuthoritative": false
+    },
+    {
+      "id": "DEP-02",
+      "sourceId": "R-11",
+      "targetId": "R-01",
+      "type": "blocks",
+      "label": "Privacy compliance requirements must be defined before final platform deployment",
+      "reason": "Extracted relationship candidate (blocks).",
+      "provenance": "inferred_candidate",
+      "isCritical": false,
+      "isAuthoritative": false
+    }
+  ],
+  "dependencyAnalysis": {
+    "nodeCount": 13,
+    "edgeCount": 2,
+    "isAcyclic": true,
+    "cycles": [],
+    "stronglyConnectedGroups": [],
+    "topologicalOrder": [
+      "R-02",
+      "R-03",
+      "R-04",
+      "R-05",
+      "R-06",
+      "R-08",
+      "R-09",
+      "R-10",
+      "R-11",
+      "R-12",
+      "R-13",
+      "R-14",
+      "R-01"
+    ],
+    "criticalBlockerIds": []
+  },
+  "questions": [
+    {
+      "id": "Q-R-14",
+      "priorityRank": 1,
+      "priorityTier": "high",
+      "requirementId": "R-14",
+      "question": "What is the total budget range and payment schedule for this project?",
+      "whyItMatters": "Essential for commercial viability and resource allocation.",
+      "affectedRequirementIds": [],
+      "resolutionStatus": "unanswered",
+      "clientAnswer": "",
+      "updatedAt": null,
+      "suggestedResolutionNote": "P = 0.4(1.00) + 0.35(0.00) + 0.25(0.92) = 0.631 (63.1/100). Weight 5/5, 0 unique downstream item(s), missing status. No deadline information supplied; neutral default T = 0.5 applied (no urgency fabricated).",
+      "answerType": "text",
+      "suggestedOptions": [],
+      "rrpaScore100": 63.1,
+      "rrpaExplanation": "P = 0.4(1.00) + 0.35(0.00) + 0.25(0.92) = 0.631 (63.1/100). Weight 5/5, 0 unique downstream item(s), missing status. No deadline information supplied; neutral default T = 0.5 applied (no urgency fabricated)."
+    },
+    {
+      "id": "Q-R-12",
+      "priorityRank": 2,
+      "priorityTier": "high",
+      "requirementId": "R-12",
+      "question": "How many hours or days before an appointment should cancellations be permitted?",
+      "whyItMatters": "Affects slot release logic and schedule management.",
+      "affectedRequirementIds": [],
+      "resolutionStatus": "unanswered",
+      "clientAnswer": "",
+      "updatedAt": null,
+      "suggestedResolutionNote": "P = 0.4(1.00) + 0.35(0.00) + 0.25(0.62) = 0.556 (55.6/100). Weight 5/5, 0 unique downstream item(s), unclear status. No deadline information supplied; neutral default T = 0.5 applied (no urgency fabricated).",
+      "answerType": "text",
+      "suggestedOptions": [],
+      "rrpaScore100": 55.6,
+      "rrpaExplanation": "P = 0.4(1.00) + 0.35(0.00) + 0.25(0.62) = 0.556 (55.6/100). Weight 5/5, 0 unique downstream item(s), unclear status. No deadline information supplied; neutral default T = 0.5 applied (no urgency fabricated)."
+    },
+    {
+      "id": "Q-R-10",
+      "priorityRank": 3,
+      "priorityTier": "high",
+      "requirementId": "R-10",
+      "question": "What is the name and API availability of the existing patient management system?",
+      "whyItMatters": "Impacts architecture, data synchronization, and technical scope.",
+      "affectedRequirementIds": [
+        "R-01"
+      ],
+      "resolutionStatus": "unanswered",
+      "clientAnswer": "",
+      "updatedAt": null,
+      "suggestedResolutionNote": "P = 0.4(0.80) + 0.35(0.08) + 0.25(0.62) = 0.505 (50.5/100). Weight 4/5, 1 unique downstream item(s), unclear status. No deadline information supplied; neutral default T = 0.5 applied (no urgency fabricated).",
+      "answerType": "text",
+      "suggestedOptions": [],
+      "rrpaScore100": 50.5,
+      "rrpaExplanation": "P = 0.4(0.80) + 0.35(0.08) + 0.25(0.62) = 0.505 (50.5/100). Weight 4/5, 1 unique downstream item(s), unclear status. No deadline information supplied; neutral default T = 0.5 applied (no urgency fabricated)."
+    },
+    {
+      "id": "Q-R-11",
+      "priorityRank": 4,
+      "priorityTier": "high",
+      "requirementId": "R-11",
+      "question": "Which specific security standards and privacy regulations (such as HIPAA or local health data laws) must be met?",
+      "whyItMatters": "Dictates compliance audits, encryption standards, and data handling procedures.",
+      "affectedRequirementIds": [
+        "R-01"
+      ],
+      "resolutionStatus": "unanswered",
+      "clientAnswer": "",
+      "updatedAt": null,
+      "suggestedResolutionNote": "P = 0.4(0.80) + 0.35(0.08) + 0.25(0.61) = 0.502 (50.2/100). Weight 4/5, 1 unique downstream item(s), unclear status. No deadline information supplied; neutral default T = 0.5 applied (no urgency fabricated).",
+      "answerType": "text",
+      "suggestedOptions": [],
+      "rrpaScore100": 50.2,
+      "rrpaExplanation": "P = 0.4(0.80) + 0.35(0.08) + 0.25(0.61) = 0.502 (50.2/100). Weight 4/5, 1 unique downstream item(s), unclear status. No deadline information supplied; neutral default T = 0.5 applied (no urgency fabricated)."
+    },
+    {
+      "id": "Q-R-13",
+      "priorityRank": 5,
+      "priorityTier": "medium",
+      "requirementId": "R-13",
+      "question": "What is the exact target calendar date for the working pilot launch?",
+      "whyItMatters": "Required for milestone planning and project scheduling.",
+      "affectedRequirementIds": [],
+      "resolutionStatus": "unanswered",
+      "clientAnswer": "",
+      "updatedAt": null,
+      "suggestedResolutionNote": "P = 0.4(0.80) + 0.35(0.00) + 0.25(0.60) = 0.470 (47.0/100). Weight 4/5, 0 unique downstream item(s), unclear status. No deadline information supplied; neutral default T = 0.5 applied (no urgency fabricated).",
+      "answerType": "text",
+      "suggestedOptions": [],
+      "rrpaScore100": 47.0,
+      "rrpaExplanation": "P = 0.4(0.80) + 0.35(0.00) + 0.25(0.60) = 0.470 (47.0/100). Weight 4/5, 0 unique downstream item(s), unclear status. No deadline information supplied; neutral default T = 0.5 applied (no urgency fabricated)."
+    },
+    {
+      "id": "Q-R-09",
+      "priorityRank": 6,
+      "priorityTier": "medium",
+      "requirementId": "R-09",
+      "question": "Does the current budget allow for WhatsApp reminders, or should this be deferred?",
+      "whyItMatters": "Determines whether to integrate WhatsApp Business API.",
+      "affectedRequirementIds": [],
+      "resolutionStatus": "unanswered",
+      "clientAnswer": "",
+      "updatedAt": null,
+      "suggestedResolutionNote": "P = 0.4(0.60) + 0.35(0.00) + 0.25(0.59) = 0.387 (38.7/100). Weight 3/5, 0 unique downstream item(s), unclear status. No deadline information supplied; neutral default T = 0.5 applied (no urgency fabricated).",
+      "answerType": "text",
+      "suggestedOptions": [],
+      "rrpaScore100": 38.7,
+      "rrpaExplanation": "P = 0.4(0.60) + 0.35(0.00) + 0.25(0.59) = 0.387 (38.7/100). Weight 3/5, 0 unique downstream item(s), unclear status. No deadline information supplied; neutral default T = 0.5 applied (no urgency fabricated)."
+    }
+  ],
+  "readiness": {
+    "score": 47,
+    "maxScore": 100,
+    "status": "ready",
+    "isProvisional": false,
+    "assessment": "Needs clarification",
+    "assessmentNote": "22 of 47 importance weight points are confirmed (20 unclear, 5 missing; both scored s_i = 0 under the proposal formula).",
+    "readyAllowed": false,
+    "formulaId": "proposal_prs_v1",
+    "formulaNote": "Proposal formula (BuildWithBold.pdf Slide 6): Readiness (%) = 100 × SUM(w_i × s_i) / SUM(w_i), with w_i ∈ [1..5] and s_i = 1.0 for Confirmed, 0.0 for Unclear or Missing. Optional, irrelevant, and duplicate items are excluded. Excluded 1 optional/duplicate item(s) from denominator.",
+    "totalWeight": 47,
+    "weightedConfirmed": 22,
+    "weightedUnclear": 20,
+    "weightedMissing": 5,
+    "criticalBlockerCount": 0,
+    "counts": {
+      "confirmed": 7,
+      "unclear": 5,
+      "missing": 1,
+      "total": 13
+    },
+    "criticalBlockerIds": [],
+    "categoryBreakdown": [
+      {
+        "category": "deliverable",
+        "confirmed": 1,
+        "unclear": 0,
+        "missing": 0
+      },
+      {
+        "category": "feature",
+        "confirmed": 4,
+        "unclear": 1,
+        "missing": 0
+      },
+      {
+        "category": "constraint",
+        "confirmed": 1,
+        "unclear": 1,
+        "missing": 0
+      },
+      {
+        "category": "responsibility",
+        "confirmed": 1,
+        "unclear": 0,
+        "missing": 0
+      },
+      {
+        "category": "technical",
+        "confirmed": 0,
+        "unclear": 1,
+        "missing": 0
+      },
+      {
+        "category": "operations",
+        "confirmed": 0,
+        "unclear": 1,
+        "missing": 0
+      },
+      {
+        "category": "timeline",
+        "confirmed": 0,
+        "unclear": 1,
+        "missing": 0
+      },
+      {
+        "category": "commercial",
+        "confirmed": 0,
+        "unclear": 0,
+        "missing": 1
+      }
+    ],
+    "categoryScores": [
+      {
+        "category": "commercial",
+        "score": 0.0,
+        "weightedConfirmed": 0,
+        "totalWeight": 5,
+        "confirmed": 0,
+        "unclear": 0,
+        "missing": 1
+      },
+      {
+        "category": "constraint",
+        "score": 42.9,
+        "weightedConfirmed": 3,
+        "totalWeight": 7,
+        "confirmed": 1,
+        "unclear": 1,
+        "missing": 0
+      },
+      {
+        "category": "deliverable",
+        "score": 100.0,
+        "weightedConfirmed": 4,
+        "totalWeight": 4,
+        "confirmed": 1,
+        "unclear": 0,
+        "missing": 0
+      },
+      {
+        "category": "feature",
+        "score": 80.0,
+        "weightedConfirmed": 12,
+        "totalWeight": 15,
+        "confirmed": 4,
+        "unclear": 1,
+        "missing": 0
+      },
+      {
+        "category": "operations",
+        "score": 0.0,
+        "weightedConfirmed": 0,
+        "totalWeight": 5,
+        "confirmed": 0,
+        "unclear": 1,
+        "missing": 0
+      },
+      {
+        "category": "responsibility",
+        "score": 100.0,
+        "weightedConfirmed": 3,
+        "totalWeight": 3,
+        "confirmed": 1,
+        "unclear": 0,
+        "missing": 0
+      },
+      {
+        "category": "technical",
+        "score": 0.0,
+        "weightedConfirmed": 0,
+        "totalWeight": 4,
+        "confirmed": 0,
+        "unclear": 1,
+        "missing": 0
+      },
+      {
+        "category": "timeline",
+        "score": 0.0,
+        "weightedConfirmed": 0,
+        "totalWeight": 4,
+        "confirmed": 0,
+        "unclear": 1,
+        "missing": 0
+      }
+    ],
+    "disclaimer": "Readiness reflects weighted requirement clarity inside the submitted scope only. It is not AI confidence, a probability of delivery success, or an industry benchmark."
+  },
+  "brief": {
+    "projectTitle": "Regional Hospital Booking Platform",
+    "generatedAt": "2026-12-31T11:26:08.359812Z",
+    "analysisMode": "ai_assisted",
+    "overview": {
+      "id": "brief-overview",
+      "label": "Project overview",
+      "value": "The project is a web-based hospital appointment booking platform supporting five departments and 25 doctors with phone-number authentication. It includes doctor dashboards, receptionist booking capabilities, SMS reminders, and post-handover hospital IT hosting.",
+      "isConfirmed": true,
+      "isUserEdited": false,
+      "sourceRequirementIds": [
+        "R-01",
+        "R-02",
+        "R-03",
+        "R-04"
+      ],
+      "defaultValue": "The project is a web-based hospital appointment booking platform supporting five departments and 25 doctors with phone-number authentication. It includes doctor dashboards, receptionist booking capabilities, SMS reminders, and post-handover hospital IT hosting.",
+      "provenanceNote": null
+    },
+    "objectives": [
+      {
+        "id": "obj-1",
+        "label": "Web-based appointment booking platform",
+        "detail": "A web-based appointment booking platform for a hospital with five departments and 25 doctors.",
+        "isConfirmed": true,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-01"
+        ]
+      },
+      {
+        "id": "obj-2",
+        "label": "Guest booking via phone number",
+        "detail": "Patients should be able to book appointments without creating an account using their phone number.",
+        "isConfirmed": true,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-02"
+        ]
+      },
+      {
+        "id": "obj-3",
+        "label": "Doctor availability management dashboard",
+        "detail": "Doctors need a dashboard to manage availability.",
+        "isConfirmed": true,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-03"
+        ]
+      }
+    ],
+    "timeline": {
+      "id": "brief-timeline",
+      "label": "Target launch timeline",
+      "value": "To be confirmed",
+      "isConfirmed": false,
+      "isUserEdited": false,
+      "sourceRequirementIds": [
+        "R-13"
+      ],
+      "defaultValue": "To be confirmed",
+      "provenanceNote": null
+    },
+    "confirmedScope": [
+      {
+        "id": "scope-1",
+        "label": "Web-based appointment booking platform",
+        "detail": "A web-based appointment booking platform for a hospital with five departments and 25 doctors.",
+        "isConfirmed": true,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-01"
+        ]
+      },
+      {
+        "id": "scope-2",
+        "label": "Guest booking via phone number",
+        "detail": "Patients should be able to book appointments without creating an account using their phone number.",
+        "isConfirmed": true,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-02"
+        ]
+      },
+      {
+        "id": "scope-3",
+        "label": "Doctor availability management dashboard",
+        "detail": "Doctors need a dashboard to manage availability.",
+        "isConfirmed": true,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-03"
+        ]
+      },
+      {
+        "id": "scope-4",
+        "label": "Receptionist booking on behalf of patients",
+        "detail": "Receptionists should be able to book appointments on behalf of patients.",
+        "isConfirmed": true,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-04"
+        ]
+      },
+      {
+        "id": "scope-5",
+        "label": "Automated SMS appointment reminders",
+        "detail": "Patients must receive SMS reminders 24 hours before appointments.",
+        "isConfirmed": true,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-05"
+        ]
+      },
+      {
+        "id": "scope-6",
+        "label": "Emergency patient exclusion rule",
+        "detail": "Emergency patients should not use the booking system.",
+        "isConfirmed": true,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-06"
+        ]
+      },
+      {
+        "id": "scope-7",
+        "label": "Hosting management responsibility",
+        "detail": "The hospital IT team will manage hosting after handover.",
+        "isConfirmed": true,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-08"
+        ]
+      }
+    ],
+    "deliverables": [
+      {
+        "id": "del-1",
+        "label": "Web-based appointment booking platform",
+        "detail": "A web-based appointment booking platform for a hospital with five departments and 25 doctors.",
+        "isConfirmed": true,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-01"
+        ]
+      }
+    ],
+    "functionalRequirements": [
+      {
+        "id": "func-1",
+        "label": "Patient management system integration",
+        "detail": "To be confirmed (Integration with the existing patient management system is currently unknown.)",
+        "isConfirmed": false,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-10"
+        ]
+      },
+      {
+        "id": "func-2",
+        "label": "Optional WhatsApp reminders",
+        "detail": "To be confirmed (WhatsApp reminders if the budget allows.)",
+        "isConfirmed": false,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-09"
+        ]
+      },
+      {
+        "id": "func-3",
+        "label": "Guest booking via phone number",
+        "detail": "Patients should be able to book appointments without creating an account using their phone number.",
+        "isConfirmed": true,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-02"
+        ]
+      },
+      {
+        "id": "func-4",
+        "label": "Doctor availability management dashboard",
+        "detail": "Doctors need a dashboard to manage availability.",
+        "isConfirmed": true,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-03"
+        ]
+      },
+      {
+        "id": "func-5",
+        "label": "Receptionist booking on behalf of patients",
+        "detail": "Receptionists should be able to book appointments on behalf of patients.",
+        "isConfirmed": true,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-04"
+        ]
+      },
+      {
+        "id": "func-6",
+        "label": "Automated SMS appointment reminders",
+        "detail": "Patients must receive SMS reminders 24 hours before appointments.",
+        "isConfirmed": true,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-05"
+        ]
+      }
+    ],
+    "constraints": [
+      {
+        "id": "con-1",
+        "label": "Budget allocation details",
+        "detail": "To be confirmed (Financial budget range and payment terms are not specified.)",
+        "isConfirmed": false,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-14"
+        ]
+      },
+      {
+        "id": "con-2",
+        "label": "Appointment cancellation policy",
+        "detail": "To be confirmed (Appointment cancellations should be allowed, but the cancellation window is undecided.)",
+        "isConfirmed": false,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-12"
+        ]
+      },
+      {
+        "id": "con-3",
+        "label": "Security and privacy compliance",
+        "detail": "To be confirmed (The system must be secure and comply with applicable privacy requirements.)",
+        "isConfirmed": false,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-11"
+        ]
+      },
+      {
+        "id": "con-4",
+        "label": "Emergency patient exclusion rule",
+        "detail": "Emergency patients should not use the booking system.",
+        "isConfirmed": true,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-06"
+        ]
+      }
+    ],
+    "responsibilities": [
+      {
+        "id": "resp-1",
+        "label": "Hosting management responsibility",
+        "detail": "The hospital IT team will manage hosting after handover.",
+        "isConfirmed": true,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-08"
+        ]
+      }
+    ],
+    "unresolvedDetails": [
+      {
+        "id": "unres-1",
+        "label": "Budget allocation details",
+        "detail": "To be confirmed (Financial budget range and payment terms are not specified.)",
+        "isConfirmed": false,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-14"
+        ]
+      },
+      {
+        "id": "unres-2",
+        "label": "Appointment cancellation policy",
+        "detail": "To be confirmed (Appointment cancellations should be allowed, but the cancellation window is undecided.)",
+        "isConfirmed": false,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-12"
+        ]
+      },
+      {
+        "id": "unres-3",
+        "label": "Patient management system integration",
+        "detail": "To be confirmed (Integration with the existing patient management system is currently unknown.)",
+        "isConfirmed": false,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-10"
+        ]
+      },
+      {
+        "id": "unres-4",
+        "label": "Security and privacy compliance",
+        "detail": "To be confirmed (The system must be secure and comply with applicable privacy requirements.)",
+        "isConfirmed": false,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-11"
+        ]
+      },
+      {
+        "id": "unres-5",
+        "label": "Working pilot timeline",
+        "detail": "To be confirmed (We need a working pilot in eight weeks.)",
+        "isConfirmed": false,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-13"
+        ]
+      },
+      {
+        "id": "unres-6",
+        "label": "Optional WhatsApp reminders",
+        "detail": "To be confirmed (WhatsApp reminders if the budget allows.)",
+        "isConfirmed": false,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-09"
+        ]
+      }
+    ],
+    "excludedScope": [
+      {
+        "id": "excl-1",
+        "label": "Excluded feature: Online consultation",
+        "detail": "Online consultation is explicitly excluded from the current project scope.",
+        "isConfirmed": false,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-07"
+        ]
+      }
+    ],
+    "deliverablesChecklist": [
+      {
+        "id": "CHK-01",
+        "label": "Optional WhatsApp reminders (pending Q-R-09)",
+        "requirementId": "R-09",
+        "status": "unclear",
+        "completed": false
+      },
+      {
+        "id": "CHK-02",
+        "label": "Web-based appointment booking platform",
+        "requirementId": "R-01",
+        "status": "confirmed",
+        "completed": false
+      },
+      {
+        "id": "CHK-03",
+        "label": "Guest booking via phone number",
+        "requirementId": "R-02",
+        "status": "confirmed",
+        "completed": false
+      },
+      {
+        "id": "CHK-04",
+        "label": "Doctor availability management dashboard",
+        "requirementId": "R-03",
+        "status": "confirmed",
+        "completed": false
+      },
+      {
+        "id": "CHK-05",
+        "label": "Receptionist booking on behalf of patients",
+        "requirementId": "R-04",
+        "status": "confirmed",
+        "completed": false
+      },
+      {
+        "id": "CHK-06",
+        "label": "Automated SMS appointment reminders",
+        "requirementId": "R-05",
+        "status": "confirmed",
+        "completed": false
+      },
+      {
+        "id": "CHK-07",
+        "label": "Hosting management responsibility",
+        "requirementId": "R-08",
+        "status": "confirmed",
+        "completed": false
+      }
+    ]
+  },
+  "metadata": {
+    "fallbackUsed": false,
+    "fallbackReason": null,
+    "attemptedProviders": [
+      {
+        "provider": "gemini",
+        "outcome": "succeeded",
+        "durationMs": 6297,
+        "errorCode": null,
+        "note": "Model: gemini-3.5-flash-lite"
+      }
+    ],
+    "processingDurationMs": 6297,
+    "promptVersion": "extraction-v1.0.0",
+    "modelUsed": "gemini-3.5-flash-lite",
+    "injectionSignalsDetected": 0,
+    "evidenceRejectedCount": 0,
+    "evidenceDowngradedCount": 0,
+    "capabilities": {
+      "extraction": "live_ai",
+      "evidenceVerification": "verified_utf16",
+      "readinessScoring": "deterministic_prs_v1",
+      "dependencyIntelligence": "deterministic_networkx_v1",
+      "rrpaRanking": "deterministic_rrpa_v1",
+      "clarificationQuestions": "prioritised_deterministic"
+    },
+    "limitations": [
+      "Readiness Score and RRPA follow the Round 1 proposal heuristics (BuildWithBold.pdf Slide 6) and are project-specific indicators, not scientifically validated predictive models.",
+      "AI-assisted extraction can miss implied constraints or misclassify ambiguous wording; verify every highlighted quote against the unchanged client request."
+    ]
+  }
+}

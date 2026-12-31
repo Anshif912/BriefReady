@@ -1,0 +1,1078 @@
+{
+  "schemaVersion": "1.2.0-stage4",
+  "analysisId": "analysis-7ba4b797210b",
+  "mode": "ai_assisted",
+  "provider": "gemini",
+  "degradedReason": null,
+  "generatedAt": "2026-12-31T10:48:01.545786Z",
+  "warnings": [
+    "The client request is extremely brief and consists mostly of subjective buzzwords.",
+    "No confirmed requirements could be extracted as all statements lack specific, actionable details with verifiable acceptance criteria."
+  ],
+  "projectRequest": {
+    "id": "req-cb928dedf3",
+    "projectName": "Next-Gen Mobility App",
+    "projectDomain": "Mobile Ride-Hailing Application",
+    "rawText": "I need an app like Uber but better. It should be modern, fast, cheap, secure, scalable and easy to use. We need everything completed ASAP. We can discuss the details later.",
+    "characterCount": 172,
+    "submittedAt": "2026-12-31T10:48:01.545786Z",
+    "isSample": false
+  },
+  "requirements": [
+    {
+      "id": "R-06",
+      "title": "Target mobile platforms and minimum OS versions",
+      "category": "technical",
+      "status": "missing",
+      "description": "Release scope across Android, iOS, or cross-platform frameworks is unstated.",
+      "evidence": [],
+      "clarificationAnswer": null,
+      "explanation": "Critical prerequisite determining stack, testing matrix, and build cost.",
+      "ambiguityFlags": [],
+      "relatedQuestionId": "Q-R-06",
+      "origin": "domain_rule",
+      "excludedFromScore": false,
+      "importanceWeight": 5,
+      "weightReason": "Critical prerequisite determining stack, testing matrix, and build cost.",
+      "priorityRank": 1,
+      "priorityTier": "critical",
+      "rrpaScorePlaceholder": 64.4,
+      "rrpa": {
+        "formulaId": "proposal_rrpa_v1",
+        "rawScore": 0.644375,
+        "score100": 64.4,
+        "tier": "critical",
+        "criticality": 1.0,
+        "dependencyImpact": 0.0,
+        "reworkRisk": 0.9775,
+        "uncertaintyFactor": 1.0,
+        "timeSensitivity": 0.85,
+        "deadlineState": "vague_relative",
+        "weightedCriticality": 0.4,
+        "weightedDependency": 0.0,
+        "weightedRework": 0.2444,
+        "explanation": "Critical unresolved blocker (precedence enforced). P = 0.4(1.00) + 0.35(0.00) + 0.25(0.98) = 0.644 (64.4/100). Weight 5/5, 0 unique downstream item(s), missing status. Client signalled urgency (e.g., ASAP/soon) without a fixed calendar date (T = 0.85)."
+      },
+      "isCriticalBlocker": true,
+      "directDownstreamCount": 0,
+      "transitiveDownstreamCount": 0,
+      "blockedByIds": [
+        "R-08"
+      ],
+      "missingRuleSource": "Mobile Application Rule (MOB-PLAT)"
+    },
+    {
+      "id": "R-08",
+      "title": "App store publishing and developer account ownership",
+      "category": "responsibility",
+      "status": "missing",
+      "description": "Unclear whether Google Play and Apple Developer accounts already exist under client ownership.",
+      "evidence": [],
+      "clarificationAnswer": null,
+      "explanation": "Store review lead times and account fees can block public launch.",
+      "ambiguityFlags": [],
+      "relatedQuestionId": "Q-R-08",
+      "origin": "domain_rule",
+      "excludedFromScore": false,
+      "importanceWeight": 4,
+      "weightReason": "Store review lead times and account fees can block public launch.",
+      "priorityRank": 2,
+      "priorityTier": "high",
+      "rrpaScorePlaceholder": 68.0,
+      "rrpa": {
+        "formulaId": "proposal_rrpa_v1",
+        "rawScore": 0.68,
+        "score100": 68.0,
+        "tier": "high",
+        "criticality": 0.8,
+        "dependencyImpact": 0.375,
+        "reworkRisk": 0.915,
+        "uncertaintyFactor": 1.0,
+        "timeSensitivity": 0.85,
+        "deadlineState": "vague_relative",
+        "weightedCriticality": 0.32,
+        "weightedDependency": 0.1312,
+        "weightedRework": 0.2288,
+        "explanation": "P = 0.4(0.80) + 0.35(0.38) + 0.25(0.92) = 0.680 (68.0/100). Weight 4/5, 3 unique downstream item(s), missing status. Client signalled urgency (e.g., ASAP/soon) without a fixed calendar date (T = 0.85)."
+      },
+      "isCriticalBlocker": false,
+      "directDownstreamCount": 2,
+      "transitiveDownstreamCount": 3,
+      "blockedByIds": [],
+      "missingRuleSource": "Mobile Application Rule (MOB-STORE)"
+    },
+    {
+      "id": "R-05",
+      "title": "Payment gateway and commercial model",
+      "category": "commercial",
+      "status": "missing",
+      "description": "Define how transactions, driver payouts, and user payments will be processed.",
+      "evidence": [],
+      "clarificationAnswer": null,
+      "explanation": "The client request lacks any details regarding payment processing methods, fees, or monetization.",
+      "ambiguityFlags": [],
+      "relatedQuestionId": "Q-R-05",
+      "origin": "domain_rule",
+      "excludedFromScore": false,
+      "importanceWeight": 5,
+      "weightReason": "Critical project decision (payment) with broad architectural or scope impact.",
+      "priorityRank": 3,
+      "priorityTier": "high",
+      "rrpaScorePlaceholder": 64.4,
+      "rrpa": {
+        "formulaId": "proposal_rrpa_v1",
+        "rawScore": 0.644375,
+        "score100": 64.4,
+        "tier": "high",
+        "criticality": 1.0,
+        "dependencyImpact": 0.0,
+        "reworkRisk": 0.9775,
+        "uncertaintyFactor": 1.0,
+        "timeSensitivity": 0.85,
+        "deadlineState": "vague_relative",
+        "weightedCriticality": 0.4,
+        "weightedDependency": 0.0,
+        "weightedRework": 0.2444,
+        "explanation": "P = 0.4(1.00) + 0.35(0.00) + 0.25(0.98) = 0.644 (64.4/100). Weight 5/5, 0 unique downstream item(s), missing status. Client signalled urgency (e.g., ASAP/soon) without a fixed calendar date (T = 0.85)."
+      },
+      "isCriticalBlocker": false,
+      "directDownstreamCount": 0,
+      "transitiveDownstreamCount": 0,
+      "blockedByIds": [],
+      "missingRuleSource": "The client request lacks any details regarding payment processing methods, fees, or monetization."
+    },
+    {
+      "id": "R-04",
+      "title": "Technical architecture and backend infrastructure",
+      "category": "technical",
+      "status": "missing",
+      "description": "Define the technology stack, hosting, database, and API architecture for the mobility application.",
+      "evidence": [],
+      "clarificationAnswer": null,
+      "explanation": "The client request does not specify any technical requirements, hosting preferences, or technology stack.",
+      "ambiguityFlags": [],
+      "relatedQuestionId": "Q-R-04",
+      "origin": "domain_rule",
+      "excludedFromScore": false,
+      "importanceWeight": 4,
+      "weightReason": "Technical decisions shape architecture, storage, and integrations.",
+      "priorityRank": 4,
+      "priorityTier": "high",
+      "rrpaScorePlaceholder": 60.8,
+      "rrpa": {
+        "formulaId": "proposal_rrpa_v1",
+        "rawScore": 0.608125,
+        "score100": 60.8,
+        "tier": "high",
+        "criticality": 0.8,
+        "dependencyImpact": 0.125,
+        "reworkRisk": 0.9775,
+        "uncertaintyFactor": 1.0,
+        "timeSensitivity": 0.85,
+        "deadlineState": "vague_relative",
+        "weightedCriticality": 0.32,
+        "weightedDependency": 0.0437,
+        "weightedRework": 0.2444,
+        "explanation": "P = 0.4(0.80) + 0.35(0.12) + 0.25(0.98) = 0.608 (60.8/100). Weight 4/5, 1 unique downstream item(s), missing status. Client signalled urgency (e.g., ASAP/soon) without a fixed calendar date (T = 0.85)."
+      },
+      "isCriticalBlocker": false,
+      "directDownstreamCount": 1,
+      "transitiveDownstreamCount": 1,
+      "blockedByIds": [],
+      "missingRuleSource": "The client request does not specify any technical requirements, hosting preferences, or technology stack."
+    },
+    {
+      "id": "R-09",
+      "title": "Budget range and ongoing cost expectations",
+      "category": "commercial",
+      "status": "missing",
+      "description": "No build budget ceiling or recurring hosting/tool budget was specified.",
+      "evidence": [],
+      "clarificationAnswer": null,
+      "explanation": "Budget dictates custom development vs. hosted platform trade-offs.",
+      "ambiguityFlags": [],
+      "relatedQuestionId": "Q-R-09",
+      "origin": "domain_rule",
+      "excludedFromScore": false,
+      "importanceWeight": 4,
+      "weightReason": "Budget dictates custom development vs. hosted platform trade-offs.",
+      "priorityRank": 5,
+      "priorityTier": "high",
+      "rrpaScorePlaceholder": 56.4,
+      "rrpa": {
+        "formulaId": "proposal_rrpa_v1",
+        "rawScore": 0.564375,
+        "score100": 56.4,
+        "tier": "high",
+        "criticality": 0.8,
+        "dependencyImpact": 0.0,
+        "reworkRisk": 0.9775,
+        "uncertaintyFactor": 1.0,
+        "timeSensitivity": 0.85,
+        "deadlineState": "vague_relative",
+        "weightedCriticality": 0.32,
+        "weightedDependency": 0.0,
+        "weightedRework": 0.2444,
+        "explanation": "P = 0.4(0.80) + 0.35(0.00) + 0.25(0.98) = 0.564 (56.4/100). Weight 4/5, 0 unique downstream item(s), missing status. Client signalled urgency (e.g., ASAP/soon) without a fixed calendar date (T = 0.85)."
+      },
+      "isCriticalBlocker": false,
+      "directDownstreamCount": 0,
+      "transitiveDownstreamCount": 0,
+      "blockedByIds": [],
+      "missingRuleSource": "Mobile Application Rule (GEN-BUDGET)"
+    },
+    {
+      "id": "R-07",
+      "title": "Offline access, push notifications, and device permissions",
+      "category": "feature",
+      "status": "missing",
+      "description": "Behaviour without connectivity and native permission requirements are unstated.",
+      "evidence": [],
+      "clarificationAnswer": null,
+      "explanation": "Offline sync and push delivery strongly impact architecture and backend services.",
+      "ambiguityFlags": [],
+      "relatedQuestionId": "Q-R-07",
+      "origin": "domain_rule",
+      "excludedFromScore": false,
+      "importanceWeight": 4,
+      "weightReason": "Offline sync and push delivery strongly impact architecture and backend services.",
+      "priorityRank": 6,
+      "priorityTier": "high",
+      "rrpaScorePlaceholder": 55.5,
+      "rrpa": {
+        "formulaId": "proposal_rrpa_v1",
+        "rawScore": 0.555,
+        "score100": 55.5,
+        "tier": "high",
+        "criticality": 0.8,
+        "dependencyImpact": 0.0,
+        "reworkRisk": 0.94,
+        "uncertaintyFactor": 1.0,
+        "timeSensitivity": 0.85,
+        "deadlineState": "vague_relative",
+        "weightedCriticality": 0.32,
+        "weightedDependency": 0.0,
+        "weightedRework": 0.235,
+        "explanation": "P = 0.4(0.80) + 0.35(0.00) + 0.25(0.94) = 0.555 (55.5/100). Weight 4/5, 0 unique downstream item(s), missing status. Client signalled urgency (e.g., ASAP/soon) without a fixed calendar date (T = 0.85)."
+      },
+      "isCriticalBlocker": false,
+      "directDownstreamCount": 0,
+      "transitiveDownstreamCount": 0,
+      "blockedByIds": [],
+      "missingRuleSource": "Mobile Application Rule (MOB-DEV)"
+    },
+    {
+      "id": "R-03",
+      "title": "ASAP timeline",
+      "category": "timeline",
+      "status": "unclear",
+      "description": "Complete the project as soon as possible.",
+      "evidence": [
+        {
+          "id": "EV-03",
+          "quote": "We need everything completed ASAP.",
+          "startOffset": 104,
+          "endOffset": 138,
+          "ambiguityTerms": [
+            "ASAP"
+          ],
+          "note": null,
+          "offsetVerified": true,
+          "supportCheck": "supported"
+        }
+      ],
+      "clarificationAnswer": null,
+      "explanation": "'ASAP' is a relative and non-specific timeframe rather than a concrete target date.",
+      "ambiguityFlags": [
+        "ASAP"
+      ],
+      "relatedQuestionId": "Q-R-03",
+      "origin": "source",
+      "excludedFromScore": false,
+      "importanceWeight": 4,
+      "weightReason": "Schedule bounds MVP scope, phasing, and sprint capacity.",
+      "priorityRank": 7,
+      "priorityTier": "high",
+      "rrpaScorePlaceholder": 52.7,
+      "rrpa": {
+        "formulaId": "proposal_rrpa_v1",
+        "rawScore": 0.526875,
+        "score100": 52.7,
+        "tier": "high",
+        "criticality": 0.8,
+        "dependencyImpact": 0.125,
+        "reworkRisk": 0.6525,
+        "uncertaintyFactor": 0.5,
+        "timeSensitivity": 0.85,
+        "deadlineState": "vague_relative",
+        "weightedCriticality": 0.32,
+        "weightedDependency": 0.0437,
+        "weightedRework": 0.1631,
+        "explanation": "P = 0.4(0.80) + 0.35(0.12) + 0.25(0.65) = 0.527 (52.7/100). Weight 4/5, 1 unique downstream item(s), unclear status. Client signalled urgency (e.g., ASAP/soon) without a fixed calendar date (T = 0.85)."
+      },
+      "isCriticalBlocker": false,
+      "directDownstreamCount": 1,
+      "transitiveDownstreamCount": 1,
+      "blockedByIds": [
+        "R-08"
+      ],
+      "missingRuleSource": null
+    },
+    {
+      "id": "R-01",
+      "title": "Ride-hailing application concept",
+      "category": "deliverable",
+      "status": "unclear",
+      "description": "Build an application similar to Uber.",
+      "evidence": [
+        {
+          "id": "EV-01",
+          "quote": "I need an app like Uber but better.",
+          "startOffset": 0,
+          "endOffset": 35,
+          "ambiguityTerms": [
+            "app like Uber",
+            "better"
+          ],
+          "note": null,
+          "offsetVerified": true,
+          "supportCheck": "supported"
+        }
+      ],
+      "clarificationAnswer": null,
+      "explanation": "The scope of features compared to Uber is undefined, and 'better' is subjective without specific distinguishing features.",
+      "ambiguityFlags": [
+        "app like Uber",
+        "better"
+      ],
+      "relatedQuestionId": "Q-R-01",
+      "origin": "source",
+      "excludedFromScore": false,
+      "importanceWeight": 4,
+      "weightReason": "Major user-facing deliverable defining core project scope.",
+      "priorityRank": 8,
+      "priorityTier": "medium",
+      "rrpaScorePlaceholder": 48.0,
+      "rrpa": {
+        "formulaId": "proposal_rrpa_v1",
+        "rawScore": 0.48,
+        "score100": 48.0,
+        "tier": "medium",
+        "criticality": 0.8,
+        "dependencyImpact": 0.0,
+        "reworkRisk": 0.64,
+        "uncertaintyFactor": 0.5,
+        "timeSensitivity": 0.85,
+        "deadlineState": "vague_relative",
+        "weightedCriticality": 0.32,
+        "weightedDependency": 0.0,
+        "weightedRework": 0.16,
+        "explanation": "P = 0.4(0.80) + 0.35(0.00) + 0.25(0.64) = 0.480 (48.0/100). Weight 4/5, 0 unique downstream item(s), unclear status. Client signalled urgency (e.g., ASAP/soon) without a fixed calendar date (T = 0.85)."
+      },
+      "isCriticalBlocker": false,
+      "directDownstreamCount": 0,
+      "transitiveDownstreamCount": 0,
+      "blockedByIds": [
+        "R-03",
+        "R-04",
+        "R-08"
+      ],
+      "missingRuleSource": null
+    },
+    {
+      "id": "R-02",
+      "title": "Modern design standard",
+      "category": "design",
+      "status": "unclear",
+      "description": "Design should be modern.",
+      "evidence": [
+        {
+          "id": "EV-02",
+          "quote": "It should be modern, fast, cheap, secure, scalable and easy to use.",
+          "startOffset": 36,
+          "endOffset": 103,
+          "ambiguityTerms": [
+            "modern",
+            "fast",
+            "cheap",
+            "secure",
+            "scalable",
+            "easy to use"
+          ],
+          "note": null,
+          "offsetVerified": true,
+          "supportCheck": "supported"
+        }
+      ],
+      "clarificationAnswer": null,
+      "explanation": "Terms like modern, fast, cheap, secure, scalable, and easy to use are subjective and lack measurable acceptance criteria.",
+      "ambiguityFlags": [
+        "modern",
+        "fast",
+        "cheap",
+        "secure",
+        "scalable",
+        "easy to use"
+      ],
+      "relatedQuestionId": "Q-R-02",
+      "origin": "source",
+      "excludedFromScore": false,
+      "importanceWeight": 2,
+      "weightReason": "Supporting visual preference with lower architectural blast radius.",
+      "priorityRank": 9,
+      "priorityTier": "medium",
+      "rrpaScorePlaceholder": 30.8,
+      "rrpa": {
+        "formulaId": "proposal_rrpa_v1",
+        "rawScore": 0.3075,
+        "score100": 30.8,
+        "tier": "medium",
+        "criticality": 0.4,
+        "dependencyImpact": 0.0,
+        "reworkRisk": 0.59,
+        "uncertaintyFactor": 0.5,
+        "timeSensitivity": 0.85,
+        "deadlineState": "vague_relative",
+        "weightedCriticality": 0.16,
+        "weightedDependency": 0.0,
+        "weightedRework": 0.1475,
+        "explanation": "P = 0.4(0.40) + 0.35(0.00) + 0.25(0.59) = 0.308 (30.8/100). Weight 2/5, 0 unique downstream item(s), unclear status. Client signalled urgency (e.g., ASAP/soon) without a fixed calendar date (T = 0.85)."
+      },
+      "isCriticalBlocker": false,
+      "directDownstreamCount": 0,
+      "transitiveDownstreamCount": 0,
+      "blockedByIds": [],
+      "missingRuleSource": null
+    }
+  ],
+  "dependencies": [
+    {
+      "id": "DEP-01",
+      "sourceId": "R-03",
+      "targetId": "R-01",
+      "type": "impacts",
+      "label": "Timeline impacts delivery scope",
+      "reason": "Extracted relationship candidate (impacts).",
+      "provenance": "inferred_candidate",
+      "isCritical": false,
+      "isAuthoritative": false
+    },
+    {
+      "id": "DEP-02",
+      "sourceId": "R-04",
+      "targetId": "R-01",
+      "type": "depends_on",
+      "label": "Technical architecture is required to build the app",
+      "reason": "Extracted relationship candidate (depends_on).",
+      "provenance": "inferred_candidate",
+      "isCritical": false,
+      "isAuthoritative": false
+    },
+    {
+      "id": "DEP-03",
+      "sourceId": "R-08",
+      "targetId": "R-03",
+      "type": "impacts",
+      "label": "Gates public app release",
+      "reason": "App store approval timelines depend on verified developer accounts.",
+      "provenance": "domain_rule",
+      "isCritical": false,
+      "isAuthoritative": true
+    },
+    {
+      "id": "DEP-04",
+      "sourceId": "R-08",
+      "targetId": "R-06",
+      "type": "impacts",
+      "label": "Gates public app release",
+      "reason": "App store approval timelines depend on verified developer accounts.",
+      "provenance": "domain_rule",
+      "isCritical": false,
+      "isAuthoritative": true
+    }
+  ],
+  "dependencyAnalysis": {
+    "nodeCount": 9,
+    "edgeCount": 4,
+    "isAcyclic": true,
+    "cycles": [],
+    "stronglyConnectedGroups": [],
+    "topologicalOrder": [
+      "R-02",
+      "R-04",
+      "R-05",
+      "R-07",
+      "R-08",
+      "R-09",
+      "R-03",
+      "R-06",
+      "R-01"
+    ],
+    "criticalBlockerIds": [
+      "R-06"
+    ]
+  },
+  "questions": [
+    {
+      "id": "Q-R-06",
+      "priorityRank": 1,
+      "priorityTier": "critical",
+      "requirementId": "R-06",
+      "question": "Should the first release target Android, iOS, or both, and are there minimum OS versions required?",
+      "whyItMatters": "Defines engineering stack, device testing effort, and store submission requirements.",
+      "affectedRequirementIds": [],
+      "resolutionStatus": "unanswered",
+      "clientAnswer": "",
+      "updatedAt": null,
+      "suggestedResolutionNote": "Critical unresolved blocker (precedence enforced). P = 0.4(1.00) + 0.35(0.00) + 0.25(0.98) = 0.644 (64.4/100). Weight 5/5, 0 unique downstream item(s), missing status. Client signalled urgency (e.g., ASAP/soon) without a fixed calendar date (T = 0.85).",
+      "answerType": "single_choice_or_text",
+      "suggestedOptions": [
+        "Android only (MVP)",
+        "iOS only (MVP)",
+        "Both Android and iOS"
+      ],
+      "rrpaScore100": 64.4,
+      "rrpaExplanation": "Critical unresolved blocker (precedence enforced). P = 0.4(1.00) + 0.35(0.00) + 0.25(0.98) = 0.644 (64.4/100). Weight 5/5, 0 unique downstream item(s), missing status. Client signalled urgency (e.g., ASAP/soon) without a fixed calendar date (T = 0.85)."
+    },
+    {
+      "id": "Q-R-08",
+      "priorityRank": 2,
+      "priorityTier": "high",
+      "requirementId": "R-08",
+      "question": "Do you already hold Google Play and Apple Developer accounts, or should submission wait until registration completes?",
+      "whyItMatters": "Apple/Google review and account verification add non-engineering lead time.",
+      "affectedRequirementIds": [
+        "R-01",
+        "R-03",
+        "R-06"
+      ],
+      "resolutionStatus": "unanswered",
+      "clientAnswer": "",
+      "updatedAt": null,
+      "suggestedResolutionNote": "P = 0.4(0.80) + 0.35(0.38) + 0.25(0.92) = 0.680 (68.0/100). Weight 4/5, 3 unique downstream item(s), missing status. Client signalled urgency (e.g., ASAP/soon) without a fixed calendar date (T = 0.85).",
+      "answerType": "single_choice_or_text",
+      "suggestedOptions": [],
+      "rrpaScore100": 68.0,
+      "rrpaExplanation": "P = 0.4(0.80) + 0.35(0.38) + 0.25(0.92) = 0.680 (68.0/100). Weight 4/5, 3 unique downstream item(s), missing status. Client signalled urgency (e.g., ASAP/soon) without a fixed calendar date (T = 0.85)."
+    },
+    {
+      "id": "Q-R-05",
+      "priorityRank": 3,
+      "priorityTier": "high",
+      "requirementId": "R-05",
+      "question": "What payment gateways (e.g., Stripe, PayPal) and commission structures should be integrated into the app?",
+      "whyItMatters": "Financial transactions are core to a ride-hailing app and require compliance and secure gateway integration.",
+      "affectedRequirementIds": [],
+      "resolutionStatus": "unanswered",
+      "clientAnswer": "",
+      "updatedAt": null,
+      "suggestedResolutionNote": "P = 0.4(1.00) + 0.35(0.00) + 0.25(0.98) = 0.644 (64.4/100). Weight 5/5, 0 unique downstream item(s), missing status. Client signalled urgency (e.g., ASAP/soon) without a fixed calendar date (T = 0.85).",
+      "answerType": "text",
+      "suggestedOptions": [],
+      "rrpaScore100": 64.4,
+      "rrpaExplanation": "P = 0.4(1.00) + 0.35(0.00) + 0.25(0.98) = 0.644 (64.4/100). Weight 5/5, 0 unique downstream item(s), missing status. Client signalled urgency (e.g., ASAP/soon) without a fixed calendar date (T = 0.85)."
+    },
+    {
+      "id": "Q-R-04",
+      "priorityRank": 4,
+      "priorityTier": "high",
+      "requirementId": "R-04",
+      "question": "What hosting providers, cloud infrastructure, or specific technology stacks do you prefer for the backend and mobile applications?",
+      "whyItMatters": "Determines server costs, scalability implementation, and maintenance requirements.",
+      "affectedRequirementIds": [
+        "R-01"
+      ],
+      "resolutionStatus": "unanswered",
+      "clientAnswer": "",
+      "updatedAt": null,
+      "suggestedResolutionNote": "P = 0.4(0.80) + 0.35(0.12) + 0.25(0.98) = 0.608 (60.8/100). Weight 4/5, 1 unique downstream item(s), missing status. Client signalled urgency (e.g., ASAP/soon) without a fixed calendar date (T = 0.85).",
+      "answerType": "text",
+      "suggestedOptions": [],
+      "rrpaScore100": 60.8,
+      "rrpaExplanation": "P = 0.4(0.80) + 0.35(0.12) + 0.25(0.98) = 0.608 (60.8/100). Weight 4/5, 1 unique downstream item(s), missing status. Client signalled urgency (e.g., ASAP/soon) without a fixed calendar date (T = 0.85)."
+    },
+    {
+      "id": "Q-R-09",
+      "priorityRank": 5,
+      "priorityTier": "high",
+      "requirementId": "R-09",
+      "question": "What is your comfortable build budget range and expected monthly limit for hosting or third-party services?",
+      "whyItMatters": "Prevents proposing architecture or integrations outside financial constraints.",
+      "affectedRequirementIds": [],
+      "resolutionStatus": "unanswered",
+      "clientAnswer": "",
+      "updatedAt": null,
+      "suggestedResolutionNote": "P = 0.4(0.80) + 0.35(0.00) + 0.25(0.98) = 0.564 (56.4/100). Weight 4/5, 0 unique downstream item(s), missing status. Client signalled urgency (e.g., ASAP/soon) without a fixed calendar date (T = 0.85).",
+      "answerType": "numeric_or_range",
+      "suggestedOptions": [],
+      "rrpaScore100": 56.4,
+      "rrpaExplanation": "P = 0.4(0.80) + 0.35(0.00) + 0.25(0.98) = 0.564 (56.4/100). Weight 4/5, 0 unique downstream item(s), missing status. Client signalled urgency (e.g., ASAP/soon) without a fixed calendar date (T = 0.85)."
+    },
+    {
+      "id": "Q-R-07",
+      "priorityRank": 6,
+      "priorityTier": "high",
+      "requirementId": "R-07",
+      "question": "Does the app need offline viewing/sync, native push notifications, or SMS reminders?",
+      "whyItMatters": "Determines local storage strategy and messaging provider costs.",
+      "affectedRequirementIds": [],
+      "resolutionStatus": "unanswered",
+      "clientAnswer": "",
+      "updatedAt": null,
+      "suggestedResolutionNote": "P = 0.4(0.80) + 0.35(0.00) + 0.25(0.94) = 0.555 (55.5/100). Weight 4/5, 0 unique downstream item(s), missing status. Client signalled urgency (e.g., ASAP/soon) without a fixed calendar date (T = 0.85).",
+      "answerType": "text",
+      "suggestedOptions": [],
+      "rrpaScore100": 55.5,
+      "rrpaExplanation": "P = 0.4(0.80) + 0.35(0.00) + 0.25(0.94) = 0.555 (55.5/100). Weight 4/5, 0 unique downstream item(s), missing status. Client signalled urgency (e.g., ASAP/soon) without a fixed calendar date (T = 0.85)."
+    },
+    {
+      "id": "Q-R-03",
+      "priorityRank": 7,
+      "priorityTier": "high",
+      "requirementId": "R-03",
+      "question": "What is your target launch date, and are there interim dates for review or soft launch?",
+      "whyItMatters": "Without a concrete date, feature phasing and delivery commitments cannot be verified.",
+      "affectedRequirementIds": [
+        "R-01"
+      ],
+      "resolutionStatus": "unanswered",
+      "clientAnswer": "",
+      "updatedAt": null,
+      "suggestedResolutionNote": "P = 0.4(0.80) + 0.35(0.12) + 0.25(0.65) = 0.527 (52.7/100). Weight 4/5, 1 unique downstream item(s), unclear status. Client signalled urgency (e.g., ASAP/soon) without a fixed calendar date (T = 0.85).",
+      "answerType": "date_or_text",
+      "suggestedOptions": [],
+      "rrpaScore100": 52.7,
+      "rrpaExplanation": "P = 0.4(0.80) + 0.35(0.12) + 0.25(0.65) = 0.527 (52.7/100). Weight 4/5, 1 unique downstream item(s), unclear status. Client signalled urgency (e.g., ASAP/soon) without a fixed calendar date (T = 0.85)."
+    },
+    {
+      "id": "Q-R-01",
+      "priorityRank": 8,
+      "priorityTier": "medium",
+      "requirementId": "R-01",
+      "question": "What specific features from Uber do you require, and what specific improvements or new features does 'better' entail?",
+      "whyItMatters": "Without defined features, development effort, cost, and timelines cannot be estimated.",
+      "affectedRequirementIds": [],
+      "resolutionStatus": "unanswered",
+      "clientAnswer": "",
+      "updatedAt": null,
+      "suggestedResolutionNote": "P = 0.4(0.80) + 0.35(0.00) + 0.25(0.64) = 0.480 (48.0/100). Weight 4/5, 0 unique downstream item(s), unclear status. Client signalled urgency (e.g., ASAP/soon) without a fixed calendar date (T = 0.85).",
+      "answerType": "text",
+      "suggestedOptions": [],
+      "rrpaScore100": 48.0,
+      "rrpaExplanation": "P = 0.4(0.80) + 0.35(0.00) + 0.25(0.64) = 0.480 (48.0/100). Weight 4/5, 0 unique downstream item(s), unclear status. Client signalled urgency (e.g., ASAP/soon) without a fixed calendar date (T = 0.85)."
+    },
+    {
+      "id": "Q-R-02",
+      "priorityRank": 9,
+      "priorityTier": "medium",
+      "requirementId": "R-02",
+      "question": "Can you define specific UI/UX guidelines, performance benchmarks, budget limits, security compliance standards, and usability metrics?",
+      "whyItMatters": "Subjective quality attributes cannot be objectively tested or verified upon delivery.",
+      "affectedRequirementIds": [],
+      "resolutionStatus": "unanswered",
+      "clientAnswer": "",
+      "updatedAt": null,
+      "suggestedResolutionNote": "P = 0.4(0.40) + 0.35(0.00) + 0.25(0.59) = 0.308 (30.8/100). Weight 2/5, 0 unique downstream item(s), unclear status. Client signalled urgency (e.g., ASAP/soon) without a fixed calendar date (T = 0.85).",
+      "answerType": "text",
+      "suggestedOptions": [],
+      "rrpaScore100": 30.8,
+      "rrpaExplanation": "P = 0.4(0.40) + 0.35(0.00) + 0.25(0.59) = 0.308 (30.8/100). Weight 2/5, 0 unique downstream item(s), unclear status. Client signalled urgency (e.g., ASAP/soon) without a fixed calendar date (T = 0.85)."
+    }
+  ],
+  "readiness": {
+    "score": 0,
+    "maxScore": 100,
+    "status": "ready",
+    "isProvisional": false,
+    "assessment": "Blocked by critical requirement(s)",
+    "assessmentNote": "Numeric score is 0% (band: Not ready), but 1 critical unresolved blocker(s) (R-06) prevent labelling this project Ready for review.",
+    "readyAllowed": false,
+    "formulaId": "proposal_prs_v1",
+    "formulaNote": "Proposal formula (BuildWithBold.pdf Slide 6): Readiness (%) = 100 × SUM(w_i × s_i) / SUM(w_i), with w_i ∈ [1..5] and s_i = 1.0 for Confirmed, 0.0 for Unclear or Missing. Optional, irrelevant, and duplicate items are excluded.",
+    "totalWeight": 36,
+    "weightedConfirmed": 0,
+    "weightedUnclear": 10,
+    "weightedMissing": 26,
+    "criticalBlockerCount": 1,
+    "counts": {
+      "confirmed": 0,
+      "unclear": 3,
+      "missing": 6,
+      "total": 9
+    },
+    "criticalBlockerIds": [
+      "R-06"
+    ],
+    "categoryBreakdown": [
+      {
+        "category": "deliverable",
+        "confirmed": 0,
+        "unclear": 1,
+        "missing": 0
+      },
+      {
+        "category": "design",
+        "confirmed": 0,
+        "unclear": 1,
+        "missing": 0
+      },
+      {
+        "category": "timeline",
+        "confirmed": 0,
+        "unclear": 1,
+        "missing": 0
+      },
+      {
+        "category": "technical",
+        "confirmed": 0,
+        "unclear": 0,
+        "missing": 2
+      },
+      {
+        "category": "commercial",
+        "confirmed": 0,
+        "unclear": 0,
+        "missing": 2
+      },
+      {
+        "category": "feature",
+        "confirmed": 0,
+        "unclear": 0,
+        "missing": 1
+      },
+      {
+        "category": "responsibility",
+        "confirmed": 0,
+        "unclear": 0,
+        "missing": 1
+      }
+    ],
+    "categoryScores": [
+      {
+        "category": "commercial",
+        "score": 0.0,
+        "weightedConfirmed": 0,
+        "totalWeight": 9,
+        "confirmed": 0,
+        "unclear": 0,
+        "missing": 2
+      },
+      {
+        "category": "deliverable",
+        "score": 0.0,
+        "weightedConfirmed": 0,
+        "totalWeight": 4,
+        "confirmed": 0,
+        "unclear": 1,
+        "missing": 0
+      },
+      {
+        "category": "design",
+        "score": 0.0,
+        "weightedConfirmed": 0,
+        "totalWeight": 2,
+        "confirmed": 0,
+        "unclear": 1,
+        "missing": 0
+      },
+      {
+        "category": "feature",
+        "score": 0.0,
+        "weightedConfirmed": 0,
+        "totalWeight": 4,
+        "confirmed": 0,
+        "unclear": 0,
+        "missing": 1
+      },
+      {
+        "category": "responsibility",
+        "score": 0.0,
+        "weightedConfirmed": 0,
+        "totalWeight": 4,
+        "confirmed": 0,
+        "unclear": 0,
+        "missing": 1
+      },
+      {
+        "category": "technical",
+        "score": 0.0,
+        "weightedConfirmed": 0,
+        "totalWeight": 9,
+        "confirmed": 0,
+        "unclear": 0,
+        "missing": 2
+      },
+      {
+        "category": "timeline",
+        "score": 0.0,
+        "weightedConfirmed": 0,
+        "totalWeight": 4,
+        "confirmed": 0,
+        "unclear": 1,
+        "missing": 0
+      }
+    ],
+    "disclaimer": "Readiness reflects weighted requirement clarity inside the submitted scope only. It is not AI confidence, a probability of delivery success, or an industry benchmark."
+  },
+  "brief": {
+    "projectTitle": "Next-Gen Mobility App",
+    "generatedAt": "2026-12-31T10:48:01.545786Z",
+    "analysisMode": "ai_assisted",
+    "overview": {
+      "id": "brief-overview",
+      "label": "Project overview",
+      "value": "To be confirmed",
+      "isConfirmed": false,
+      "isUserEdited": false,
+      "sourceRequirementIds": [],
+      "defaultValue": "To be confirmed"
+    },
+    "objectives": [],
+    "timeline": {
+      "id": "brief-timeline",
+      "label": "Target launch timeline",
+      "value": "To be confirmed",
+      "isConfirmed": false,
+      "isUserEdited": false,
+      "sourceRequirementIds": [
+        "R-03"
+      ],
+      "defaultValue": "To be confirmed"
+    },
+    "confirmedScope": [],
+    "deliverables": [
+      {
+        "id": "del-1",
+        "label": "Ride-hailing application concept",
+        "detail": "To be confirmed (Build an application similar to Uber.)",
+        "isConfirmed": false,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-01"
+        ]
+      }
+    ],
+    "functionalRequirements": [
+      {
+        "id": "func-1",
+        "label": "Target mobile platforms and minimum OS versions",
+        "detail": "To be confirmed (Release scope across Android, iOS, or cross-platform frameworks is unstated.)",
+        "isConfirmed": false,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-06"
+        ]
+      },
+      {
+        "id": "func-2",
+        "label": "Technical architecture and backend infrastructure",
+        "detail": "To be confirmed (Define the technology stack, hosting, database, and API architecture for the mobility application.)",
+        "isConfirmed": false,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-04"
+        ]
+      },
+      {
+        "id": "func-3",
+        "label": "Offline access, push notifications, and device permissions",
+        "detail": "To be confirmed (Behaviour without connectivity and native permission requirements are unstated.)",
+        "isConfirmed": false,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-07"
+        ]
+      },
+      {
+        "id": "func-4",
+        "label": "Modern design standard",
+        "detail": "To be confirmed (Design should be modern.)",
+        "isConfirmed": false,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-02"
+        ]
+      }
+    ],
+    "constraints": [
+      {
+        "id": "con-1",
+        "label": "Payment gateway and commercial model",
+        "detail": "To be confirmed (Define how transactions, driver payouts, and user payments will be processed.)",
+        "isConfirmed": false,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-05"
+        ]
+      },
+      {
+        "id": "con-2",
+        "label": "Budget range and ongoing cost expectations",
+        "detail": "To be confirmed (No build budget ceiling or recurring hosting/tool budget was specified.)",
+        "isConfirmed": false,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-09"
+        ]
+      }
+    ],
+    "responsibilities": [
+      {
+        "id": "resp-1",
+        "label": "App store publishing and developer account ownership",
+        "detail": "To be confirmed (Unclear whether Google Play and Apple Developer accounts already exist under client ownership.)",
+        "isConfirmed": false,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-08"
+        ]
+      }
+    ],
+    "unresolvedDetails": [
+      {
+        "id": "unres-1",
+        "label": "Target mobile platforms and minimum OS versions",
+        "detail": "To be confirmed (Release scope across Android, iOS, or cross-platform frameworks is unstated.)",
+        "isConfirmed": false,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-06"
+        ]
+      },
+      {
+        "id": "unres-2",
+        "label": "App store publishing and developer account ownership",
+        "detail": "To be confirmed (Unclear whether Google Play and Apple Developer accounts already exist under client ownership.)",
+        "isConfirmed": false,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-08"
+        ]
+      },
+      {
+        "id": "unres-3",
+        "label": "Payment gateway and commercial model",
+        "detail": "To be confirmed (Define how transactions, driver payouts, and user payments will be processed.)",
+        "isConfirmed": false,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-05"
+        ]
+      },
+      {
+        "id": "unres-4",
+        "label": "Technical architecture and backend infrastructure",
+        "detail": "To be confirmed (Define the technology stack, hosting, database, and API architecture for the mobility application.)",
+        "isConfirmed": false,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-04"
+        ]
+      },
+      {
+        "id": "unres-5",
+        "label": "Budget range and ongoing cost expectations",
+        "detail": "To be confirmed (No build budget ceiling or recurring hosting/tool budget was specified.)",
+        "isConfirmed": false,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-09"
+        ]
+      },
+      {
+        "id": "unres-6",
+        "label": "Offline access, push notifications, and device permissions",
+        "detail": "To be confirmed (Behaviour without connectivity and native permission requirements are unstated.)",
+        "isConfirmed": false,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-07"
+        ]
+      },
+      {
+        "id": "unres-7",
+        "label": "ASAP timeline",
+        "detail": "To be confirmed (Complete the project as soon as possible.)",
+        "isConfirmed": false,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-03"
+        ]
+      },
+      {
+        "id": "unres-8",
+        "label": "Ride-hailing application concept",
+        "detail": "To be confirmed (Build an application similar to Uber.)",
+        "isConfirmed": false,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-01"
+        ]
+      },
+      {
+        "id": "unres-9",
+        "label": "Modern design standard",
+        "detail": "To be confirmed (Design should be modern.)",
+        "isConfirmed": false,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-02"
+        ]
+      }
+    ],
+    "deliverablesChecklist": [
+      {
+        "id": "CHK-01",
+        "label": "App store publishing and developer account ownership (pending Q-R-08)",
+        "requirementId": "R-08",
+        "status": "missing",
+        "completed": false
+      },
+      {
+        "id": "CHK-02",
+        "label": "Offline access, push notifications, and device permissions (pending Q-R-07)",
+        "requirementId": "R-07",
+        "status": "missing",
+        "completed": false
+      },
+      {
+        "id": "CHK-03",
+        "label": "Ride-hailing application concept (pending Q-R-01)",
+        "requirementId": "R-01",
+        "status": "unclear",
+        "completed": false
+      }
+    ]
+  },
+  "metadata": {
+    "fallbackUsed": false,
+    "fallbackReason": null,
+    "attemptedProviders": [
+      {
+        "provider": "gemini",
+        "outcome": "succeeded",
+        "durationMs": 4436,
+        "errorCode": null,
+        "note": "Model: gemini-3.5-flash-lite"
+      }
+    ],
+    "processingDurationMs": 4436,
+    "promptVersion": "extraction-v1.0.0",
+    "modelUsed": "gemini-3.5-flash-lite",
+    "injectionSignalsDetected": 0,
+    "evidenceRejectedCount": 0,
+    "evidenceDowngradedCount": 0,
+    "capabilities": {
+      "extraction": "live_ai",
+      "evidenceVerification": "verified_utf16",
+      "readinessScoring": "deterministic_prs_v1",
+      "dependencyIntelligence": "deterministic_networkx_v1",
+      "rrpaRanking": "deterministic_rrpa_v1",
+      "clarificationQuestions": "prioritised_deterministic"
+    },
+    "limitations": [
+      "Readiness Score and RRPA follow the Round 1 proposal heuristics (BuildWithBold.pdf Slide 6) and are project-specific indicators, not scientifically validated predictive models.",
+      "AI-assisted extraction can miss implied constraints or misclassify ambiguous wording; verify every highlighted quote against the unchanged client request."
+    ]
+  }
+}

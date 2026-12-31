@@ -1,0 +1,268 @@
+@import "tailwindcss";
+
+@theme {
+  /* Brand palette (fixed) */
+  --color-olive: #3d4b2d;
+  --color-olive-hover: #313d24;
+  --color-olive-active: #27311c;
+  --color-cream: #f5f7ef;
+  --color-sage: #dce5d3;
+  --color-sage-soft: #ebf0e6;
+  --color-sage-tint: #eef2e8;
+  --color-ink: #20291b;
+  --color-ink-secondary: #46523d;
+  --color-ink-muted: #5b6652;
+  --color-surface: #ffffff;
+  --color-border: #d5ddd0;
+  --color-border-strong: #bac5b2;
+
+  /* Semantic status palette (restrained, WCAG AA verified) */
+  --color-confirmed-ink: #254d2f;
+  --color-confirmed-bg: #e4efe6;
+  --color-confirmed-border: #b8cebc;
+  --color-unclear-ink: #75490c;
+  --color-unclear-bg: #fbf1dc;
+  --color-unclear-border: #e0c796;
+  --color-missing-ink: #842922;
+  --color-missing-bg: #f9e8e6;
+  --color-missing-border: #dcbab5;
+
+  /* Evidence highlight palette */
+  --color-ev-confirmed-hover: #e7f0e7;
+  --color-ev-confirmed-active: #dce5d3;
+  --color-ev-confirmed-line: #5b7f60;
+  --color-ev-unclear-hover: #faf0d8;
+  --color-ev-unclear-active: #f4dfaf;
+  --color-ev-unclear-line: #b28232;
+
+  /* Typography (strictly 2 families) */
+  --font-sans: "Manrope", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-serif: "Newsreader", Georgia, Cambria, "Times New Roman", serif;
+
+  /* Motion */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Elevation (minimal neutral shadow) */
+  --shadow-sheet: 0 1px 2px rgba(32, 41, 27, 0.05);
+  --shadow-popover: 0 8px 24px rgba(32, 41, 27, 0.08);
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    font-family: var(--font-sans);
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+    scroll-padding-top: 96px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+  }
+
+  h1,
+  h2 {
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-olive);
+    outline-offset: 2px;
+  }
+
+  button:not(:disabled),
+  a[href] {
+    cursor: pointer;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.editorial-title {
+  font-family: var(--font-serif);
+  font-optical-sizing: auto;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 8px;
+  z-index: 60;
+  background-color: var(--color-olive);
+  color: var(--color-surface);
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.skip-link:focus {
+  left: 16px;
+}
+
+/* Evidence spans inside the unchanged client request */
+.evidence-span {
+  display: inline;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  border-radius: 2px;
+  padding: 1px 0;
+  transition: background-color 150ms var(--ease-editorial),
+    border-color 150ms var(--ease-editorial),
+    color 150ms var(--ease-editorial);
+}
+
+/* Subtle olive-tinted thin scrollbars inside dense panes */
+.overflow-y-auto,
+.overflow-x-auto {
+  scrollbar-width: thin;
+  scrollbar-color: #bac5b2 transparent;
+}
+
+.evidence-span-confirmed {
+  border-bottom: 1.5px solid var(--color-ev-confirmed-line);
+  background-color: transparent;
+}
+
+.evidence-span-confirmed:hover,
+.evidence-span-confirmed:focus-visible {
+  background-color: var(--color-ev-confirmed-hover);
+}
+
+.evidence-span-confirmed[data-active="true"] {
+  background-color: var(--color-ev-confirmed-active);
+  border-bottom: 2px solid var(--color-confirmed-ink);
+  color: var(--color-ink);
+}
+
+.evidence-span-unclear {
+  border-bottom: 1.5px dashed var(--color-ev-unclear-line);
+  background-color: transparent;
+}
+
+.evidence-span-unclear:hover,
+.evidence-span-unclear:focus-visible {
+  background-color: var(--color-ev-unclear-hover);
+}
+
+.evidence-span-unclear[data-active="true"] {
+  background-color: var(--color-ev-unclear-active);
+  border-bottom: 2px solid var(--color-unclear-ink);
+  color: var(--color-ink);
+}
+
+/* Subtle React Flow styling matching BriefReady palette */
+.react-flow {
+  color-scheme: light !important;
+  background-color: var(--color-cream) !important;
+  --xy-background-color: var(--color-cream) !important;
+  --xy-background-color-default: var(--color-cream) !important;
+  --xy-edge-label-background-color-default: #f5f7ef !important;
+  --xy-edge-label-color-default: #20291b !important;
+  color: var(--color-ink) !important;
+}
+
+.react-flow__node {
+  font-family: var(--font-sans);
+}
+
+.react-flow__controls {
+  box-shadow: var(--shadow-sheet) !important;
+  border: 1px solid var(--color-border) !important;
+  border-radius: 8px !important;
+  overflow: hidden;
+}
+
+.react-flow__controls-button {
+  background-color: var(--color-surface) !important;
+  border-bottom-color: var(--color-border) !important;
+  color: var(--color-ink) !important;
+}
+
+.react-flow__controls-button:hover {
+  background-color: var(--color-sage-soft) !important;
+}
+
+.react-flow__attribution {
+  font-size: 10px !important;
+  background-color: rgba(245, 247, 239, 0.9) !important;
+  color: var(--color-ink-muted) !important;
+}
+
+@keyframes subtle-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-subtle-rise {
+  animation: subtle-rise 280ms var(--ease-editorial) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Clean print-to-PDF styling for the Final Project Brief */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 16mm 14mm;
+  }
+
+  html,
+  body,
+  main,
+  #root,
+  .bg-cream {
+    background-color: #ffffff !important;
+    background: #ffffff !important;
+    color: #20291b !important;
+    font-size: 10.5pt;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-sheet {
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: none !important;
+    background: #ffffff !important;
+  }
+
+  .print-avoid-break {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  textarea,
+  input {
+    border: none !important;
+    background: transparent !important;
+    padding: 0 !important;
+    resize: none !important;
+  }
+}

@@ -1,0 +1,61 @@
+# Dependencies
+node_modules/
+frontend/node_modules/
+.pnp
+.pnp.js
+
+# Build outputs
+dist/
+frontend/dist/
+build/
+*.tsbuildinfo
+
+# Environment and secrets
+.env
+.env.local
+.env.*.local
+backend/.env
+frontend/.env
+*.pem
+*.key
+
+# Python / future backend
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Logs and temporary files
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.log
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea/
+
+# Test and screenshot artifacts
+coverage/
+playwright-report/
+frontend/playwright-report/
+test-results/
+frontend/test-results/
+unslop-story/
+docs/qa/evidence/tc-01_gemini_fail_raw.txt
+docs/qa/evidence/tc-06_pdf_page_*.png
+docs/qa/evidence/tc-06_stage6_p*.png
+docs/qa/evidence/tc-06_tamil_multipage_brief.pdf
+
+# Local-only third-party agent skills (kept locally on disk; attributed in README.md)
+.agents/

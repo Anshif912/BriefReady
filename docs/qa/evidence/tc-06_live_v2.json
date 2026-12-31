@@ -1,0 +1,1114 @@
+{
+  "schemaVersion": "1.2.0-stage4",
+  "analysisId": "analysis-9753145620ce",
+  "mode": "ai_assisted",
+  "provider": "gemini",
+  "degradedReason": null,
+  "generatedAt": "2026-12-31T10:56:41.063430Z",
+  "warnings": [
+    "Successfully extracted bilingual requirements in Tamil and English.",
+    "Correctly categorized optional QR code attendance and noted undecided payment method."
+  ],
+  "projectRequest": {
+    "id": "req-dd88944214",
+    "projectName": "College Event Management Website",
+    "projectDomain": "education_platform",
+    "rawText": "எங்களுக்கு ஒரு college event management website வேண்டும். Students online registration பண்ண முடியணும். Registration fee ₹100. Payment method இன்னும் decide பண்ணல. Admin dashboard-ல் participant details export பண்ணணும். Website English மற்றும் Tamil இரண்டிலும் இருக்கணும். Design modern-ஆவும் simple-ஆவும் இருக்கணும். Event February 20, 2027 அன்று நடக்கும். Website event-க்கு இரண்டு வாரங்களுக்கு முன்னாடி ready ஆகணும். 📅 QR code attendance optional.",
+    "characterCount": 450,
+    "submittedAt": "2026-12-31T10:56:41.063430Z",
+    "isSample": false
+  },
+  "requirements": [
+    {
+      "id": "R-09",
+      "title": "Payment method selection",
+      "category": "commercial",
+      "status": "unclear",
+      "description": "Payment method has not been decided yet.",
+      "evidence": [
+        {
+          "id": "EV-04",
+          "quote": "Payment method இன்னும் decide பண்ணல.",
+          "startOffset": 126,
+          "endOffset": 162,
+          "ambiguityTerms": [
+            "இன்னும் decide பண்ணல"
+          ],
+          "note": null,
+          "offsetVerified": true,
+          "supportCheck": "supported"
+        }
+      ],
+      "clarificationAnswer": null,
+      "explanation": "The specific payment gateway or method is undecided, making technical implementation impossible without clarification.",
+      "ambiguityFlags": [
+        "இன்னும் decide பண்ணல"
+      ],
+      "relatedQuestionId": "Q-R-09",
+      "origin": "source",
+      "excludedFromScore": false,
+      "importanceWeight": 5,
+      "weightReason": "Critical project decision (payment) with broad architectural or scope impact.",
+      "priorityRank": 1,
+      "priorityTier": "high",
+      "rrpaScorePlaceholder": 59.1,
+      "rrpa": {
+        "formulaId": "proposal_rrpa_v1",
+        "rawScore": 0.591389,
+        "score100": 59.1,
+        "tier": "high",
+        "criticality": 1.0,
+        "dependencyImpact": 0.1111,
+        "reworkRisk": 0.61,
+        "uncertaintyFactor": 0.5,
+        "timeSensitivity": 0.4,
+        "deadlineState": "explicit_later",
+        "weightedCriticality": 0.4,
+        "weightedDependency": 0.0389,
+        "weightedRework": 0.1525,
+        "explanation": "P = 0.4(1.00) + 0.35(0.11) + 0.25(0.61) = 0.591 (59.1/100). Weight 5/5, 1 unique downstream item(s), unclear status. Explicit date 2027-02-20 is >35 days out (T = 0.4)."
+      },
+      "isCriticalBlocker": false,
+      "directDownstreamCount": 1,
+      "transitiveDownstreamCount": 1,
+      "blockedByIds": [],
+      "missingRuleSource": null
+    },
+    {
+      "id": "R-11",
+      "title": "Hosting and domain ownership",
+      "category": "responsibility",
+      "status": "missing",
+      "description": "Unspecified hosting and domain provider setup and responsibility.",
+      "evidence": [],
+      "clarificationAnswer": null,
+      "explanation": "The client request does not state who provides hosting or domain registration.",
+      "ambiguityFlags": [],
+      "relatedQuestionId": "Q-R-11",
+      "origin": "domain_rule",
+      "excludedFromScore": false,
+      "importanceWeight": 3,
+      "weightReason": "Launch-week DNS access and billing ownership prevent handover delays.",
+      "priorityRank": 2,
+      "priorityTier": "medium",
+      "rrpaScorePlaceholder": 45.2,
+      "rrpa": {
+        "formulaId": "proposal_rrpa_v1",
+        "rawScore": 0.451875,
+        "score100": 45.2,
+        "tier": "medium",
+        "criticality": 0.6,
+        "dependencyImpact": 0.0,
+        "reworkRisk": 0.8475,
+        "uncertaintyFactor": 1.0,
+        "timeSensitivity": 0.4,
+        "deadlineState": "explicit_later",
+        "weightedCriticality": 0.24,
+        "weightedDependency": 0.0,
+        "weightedRework": 0.2119,
+        "explanation": "P = 0.4(0.60) + 0.35(0.00) + 0.25(0.85) = 0.452 (45.2/100). Weight 3/5, 0 unique downstream item(s), missing status. Explicit date 2027-02-20 is >35 days out (T = 0.4)."
+      },
+      "isCriticalBlocker": false,
+      "directDownstreamCount": 0,
+      "transitiveDownstreamCount": 0,
+      "blockedByIds": [],
+      "missingRuleSource": "The client request does not state who provides hosting or domain registration."
+    },
+    {
+      "id": "R-10",
+      "title": "Modern and simple design",
+      "category": "design",
+      "status": "unclear",
+      "description": "Design should be modern and simple.",
+      "evidence": [
+        {
+          "id": "EV-07",
+          "quote": "Design modern-ஆவும் simple-ஆவும் இருக்கணும்.",
+          "startOffset": 272,
+          "endOffset": 316,
+          "ambiguityTerms": [
+            "modern-ஆவும்",
+            "simple-ஆவும்"
+          ],
+          "note": null,
+          "offsetVerified": true,
+          "supportCheck": "supported"
+        }
+      ],
+      "clarificationAnswer": null,
+      "explanation": "Terms like modern and simple are subjective and lack specific UI/UX guidelines or reference examples.",
+      "ambiguityFlags": [
+        "modern-ஆவும்",
+        "simple-ஆவும்"
+      ],
+      "relatedQuestionId": "Q-R-10",
+      "origin": "source",
+      "excludedFromScore": false,
+      "importanceWeight": 2,
+      "weightReason": "Supporting visual preference with lower architectural blast radius.",
+      "priorityRank": 3,
+      "priorityTier": "medium",
+      "rrpaScorePlaceholder": 29.1,
+      "rrpa": {
+        "formulaId": "proposal_rrpa_v1",
+        "rawScore": 0.290625,
+        "score100": 29.1,
+        "tier": "medium",
+        "criticality": 0.4,
+        "dependencyImpact": 0.0,
+        "reworkRisk": 0.5225,
+        "uncertaintyFactor": 0.5,
+        "timeSensitivity": 0.4,
+        "deadlineState": "explicit_later",
+        "weightedCriticality": 0.16,
+        "weightedDependency": 0.0,
+        "weightedRework": 0.1306,
+        "explanation": "P = 0.4(0.40) + 0.35(0.00) + 0.25(0.52) = 0.291 (29.1/100). Weight 2/5, 0 unique downstream item(s), unclear status. Explicit date 2027-02-20 is >35 days out (T = 0.4)."
+      },
+      "isCriticalBlocker": false,
+      "directDownstreamCount": 0,
+      "transitiveDownstreamCount": 0,
+      "blockedByIds": [],
+      "missingRuleSource": null
+    },
+    {
+      "id": "R-01",
+      "title": "College event management website",
+      "category": "deliverable",
+      "status": "confirmed",
+      "description": "Development of a college event management website.",
+      "evidence": [
+        {
+          "id": "EV-01",
+          "quote": "எங்களுக்கு ஒரு college event management website வேண்டும்.",
+          "startOffset": 0,
+          "endOffset": 57,
+          "ambiguityTerms": [],
+          "note": null,
+          "offsetVerified": true,
+          "supportCheck": "supported"
+        }
+      ],
+      "clarificationAnswer": null,
+      "explanation": "Grounded verbatim in the original client request.",
+      "ambiguityFlags": [],
+      "relatedQuestionId": null,
+      "origin": "source",
+      "excludedFromScore": false,
+      "importanceWeight": 4,
+      "weightReason": "Major user-facing deliverable defining core project scope.",
+      "priorityRank": 4,
+      "priorityTier": "low",
+      "rrpaScorePlaceholder": 0.0,
+      "rrpa": {
+        "formulaId": "proposal_rrpa_v1",
+        "rawScore": 0.0,
+        "score100": 0.0,
+        "tier": "low",
+        "criticality": 0.8,
+        "dependencyImpact": 0.0,
+        "reworkRisk": 0.0,
+        "uncertaintyFactor": 0.0,
+        "timeSensitivity": 0.4,
+        "deadlineState": "explicit_later",
+        "weightedCriticality": 0.32,
+        "weightedDependency": 0.0,
+        "weightedRework": 0.0,
+        "explanation": "Confirmed requirement (weight 4/5); no clarification priority needed (P = 0.000). Downstream items: 0."
+      },
+      "isCriticalBlocker": false,
+      "directDownstreamCount": 0,
+      "transitiveDownstreamCount": 0,
+      "blockedByIds": [],
+      "missingRuleSource": null
+    },
+    {
+      "id": "R-02",
+      "title": "Student online registration",
+      "category": "feature",
+      "status": "confirmed",
+      "description": "Students must be able to register online.",
+      "evidence": [
+        {
+          "id": "EV-02",
+          "quote": "Students online registration பண்ண முடியணும்.",
+          "startOffset": 58,
+          "endOffset": 102,
+          "ambiguityTerms": [],
+          "note": null,
+          "offsetVerified": true,
+          "supportCheck": "supported"
+        }
+      ],
+      "clarificationAnswer": null,
+      "explanation": "Grounded verbatim in the original client request.",
+      "ambiguityFlags": [],
+      "relatedQuestionId": null,
+      "origin": "source",
+      "excludedFromScore": false,
+      "importanceWeight": 5,
+      "weightReason": "Critical architectural boundary governing auth, dashboards, and grading.",
+      "priorityRank": 5,
+      "priorityTier": "low",
+      "rrpaScorePlaceholder": 0.0,
+      "rrpa": {
+        "formulaId": "proposal_rrpa_v1",
+        "rawScore": 0.0,
+        "score100": 0.0,
+        "tier": "low",
+        "criticality": 1.0,
+        "dependencyImpact": 0.0,
+        "reworkRisk": 0.0,
+        "uncertaintyFactor": 0.0,
+        "timeSensitivity": 0.4,
+        "deadlineState": "explicit_later",
+        "weightedCriticality": 0.4,
+        "weightedDependency": 0.0,
+        "weightedRework": 0.0,
+        "explanation": "Confirmed requirement (weight 5/5); no clarification priority needed (P = 0.000). Downstream items: 0."
+      },
+      "isCriticalBlocker": false,
+      "directDownstreamCount": 0,
+      "transitiveDownstreamCount": 0,
+      "blockedByIds": [],
+      "missingRuleSource": null
+    },
+    {
+      "id": "R-03",
+      "title": "Registration fee",
+      "category": "commercial",
+      "status": "confirmed",
+      "description": "Registration fee is set to ₹100.",
+      "evidence": [
+        {
+          "id": "EV-03",
+          "quote": "Registration fee ₹100.",
+          "startOffset": 103,
+          "endOffset": 125,
+          "ambiguityTerms": [],
+          "note": null,
+          "offsetVerified": true,
+          "supportCheck": "supported"
+        }
+      ],
+      "clarificationAnswer": null,
+      "explanation": "Grounded verbatim in the original client request.",
+      "ambiguityFlags": [],
+      "relatedQuestionId": null,
+      "origin": "source",
+      "excludedFromScore": false,
+      "importanceWeight": 4,
+      "weightReason": "Budget dictates custom development vs. hosted platform trade-offs.",
+      "priorityRank": 6,
+      "priorityTier": "low",
+      "rrpaScorePlaceholder": 0.0,
+      "rrpa": {
+        "formulaId": "proposal_rrpa_v1",
+        "rawScore": 0.0,
+        "score100": 0.0,
+        "tier": "low",
+        "criticality": 0.8,
+        "dependencyImpact": 0.0,
+        "reworkRisk": 0.0,
+        "uncertaintyFactor": 0.0,
+        "timeSensitivity": 0.4,
+        "deadlineState": "explicit_later",
+        "weightedCriticality": 0.32,
+        "weightedDependency": 0.0,
+        "weightedRework": 0.0,
+        "explanation": "Confirmed requirement (weight 4/5); no clarification priority needed (P = 0.000). Downstream items: 0."
+      },
+      "isCriticalBlocker": false,
+      "directDownstreamCount": 0,
+      "transitiveDownstreamCount": 0,
+      "blockedByIds": [
+        "R-09"
+      ],
+      "missingRuleSource": null
+    },
+    {
+      "id": "R-04",
+      "title": "Admin dashboard participant export",
+      "category": "feature",
+      "status": "confirmed",
+      "description": "Admin dashboard must allow exporting participant details.",
+      "evidence": [
+        {
+          "id": "EV-05",
+          "quote": "Admin dashboard-ல் participant details export பண்ணணும்.",
+          "startOffset": 163,
+          "endOffset": 218,
+          "ambiguityTerms": [],
+          "note": null,
+          "offsetVerified": true,
+          "supportCheck": "supported"
+        }
+      ],
+      "clarificationAnswer": null,
+      "explanation": "Grounded verbatim in the original client request.",
+      "ambiguityFlags": [],
+      "relatedQuestionId": null,
+      "origin": "source",
+      "excludedFromScore": false,
+      "importanceWeight": 5,
+      "weightReason": "Critical project decision (roles permissions) with broad architectural or scope impact.",
+      "priorityRank": 7,
+      "priorityTier": "low",
+      "rrpaScorePlaceholder": 0.0,
+      "rrpa": {
+        "formulaId": "proposal_rrpa_v1",
+        "rawScore": 0.0,
+        "score100": 0.0,
+        "tier": "low",
+        "criticality": 1.0,
+        "dependencyImpact": 0.0,
+        "reworkRisk": 0.0,
+        "uncertaintyFactor": 0.0,
+        "timeSensitivity": 0.4,
+        "deadlineState": "explicit_later",
+        "weightedCriticality": 0.4,
+        "weightedDependency": 0.0,
+        "weightedRework": 0.0,
+        "explanation": "Confirmed requirement (weight 5/5); no clarification priority needed (P = 0.000). Downstream items: 0."
+      },
+      "isCriticalBlocker": false,
+      "directDownstreamCount": 0,
+      "transitiveDownstreamCount": 0,
+      "blockedByIds": [],
+      "missingRuleSource": null
+    },
+    {
+      "id": "R-05",
+      "title": "Bilingual support",
+      "category": "feature",
+      "status": "confirmed",
+      "description": "Website must be available in both English and Tamil.",
+      "evidence": [
+        {
+          "id": "EV-06",
+          "quote": "Website English மற்றும் Tamil இரண்டிலும் இருக்கணும்.",
+          "startOffset": 219,
+          "endOffset": 271,
+          "ambiguityTerms": [],
+          "note": null,
+          "offsetVerified": true,
+          "supportCheck": "supported"
+        }
+      ],
+      "clarificationAnswer": null,
+      "explanation": "Grounded verbatim in the original client request.",
+      "ambiguityFlags": [],
+      "relatedQuestionId": null,
+      "origin": "source",
+      "excludedFromScore": false,
+      "importanceWeight": 3,
+      "weightReason": "Standard functional requirement affecting product capability.",
+      "priorityRank": 8,
+      "priorityTier": "low",
+      "rrpaScorePlaceholder": 0.0,
+      "rrpa": {
+        "formulaId": "proposal_rrpa_v1",
+        "rawScore": 0.0,
+        "score100": 0.0,
+        "tier": "low",
+        "criticality": 0.6,
+        "dependencyImpact": 0.0,
+        "reworkRisk": 0.0,
+        "uncertaintyFactor": 0.0,
+        "timeSensitivity": 0.4,
+        "deadlineState": "explicit_later",
+        "weightedCriticality": 0.24,
+        "weightedDependency": 0.0,
+        "weightedRework": 0.0,
+        "explanation": "Confirmed requirement (weight 3/5); no clarification priority needed (P = 0.000). Downstream items: 0."
+      },
+      "isCriticalBlocker": false,
+      "directDownstreamCount": 0,
+      "transitiveDownstreamCount": 0,
+      "blockedByIds": [],
+      "missingRuleSource": null
+    },
+    {
+      "id": "R-06",
+      "title": "Event date",
+      "category": "timeline",
+      "status": "confirmed",
+      "description": "Event takes place on February 20, 2027.",
+      "evidence": [
+        {
+          "id": "EV-08",
+          "quote": "Event February 20, 2027 அன்று நடக்கும்.",
+          "startOffset": 317,
+          "endOffset": 356,
+          "ambiguityTerms": [],
+          "note": null,
+          "offsetVerified": true,
+          "supportCheck": "supported"
+        }
+      ],
+      "clarificationAnswer": null,
+      "explanation": "Grounded verbatim in the original client request.",
+      "ambiguityFlags": [],
+      "relatedQuestionId": null,
+      "origin": "source",
+      "excludedFromScore": false,
+      "importanceWeight": 4,
+      "weightReason": "Timeline milestones govern release phasing and sprint commitments.",
+      "priorityRank": 9,
+      "priorityTier": "low",
+      "rrpaScorePlaceholder": 0.0,
+      "rrpa": {
+        "formulaId": "proposal_rrpa_v1",
+        "rawScore": 0.0,
+        "score100": 0.0,
+        "tier": "low",
+        "criticality": 0.8,
+        "dependencyImpact": 0.1111,
+        "reworkRisk": 0.0,
+        "uncertaintyFactor": 0.0,
+        "timeSensitivity": 0.4,
+        "deadlineState": "explicit_later",
+        "weightedCriticality": 0.32,
+        "weightedDependency": 0.0389,
+        "weightedRework": 0.0,
+        "explanation": "Confirmed requirement (weight 4/5); no clarification priority needed (P = 0.000). Downstream items: 1."
+      },
+      "isCriticalBlocker": false,
+      "directDownstreamCount": 1,
+      "transitiveDownstreamCount": 1,
+      "blockedByIds": [],
+      "missingRuleSource": null
+    },
+    {
+      "id": "R-07",
+      "title": "Website delivery timeline",
+      "category": "timeline",
+      "status": "confirmed",
+      "description": "Website needs to be ready two weeks before the event.",
+      "evidence": [
+        {
+          "id": "EV-09",
+          "quote": "Website event-க்கு இரண்டு வாரங்களுக்கு முன்னாடி ready ஆகணும்.",
+          "startOffset": 357,
+          "endOffset": 418,
+          "ambiguityTerms": [],
+          "note": null,
+          "offsetVerified": true,
+          "supportCheck": "supported"
+        }
+      ],
+      "clarificationAnswer": null,
+      "explanation": "Grounded verbatim in the original client request.",
+      "ambiguityFlags": [],
+      "relatedQuestionId": null,
+      "origin": "source",
+      "excludedFromScore": false,
+      "importanceWeight": 5,
+      "weightReason": "Critical project decision (fulfilment) with broad architectural or scope impact.",
+      "priorityRank": 10,
+      "priorityTier": "low",
+      "rrpaScorePlaceholder": 0.0,
+      "rrpa": {
+        "formulaId": "proposal_rrpa_v1",
+        "rawScore": 0.0,
+        "score100": 0.0,
+        "tier": "low",
+        "criticality": 1.0,
+        "dependencyImpact": 0.0,
+        "reworkRisk": 0.0,
+        "uncertaintyFactor": 0.0,
+        "timeSensitivity": 0.4,
+        "deadlineState": "explicit_later",
+        "weightedCriticality": 0.4,
+        "weightedDependency": 0.0,
+        "weightedRework": 0.0,
+        "explanation": "Confirmed requirement (weight 5/5); no clarification priority needed (P = 0.000). Downstream items: 0."
+      },
+      "isCriticalBlocker": false,
+      "directDownstreamCount": 0,
+      "transitiveDownstreamCount": 0,
+      "blockedByIds": [],
+      "missingRuleSource": null
+    },
+    {
+      "id": "R-08",
+      "title": "QR code attendance (Optional)",
+      "category": "feature",
+      "status": "confirmed",
+      "description": "QR code attendance feature is optional.",
+      "evidence": [
+        {
+          "id": "EV-10",
+          "quote": "📅 QR code attendance optional.",
+          "startOffset": 419,
+          "endOffset": 450,
+          "ambiguityTerms": [],
+          "note": null,
+          "offsetVerified": true,
+          "supportCheck": "supported"
+        }
+      ],
+      "clarificationAnswer": null,
+      "explanation": "Grounded verbatim in the original client request.",
+      "ambiguityFlags": [],
+      "relatedQuestionId": null,
+      "origin": "source",
+      "excludedFromScore": true,
+      "importanceWeight": 5,
+      "weightReason": "Excluded from readiness score as optional or future scope.",
+      "priorityRank": 11,
+      "priorityTier": "low",
+      "rrpaScorePlaceholder": null,
+      "rrpa": null,
+      "isCriticalBlocker": false,
+      "directDownstreamCount": 0,
+      "transitiveDownstreamCount": 0,
+      "blockedByIds": [],
+      "missingRuleSource": null
+    }
+  ],
+  "dependencies": [
+    {
+      "id": "DEP-01",
+      "sourceId": "R-06",
+      "targetId": "R-07",
+      "type": "depends_on",
+      "label": "Delivery timeline depends on the event date anchor",
+      "reason": "Extracted relationship candidate (depends_on).",
+      "provenance": "inferred_candidate",
+      "isCritical": false,
+      "isAuthoritative": false
+    },
+    {
+      "id": "DEP-02",
+      "sourceId": "R-09",
+      "targetId": "R-03",
+      "type": "depends_on",
+      "label": "Payment method choice is required to process the registration fee",
+      "reason": "Extracted relationship candidate (depends_on).",
+      "provenance": "inferred_candidate",
+      "isCritical": false,
+      "isAuthoritative": false
+    }
+  ],
+  "dependencyAnalysis": {
+    "nodeCount": 10,
+    "edgeCount": 2,
+    "isAcyclic": true,
+    "cycles": [],
+    "stronglyConnectedGroups": [],
+    "topologicalOrder": [
+      "R-01",
+      "R-02",
+      "R-04",
+      "R-05",
+      "R-06",
+      "R-09",
+      "R-10",
+      "R-11",
+      "R-07",
+      "R-03"
+    ],
+    "criticalBlockerIds": []
+  },
+  "questions": [
+    {
+      "id": "Q-R-09",
+      "priorityRank": 1,
+      "priorityTier": "high",
+      "requirementId": "R-09",
+      "question": "Which specific payment gateways or methods should be integrated for collecting the ₹100 fee?",
+      "whyItMatters": "Required to implement checkout and payment collection functionality.",
+      "affectedRequirementIds": [
+        "R-03"
+      ],
+      "resolutionStatus": "unanswered",
+      "clientAnswer": "",
+      "updatedAt": null,
+      "suggestedResolutionNote": "P = 0.4(1.00) + 0.35(0.11) + 0.25(0.61) = 0.591 (59.1/100). Weight 5/5, 1 unique downstream item(s), unclear status. Explicit date 2027-02-20 is >35 days out (T = 0.4).",
+      "answerType": "text",
+      "suggestedOptions": [],
+      "rrpaScore100": 59.1,
+      "rrpaExplanation": "P = 0.4(1.00) + 0.35(0.11) + 0.25(0.61) = 0.591 (59.1/100). Weight 5/5, 1 unique downstream item(s), unclear status. Explicit date 2027-02-20 is >35 days out (T = 0.4)."
+    },
+    {
+      "id": "Q-R-11",
+      "priorityRank": 2,
+      "priorityTier": "medium",
+      "requirementId": "R-11",
+      "question": "Do you already own a domain name and hosting account, and who will manage renewals after launch?",
+      "whyItMatters": "Clarifies handover responsibilities and avoids deployment delays.",
+      "affectedRequirementIds": [],
+      "resolutionStatus": "unanswered",
+      "clientAnswer": "",
+      "updatedAt": null,
+      "suggestedResolutionNote": "P = 0.4(0.60) + 0.35(0.00) + 0.25(0.85) = 0.452 (45.2/100). Weight 3/5, 0 unique downstream item(s), missing status. Explicit date 2027-02-20 is >35 days out (T = 0.4).",
+      "answerType": "single_choice_or_text",
+      "suggestedOptions": [
+        "Client already owns domain & hosting",
+        "Developer helps purchase under client account",
+        "Not decided yet"
+      ],
+      "rrpaScore100": 45.2,
+      "rrpaExplanation": "P = 0.4(0.60) + 0.35(0.00) + 0.25(0.85) = 0.452 (45.2/100). Weight 3/5, 0 unique downstream item(s), missing status. Explicit date 2027-02-20 is >35 days out (T = 0.4)."
+    },
+    {
+      "id": "Q-R-10",
+      "priorityRank": 3,
+      "priorityTier": "medium",
+      "requirementId": "R-10",
+      "question": "Can you provide specific design guidelines, wireframes, or reference websites that represent your preferred modern and simple style?",
+      "whyItMatters": "Prevents subjective misalignment on visual aesthetics.",
+      "affectedRequirementIds": [],
+      "resolutionStatus": "unanswered",
+      "clientAnswer": "",
+      "updatedAt": null,
+      "suggestedResolutionNote": "P = 0.4(0.40) + 0.35(0.00) + 0.25(0.52) = 0.291 (29.1/100). Weight 2/5, 0 unique downstream item(s), unclear status. Explicit date 2027-02-20 is >35 days out (T = 0.4).",
+      "answerType": "text",
+      "suggestedOptions": [],
+      "rrpaScore100": 29.1,
+      "rrpaExplanation": "P = 0.4(0.40) + 0.35(0.00) + 0.25(0.52) = 0.291 (29.1/100). Weight 2/5, 0 unique downstream item(s), unclear status. Explicit date 2027-02-20 is >35 days out (T = 0.4)."
+    }
+  ],
+  "readiness": {
+    "score": 75,
+    "maxScore": 100,
+    "status": "ready",
+    "isProvisional": false,
+    "assessment": "Nearly ready",
+    "assessmentNote": "30 of 40 importance weight points are confirmed (7 unclear, 3 missing; both scored s_i = 0 under the proposal formula).",
+    "readyAllowed": false,
+    "formulaId": "proposal_prs_v1",
+    "formulaNote": "Proposal formula (BuildWithBold.pdf Slide 6): Readiness (%) = 100 × SUM(w_i × s_i) / SUM(w_i), with w_i ∈ [1..5] and s_i = 1.0 for Confirmed, 0.0 for Unclear or Missing. Optional, irrelevant, and duplicate items are excluded. Excluded 1 optional/duplicate item(s) from denominator.",
+    "totalWeight": 40,
+    "weightedConfirmed": 30,
+    "weightedUnclear": 7,
+    "weightedMissing": 3,
+    "criticalBlockerCount": 0,
+    "counts": {
+      "confirmed": 7,
+      "unclear": 2,
+      "missing": 1,
+      "total": 10
+    },
+    "criticalBlockerIds": [],
+    "categoryBreakdown": [
+      {
+        "category": "deliverable",
+        "confirmed": 1,
+        "unclear": 0,
+        "missing": 0
+      },
+      {
+        "category": "feature",
+        "confirmed": 3,
+        "unclear": 0,
+        "missing": 0
+      },
+      {
+        "category": "commercial",
+        "confirmed": 1,
+        "unclear": 1,
+        "missing": 0
+      },
+      {
+        "category": "timeline",
+        "confirmed": 2,
+        "unclear": 0,
+        "missing": 0
+      },
+      {
+        "category": "design",
+        "confirmed": 0,
+        "unclear": 1,
+        "missing": 0
+      },
+      {
+        "category": "responsibility",
+        "confirmed": 0,
+        "unclear": 0,
+        "missing": 1
+      }
+    ],
+    "categoryScores": [
+      {
+        "category": "commercial",
+        "score": 44.4,
+        "weightedConfirmed": 4,
+        "totalWeight": 9,
+        "confirmed": 1,
+        "unclear": 1,
+        "missing": 0
+      },
+      {
+        "category": "deliverable",
+        "score": 100.0,
+        "weightedConfirmed": 4,
+        "totalWeight": 4,
+        "confirmed": 1,
+        "unclear": 0,
+        "missing": 0
+      },
+      {
+        "category": "design",
+        "score": 0.0,
+        "weightedConfirmed": 0,
+        "totalWeight": 2,
+        "confirmed": 0,
+        "unclear": 1,
+        "missing": 0
+      },
+      {
+        "category": "feature",
+        "score": 100.0,
+        "weightedConfirmed": 13,
+        "totalWeight": 13,
+        "confirmed": 3,
+        "unclear": 0,
+        "missing": 0
+      },
+      {
+        "category": "responsibility",
+        "score": 0.0,
+        "weightedConfirmed": 0,
+        "totalWeight": 3,
+        "confirmed": 0,
+        "unclear": 0,
+        "missing": 1
+      },
+      {
+        "category": "timeline",
+        "score": 100.0,
+        "weightedConfirmed": 9,
+        "totalWeight": 9,
+        "confirmed": 2,
+        "unclear": 0,
+        "missing": 0
+      }
+    ],
+    "disclaimer": "Readiness reflects weighted requirement clarity inside the submitted scope only. It is not AI confidence, a probability of delivery success, or an industry benchmark."
+  },
+  "brief": {
+    "projectTitle": "College Event Management Website",
+    "generatedAt": "2026-12-31T10:56:41.063430Z",
+    "analysisMode": "ai_assisted",
+    "overview": {
+      "id": "brief-overview",
+      "label": "Project overview",
+      "value": "The project is a bilingual college event management website featuring online student registration, a ₹100 registration fee, an admin participant export dashboard, and a delivery deadline of February 6, 2027.",
+      "isConfirmed": true,
+      "isUserEdited": false,
+      "sourceRequirementIds": [
+        "R-01",
+        "R-02",
+        "R-03",
+        "R-04"
+      ],
+      "defaultValue": "The project is a bilingual college event management website featuring online student registration, a ₹100 registration fee, an admin participant export dashboard, and a delivery deadline of February 6, 2027."
+    },
+    "objectives": [
+      {
+        "id": "obj-1",
+        "label": "College event management website",
+        "detail": "Development of a college event management website.",
+        "isConfirmed": true,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-01"
+        ]
+      },
+      {
+        "id": "obj-2",
+        "label": "Student online registration",
+        "detail": "Students must be able to register online.",
+        "isConfirmed": true,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-02"
+        ]
+      },
+      {
+        "id": "obj-3",
+        "label": "Registration fee",
+        "detail": "Registration fee is set to ₹100.",
+        "isConfirmed": true,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-03"
+        ]
+      }
+    ],
+    "timeline": {
+      "id": "brief-timeline",
+      "label": "Target launch timeline",
+      "value": "Event takes place on February 20, 2027.; Website needs to be ready two weeks before the event.",
+      "isConfirmed": true,
+      "isUserEdited": false,
+      "sourceRequirementIds": [
+        "R-06",
+        "R-07"
+      ],
+      "defaultValue": "Event takes place on February 20, 2027.; Website needs to be ready two weeks before the event."
+    },
+    "confirmedScope": [
+      {
+        "id": "scope-1",
+        "label": "College event management website",
+        "detail": "Development of a college event management website.",
+        "isConfirmed": true,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-01"
+        ]
+      },
+      {
+        "id": "scope-2",
+        "label": "Student online registration",
+        "detail": "Students must be able to register online.",
+        "isConfirmed": true,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-02"
+        ]
+      },
+      {
+        "id": "scope-3",
+        "label": "Registration fee",
+        "detail": "Registration fee is set to ₹100.",
+        "isConfirmed": true,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-03"
+        ]
+      },
+      {
+        "id": "scope-4",
+        "label": "Admin dashboard participant export",
+        "detail": "Admin dashboard must allow exporting participant details.",
+        "isConfirmed": true,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-04"
+        ]
+      },
+      {
+        "id": "scope-5",
+        "label": "Bilingual support",
+        "detail": "Website must be available in both English and Tamil.",
+        "isConfirmed": true,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-05"
+        ]
+      },
+      {
+        "id": "scope-6",
+        "label": "Event date",
+        "detail": "Event takes place on February 20, 2027.",
+        "isConfirmed": true,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-06"
+        ]
+      },
+      {
+        "id": "scope-7",
+        "label": "Website delivery timeline",
+        "detail": "Website needs to be ready two weeks before the event.",
+        "isConfirmed": true,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-07"
+        ]
+      }
+    ],
+    "deliverables": [
+      {
+        "id": "del-1",
+        "label": "College event management website",
+        "detail": "Development of a college event management website.",
+        "isConfirmed": true,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-01"
+        ]
+      }
+    ],
+    "functionalRequirements": [
+      {
+        "id": "func-1",
+        "label": "Modern and simple design",
+        "detail": "To be confirmed (Design should be modern and simple.)",
+        "isConfirmed": false,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-10"
+        ]
+      },
+      {
+        "id": "func-2",
+        "label": "Student online registration",
+        "detail": "Students must be able to register online.",
+        "isConfirmed": true,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-02"
+        ]
+      },
+      {
+        "id": "func-3",
+        "label": "Admin dashboard participant export",
+        "detail": "Admin dashboard must allow exporting participant details.",
+        "isConfirmed": true,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-04"
+        ]
+      },
+      {
+        "id": "func-4",
+        "label": "Bilingual support",
+        "detail": "Website must be available in both English and Tamil.",
+        "isConfirmed": true,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-05"
+        ]
+      }
+    ],
+    "constraints": [
+      {
+        "id": "con-1",
+        "label": "Payment method selection",
+        "detail": "To be confirmed (Payment method has not been decided yet.)",
+        "isConfirmed": false,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-09"
+        ]
+      },
+      {
+        "id": "con-2",
+        "label": "Registration fee",
+        "detail": "Registration fee is set to ₹100.",
+        "isConfirmed": true,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-03"
+        ]
+      }
+    ],
+    "responsibilities": [
+      {
+        "id": "resp-1",
+        "label": "Hosting and domain ownership",
+        "detail": "To be confirmed (Unspecified hosting and domain provider setup and responsibility.)",
+        "isConfirmed": false,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-11"
+        ]
+      }
+    ],
+    "unresolvedDetails": [
+      {
+        "id": "unres-1",
+        "label": "Payment method selection",
+        "detail": "To be confirmed (Payment method has not been decided yet.)",
+        "isConfirmed": false,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-09"
+        ]
+      },
+      {
+        "id": "unres-2",
+        "label": "Hosting and domain ownership",
+        "detail": "To be confirmed (Unspecified hosting and domain provider setup and responsibility.)",
+        "isConfirmed": false,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-11"
+        ]
+      },
+      {
+        "id": "unres-3",
+        "label": "Modern and simple design",
+        "detail": "To be confirmed (Design should be modern and simple.)",
+        "isConfirmed": false,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-10"
+        ]
+      }
+    ],
+    "deliverablesChecklist": [
+      {
+        "id": "CHK-01",
+        "label": "Hosting and domain ownership (pending Q-R-11)",
+        "requirementId": "R-11",
+        "status": "missing",
+        "completed": false
+      },
+      {
+        "id": "CHK-02",
+        "label": "College event management website",
+        "requirementId": "R-01",
+        "status": "confirmed",
+        "completed": false
+      },
+      {
+        "id": "CHK-03",
+        "label": "Student online registration",
+        "requirementId": "R-02",
+        "status": "confirmed",
+        "completed": false
+      },
+      {
+        "id": "CHK-04",
+        "label": "Admin dashboard participant export",
+        "requirementId": "R-04",
+        "status": "confirmed",
+        "completed": false
+      },
+      {
+        "id": "CHK-05",
+        "label": "Bilingual support",
+        "requirementId": "R-05",
+        "status": "confirmed",
+        "completed": false
+      }
+    ]
+  },
+  "metadata": {
+    "fallbackUsed": false,
+    "fallbackReason": null,
+    "attemptedProviders": [
+      {
+        "provider": "gemini",
+        "outcome": "succeeded",
+        "durationMs": 5343,
+        "errorCode": null,
+        "note": "Model: gemini-3.5-flash-lite"
+      }
+    ],
+    "processingDurationMs": 5343,
+    "promptVersion": "extraction-v1.0.0",
+    "modelUsed": "gemini-3.5-flash-lite",
+    "injectionSignalsDetected": 0,
+    "evidenceRejectedCount": 0,
+    "evidenceDowngradedCount": 0,
+    "capabilities": {
+      "extraction": "live_ai",
+      "evidenceVerification": "verified_utf16",
+      "readinessScoring": "deterministic_prs_v1",
+      "dependencyIntelligence": "deterministic_networkx_v1",
+      "rrpaRanking": "deterministic_rrpa_v1",
+      "clarificationQuestions": "prioritised_deterministic"
+    },
+    "limitations": [
+      "Readiness Score and RRPA follow the Round 1 proposal heuristics (BuildWithBold.pdf Slide 6) and are project-specific indicators, not scientifically validated predictive models.",
+      "AI-assisted extraction can miss implied constraints or misclassify ambiguous wording; verify every highlighted quote against the unchanged client request."
+    ]
+  }
+}

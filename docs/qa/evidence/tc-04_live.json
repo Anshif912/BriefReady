@@ -1,0 +1,1202 @@
+{
+  "schemaVersion": "1.2.0-stage4",
+  "analysisId": "analysis-96a28bf2a422",
+  "mode": "ai_assisted",
+  "provider": "gemini",
+  "degradedReason": null,
+  "generatedAt": "2026-12-31T10:47:47.934098Z",
+  "warnings": [
+    "Successfully extracted explicit deliverables, features, asset responsibilities, and negative constraints.",
+    "Identified missing requirements related to design, hosting, and timeline."
+  ],
+  "projectRequest": {
+    "id": "req-06344e396a",
+    "projectName": "One-Page Photographer Portfolio",
+    "projectDomain": "Photography Portfolio Website",
+    "rawText": "Create a one-page portfolio website for a photographer. Include a gallery of 20 photographs, a short biography and a contact form. I will provide all photographs and text. No login, database, online payments or booking system is required.",
+    "characterCount": 238,
+    "submittedAt": "2026-12-31T10:47:47.934098Z",
+    "isSample": false
+  },
+  "requirements": [
+    {
+      "id": "R-11",
+      "title": "Budget range and ongoing cost expectations",
+      "category": "commercial",
+      "status": "missing",
+      "description": "No build budget ceiling or recurring hosting/tool budget was specified.",
+      "evidence": [],
+      "clarificationAnswer": null,
+      "explanation": "Budget dictates custom development vs. hosted platform trade-offs.",
+      "ambiguityFlags": [],
+      "relatedQuestionId": "Q-R-11",
+      "origin": "domain_rule",
+      "excludedFromScore": false,
+      "importanceWeight": 4,
+      "weightReason": "Budget dictates custom development vs. hosted platform trade-offs.",
+      "priorityRank": 1,
+      "priorityTier": "high",
+      "rrpaScorePlaceholder": 55.1,
+      "rrpa": {
+        "formulaId": "proposal_rrpa_v1",
+        "rawScore": 0.55125,
+        "score100": 55.1,
+        "tier": "high",
+        "criticality": 0.8,
+        "dependencyImpact": 0.0,
+        "reworkRisk": 0.925,
+        "uncertaintyFactor": 1.0,
+        "timeSensitivity": 0.5,
+        "deadlineState": "unknown",
+        "weightedCriticality": 0.32,
+        "weightedDependency": 0.0,
+        "weightedRework": 0.2312,
+        "explanation": "P = 0.4(0.80) + 0.35(0.00) + 0.25(0.92) = 0.551 (55.1/100). Weight 4/5, 0 unique downstream item(s), missing status. No deadline information supplied; neutral default T = 0.5 applied (no urgency fabricated)."
+      },
+      "isCriticalBlocker": false,
+      "directDownstreamCount": 0,
+      "transitiveDownstreamCount": 0,
+      "blockedByIds": [],
+      "missingRuleSource": "Freelance & Creative Portfolio Rule (GEN-BUDGET)"
+    },
+    {
+      "id": "R-09",
+      "title": "Project Timeline and Launch Date",
+      "category": "timeline",
+      "status": "missing",
+      "description": "No target launch date, deadline, or milestone schedule was provided.",
+      "evidence": [],
+      "clarificationAnswer": null,
+      "explanation": "No deadlines or timeframes were mentioned in the request.",
+      "ambiguityFlags": [],
+      "relatedQuestionId": "Q-R-09",
+      "origin": "domain_rule",
+      "excludedFromScore": false,
+      "importanceWeight": 4,
+      "weightReason": "Schedule bounds MVP scope, phasing, and sprint capacity.",
+      "priorityRank": 2,
+      "priorityTier": "high",
+      "rrpaScorePlaceholder": 54.5,
+      "rrpa": {
+        "formulaId": "proposal_rrpa_v1",
+        "rawScore": 0.545,
+        "score100": 54.5,
+        "tier": "high",
+        "criticality": 0.8,
+        "dependencyImpact": 0.0,
+        "reworkRisk": 0.9,
+        "uncertaintyFactor": 1.0,
+        "timeSensitivity": 0.5,
+        "deadlineState": "unknown",
+        "weightedCriticality": 0.32,
+        "weightedDependency": 0.0,
+        "weightedRework": 0.225,
+        "explanation": "P = 0.4(0.80) + 0.35(0.00) + 0.25(0.90) = 0.545 (54.5/100). Weight 4/5, 0 unique downstream item(s), missing status. No deadline information supplied; neutral default T = 0.5 applied (no urgency fabricated)."
+      },
+      "isCriticalBlocker": false,
+      "directDownstreamCount": 0,
+      "transitiveDownstreamCount": 0,
+      "blockedByIds": [],
+      "missingRuleSource": "No deadlines or timeframes were mentioned in the request."
+    },
+    {
+      "id": "R-08",
+      "title": "Hosting and Domain Setup",
+      "category": "technical",
+      "status": "missing",
+      "description": "Details regarding web hosting provider, domain name registration, and DNS management are missing.",
+      "evidence": [],
+      "clarificationAnswer": null,
+      "explanation": "The client mentioned building a website but did not specify where it will be hosted or who owns the domain.",
+      "ambiguityFlags": [],
+      "relatedQuestionId": "Q-R-08",
+      "origin": "domain_rule",
+      "excludedFromScore": false,
+      "importanceWeight": 3,
+      "weightReason": "Launch-week DNS access and billing ownership prevent handover delays.",
+      "priorityRank": 3,
+      "priorityTier": "medium",
+      "rrpaScorePlaceholder": 47.1,
+      "rrpa": {
+        "formulaId": "proposal_rrpa_v1",
+        "rawScore": 0.47125,
+        "score100": 47.1,
+        "tier": "medium",
+        "criticality": 0.6,
+        "dependencyImpact": 0.0,
+        "reworkRisk": 0.925,
+        "uncertaintyFactor": 1.0,
+        "timeSensitivity": 0.5,
+        "deadlineState": "unknown",
+        "weightedCriticality": 0.24,
+        "weightedDependency": 0.0,
+        "weightedRework": 0.2312,
+        "explanation": "P = 0.4(0.60) + 0.35(0.00) + 0.25(0.92) = 0.471 (47.1/100). Weight 3/5, 0 unique downstream item(s), missing status. No deadline information supplied; neutral default T = 0.5 applied (no urgency fabricated)."
+      },
+      "isCriticalBlocker": false,
+      "directDownstreamCount": 0,
+      "transitiveDownstreamCount": 0,
+      "blockedByIds": [],
+      "missingRuleSource": "The client mentioned building a website but did not specify where it will be hosted or who owns the domain."
+    },
+    {
+      "id": "R-10",
+      "title": "Self-editing and future project publishing workflow",
+      "category": "operations",
+      "status": "missing",
+      "description": "Unclear whether the owner needs a CMS to add projects independently.",
+      "evidence": [],
+      "clarificationAnswer": null,
+      "explanation": "Determines static build vs. headless CMS tooling.",
+      "ambiguityFlags": [],
+      "relatedQuestionId": "Q-R-10",
+      "origin": "domain_rule",
+      "excludedFromScore": false,
+      "importanceWeight": 3,
+      "weightReason": "Determines static build vs. headless CMS tooling.",
+      "priorityRank": 4,
+      "priorityTier": "medium",
+      "rrpaScorePlaceholder": 47.1,
+      "rrpa": {
+        "formulaId": "proposal_rrpa_v1",
+        "rawScore": 0.47125,
+        "score100": 47.1,
+        "tier": "medium",
+        "criticality": 0.6,
+        "dependencyImpact": 0.0,
+        "reworkRisk": 0.925,
+        "uncertaintyFactor": 1.0,
+        "timeSensitivity": 0.5,
+        "deadlineState": "unknown",
+        "weightedCriticality": 0.24,
+        "weightedDependency": 0.0,
+        "weightedRework": 0.2312,
+        "explanation": "P = 0.4(0.60) + 0.35(0.00) + 0.25(0.92) = 0.471 (47.1/100). Weight 3/5, 0 unique downstream item(s), missing status. No deadline information supplied; neutral default T = 0.5 applied (no urgency fabricated)."
+      },
+      "isCriticalBlocker": false,
+      "directDownstreamCount": 0,
+      "transitiveDownstreamCount": 0,
+      "blockedByIds": [],
+      "missingRuleSource": "Freelance & Creative Portfolio Rule (POR-CMS)"
+    },
+    {
+      "id": "R-07",
+      "title": "Visual Design and Styling",
+      "category": "design",
+      "status": "missing",
+      "description": "The aesthetic, color scheme, typography, and visual layout of the one-page portfolio have not been specified.",
+      "evidence": [],
+      "clarificationAnswer": null,
+      "explanation": "The client requested a portfolio website but omitted any visual design preferences, themes, or layout styles.",
+      "ambiguityFlags": [],
+      "relatedQuestionId": "Q-R-07",
+      "origin": "domain_rule",
+      "excludedFromScore": false,
+      "importanceWeight": 2,
+      "weightReason": "Supporting visual preference with lower architectural blast radius.",
+      "priorityRank": 5,
+      "priorityTier": "medium",
+      "rrpaScorePlaceholder": 36.9,
+      "rrpa": {
+        "formulaId": "proposal_rrpa_v1",
+        "rawScore": 0.369375,
+        "score100": 36.9,
+        "tier": "medium",
+        "criticality": 0.4,
+        "dependencyImpact": 0.0,
+        "reworkRisk": 0.8375,
+        "uncertaintyFactor": 1.0,
+        "timeSensitivity": 0.5,
+        "deadlineState": "unknown",
+        "weightedCriticality": 0.16,
+        "weightedDependency": 0.0,
+        "weightedRework": 0.2094,
+        "explanation": "P = 0.4(0.40) + 0.35(0.00) + 0.25(0.84) = 0.369 (36.9/100). Weight 2/5, 0 unique downstream item(s), missing status. No deadline information supplied; neutral default T = 0.5 applied (no urgency fabricated)."
+      },
+      "isCriticalBlocker": false,
+      "directDownstreamCount": 0,
+      "transitiveDownstreamCount": 0,
+      "blockedByIds": [],
+      "missingRuleSource": "The client requested a portfolio website but omitted any visual design preferences, themes, or layout styles."
+    },
+    {
+      "id": "R-01",
+      "title": "One-Page Portfolio Website",
+      "category": "deliverable",
+      "status": "confirmed",
+      "description": "Create a single-page website acting as a portfolio for a photographer.",
+      "evidence": [
+        {
+          "id": "EV-01",
+          "quote": "Create a one-page portfolio website for a photographer.",
+          "startOffset": 0,
+          "endOffset": 55,
+          "ambiguityTerms": [],
+          "note": null,
+          "offsetVerified": true,
+          "supportCheck": "supported"
+        }
+      ],
+      "clarificationAnswer": null,
+      "explanation": "Grounded verbatim in the original client request.",
+      "ambiguityFlags": [],
+      "relatedQuestionId": null,
+      "origin": "source",
+      "excludedFromScore": false,
+      "importanceWeight": 4,
+      "weightReason": "Content readiness is the primary launch bottleneck for portfolio sites.",
+      "priorityRank": 6,
+      "priorityTier": "low",
+      "rrpaScorePlaceholder": 0.0,
+      "rrpa": {
+        "formulaId": "proposal_rrpa_v1",
+        "rawScore": 0.0,
+        "score100": 0.0,
+        "tier": "low",
+        "criticality": 0.8,
+        "dependencyImpact": 0.2,
+        "reworkRisk": 0.0,
+        "uncertaintyFactor": 0.0,
+        "timeSensitivity": 0.5,
+        "deadlineState": "unknown",
+        "weightedCriticality": 0.32,
+        "weightedDependency": 0.07,
+        "weightedRework": 0.0,
+        "explanation": "Confirmed requirement (weight 4/5); no clarification priority needed (P = 0.000). Downstream items: 2."
+      },
+      "isCriticalBlocker": false,
+      "directDownstreamCount": 2,
+      "transitiveDownstreamCount": 2,
+      "blockedByIds": [],
+      "missingRuleSource": null
+    },
+    {
+      "id": "R-02",
+      "title": "Photo Gallery",
+      "category": "feature",
+      "status": "confirmed",
+      "description": "Include a gallery containing 20 photographs.",
+      "evidence": [
+        {
+          "id": "EV-02",
+          "quote": "Include a gallery of 20 photographs",
+          "startOffset": 56,
+          "endOffset": 91,
+          "ambiguityTerms": [],
+          "note": null,
+          "offsetVerified": true,
+          "supportCheck": "supported"
+        }
+      ],
+      "clarificationAnswer": null,
+      "explanation": "Grounded verbatim in the original client request.",
+      "ambiguityFlags": [],
+      "relatedQuestionId": null,
+      "origin": "source",
+      "excludedFromScore": false,
+      "importanceWeight": 3,
+      "weightReason": "Standard functional requirement affecting product capability.",
+      "priorityRank": 7,
+      "priorityTier": "low",
+      "rrpaScorePlaceholder": 0.0,
+      "rrpa": {
+        "formulaId": "proposal_rrpa_v1",
+        "rawScore": 0.0,
+        "score100": 0.0,
+        "tier": "low",
+        "criticality": 0.6,
+        "dependencyImpact": 0.1,
+        "reworkRisk": 0.0,
+        "uncertaintyFactor": 0.0,
+        "timeSensitivity": 0.5,
+        "deadlineState": "unknown",
+        "weightedCriticality": 0.24,
+        "weightedDependency": 0.035,
+        "weightedRework": 0.0,
+        "explanation": "Confirmed requirement (weight 3/5); no clarification priority needed (P = 0.000). Downstream items: 1."
+      },
+      "isCriticalBlocker": false,
+      "directDownstreamCount": 1,
+      "transitiveDownstreamCount": 1,
+      "blockedByIds": [],
+      "missingRuleSource": null
+    },
+    {
+      "id": "R-03",
+      "title": "Biography Section",
+      "category": "deliverable",
+      "status": "confirmed",
+      "description": "Include a short biography section on the page.",
+      "evidence": [
+        {
+          "id": "EV-03",
+          "quote": "a short biography",
+          "startOffset": 93,
+          "endOffset": 110,
+          "ambiguityTerms": [],
+          "note": null,
+          "offsetVerified": true,
+          "supportCheck": "supported"
+        }
+      ],
+      "clarificationAnswer": null,
+      "explanation": "Grounded verbatim in the original client request.",
+      "ambiguityFlags": [],
+      "relatedQuestionId": null,
+      "origin": "source",
+      "excludedFromScore": false,
+      "importanceWeight": 4,
+      "weightReason": "Major user-facing deliverable defining core project scope.",
+      "priorityRank": 8,
+      "priorityTier": "low",
+      "rrpaScorePlaceholder": 0.0,
+      "rrpa": {
+        "formulaId": "proposal_rrpa_v1",
+        "rawScore": 0.0,
+        "score100": 0.0,
+        "tier": "low",
+        "criticality": 0.8,
+        "dependencyImpact": 0.1,
+        "reworkRisk": 0.0,
+        "uncertaintyFactor": 0.0,
+        "timeSensitivity": 0.5,
+        "deadlineState": "unknown",
+        "weightedCriticality": 0.32,
+        "weightedDependency": 0.035,
+        "weightedRework": 0.0,
+        "explanation": "Confirmed requirement (weight 4/5); no clarification priority needed (P = 0.000). Downstream items: 1."
+      },
+      "isCriticalBlocker": false,
+      "directDownstreamCount": 1,
+      "transitiveDownstreamCount": 1,
+      "blockedByIds": [],
+      "missingRuleSource": null
+    },
+    {
+      "id": "R-04",
+      "title": "Contact Form",
+      "category": "feature",
+      "status": "confirmed",
+      "description": "Include a contact form for inquiries.",
+      "evidence": [
+        {
+          "id": "EV-04",
+          "quote": "and a contact form.",
+          "startOffset": 111,
+          "endOffset": 130,
+          "ambiguityTerms": [],
+          "note": null,
+          "offsetVerified": true,
+          "supportCheck": "supported"
+        }
+      ],
+      "clarificationAnswer": null,
+      "explanation": "Grounded verbatim in the original client request.",
+      "ambiguityFlags": [],
+      "relatedQuestionId": null,
+      "origin": "source",
+      "excludedFromScore": false,
+      "importanceWeight": 3,
+      "weightReason": "Standard functional requirement affecting product capability.",
+      "priorityRank": 9,
+      "priorityTier": "low",
+      "rrpaScorePlaceholder": 0.0,
+      "rrpa": {
+        "formulaId": "proposal_rrpa_v1",
+        "rawScore": 0.0,
+        "score100": 0.0,
+        "tier": "low",
+        "criticality": 0.6,
+        "dependencyImpact": 0.0,
+        "reworkRisk": 0.0,
+        "uncertaintyFactor": 0.0,
+        "timeSensitivity": 0.5,
+        "deadlineState": "unknown",
+        "weightedCriticality": 0.24,
+        "weightedDependency": 0.0,
+        "weightedRework": 0.0,
+        "explanation": "Confirmed requirement (weight 3/5); no clarification priority needed (P = 0.000). Downstream items: 0."
+      },
+      "isCriticalBlocker": false,
+      "directDownstreamCount": 0,
+      "transitiveDownstreamCount": 0,
+      "blockedByIds": [],
+      "missingRuleSource": null
+    },
+    {
+      "id": "R-05",
+      "title": "Asset Provision",
+      "category": "responsibility",
+      "status": "confirmed",
+      "description": "Client will provide all photographs and text content.",
+      "evidence": [
+        {
+          "id": "EV-05",
+          "quote": "I will provide all photographs and text.",
+          "startOffset": 131,
+          "endOffset": 171,
+          "ambiguityTerms": [],
+          "note": null,
+          "offsetVerified": true,
+          "supportCheck": "supported"
+        }
+      ],
+      "clarificationAnswer": null,
+      "explanation": "Grounded verbatim in the original client request.",
+      "ambiguityFlags": [],
+      "relatedQuestionId": null,
+      "origin": "source",
+      "excludedFromScore": false,
+      "importanceWeight": 3,
+      "weightReason": "Ownership clarifies client vs. developer handover duties.",
+      "priorityRank": 10,
+      "priorityTier": "low",
+      "rrpaScorePlaceholder": 0.0,
+      "rrpa": {
+        "formulaId": "proposal_rrpa_v1",
+        "rawScore": 0.0,
+        "score100": 0.0,
+        "tier": "low",
+        "criticality": 0.6,
+        "dependencyImpact": 0.0,
+        "reworkRisk": 0.0,
+        "uncertaintyFactor": 0.0,
+        "timeSensitivity": 0.5,
+        "deadlineState": "unknown",
+        "weightedCriticality": 0.24,
+        "weightedDependency": 0.0,
+        "weightedRework": 0.0,
+        "explanation": "Confirmed requirement (weight 3/5); no clarification priority needed (P = 0.000). Downstream items: 0."
+      },
+      "isCriticalBlocker": false,
+      "directDownstreamCount": 0,
+      "transitiveDownstreamCount": 0,
+      "blockedByIds": [],
+      "missingRuleSource": null
+    },
+    {
+      "id": "R-06",
+      "title": "Exclusion of Complex Features",
+      "category": "constraint",
+      "status": "confirmed",
+      "description": "No login, database, online payments or booking system is required.",
+      "evidence": [
+        {
+          "id": "EV-06",
+          "quote": "No login, database, online payments or booking system is required.",
+          "startOffset": 172,
+          "endOffset": 238,
+          "ambiguityTerms": [],
+          "note": null,
+          "offsetVerified": true,
+          "supportCheck": "supported"
+        }
+      ],
+      "clarificationAnswer": null,
+      "explanation": "Grounded verbatim in the original client request.",
+      "ambiguityFlags": [],
+      "relatedQuestionId": null,
+      "origin": "source",
+      "excludedFromScore": false,
+      "importanceWeight": 5,
+      "weightReason": "Critical project decision (payment) with broad architectural or scope impact.",
+      "priorityRank": 11,
+      "priorityTier": "low",
+      "rrpaScorePlaceholder": 0.0,
+      "rrpa": {
+        "formulaId": "proposal_rrpa_v1",
+        "rawScore": 0.0,
+        "score100": 0.0,
+        "tier": "low",
+        "criticality": 1.0,
+        "dependencyImpact": 0.0,
+        "reworkRisk": 0.0,
+        "uncertaintyFactor": 0.0,
+        "timeSensitivity": 0.5,
+        "deadlineState": "unknown",
+        "weightedCriticality": 0.4,
+        "weightedDependency": 0.0,
+        "weightedRework": 0.0,
+        "explanation": "Confirmed requirement (weight 5/5); no clarification priority needed (P = 0.000). Downstream items: 0."
+      },
+      "isCriticalBlocker": false,
+      "directDownstreamCount": 0,
+      "transitiveDownstreamCount": 0,
+      "blockedByIds": [],
+      "missingRuleSource": null
+    }
+  ],
+  "dependencies": [
+    {
+      "id": "DEP-01",
+      "sourceId": "R-01",
+      "targetId": "R-07",
+      "type": "impacts",
+      "label": "Populates project pages",
+      "reason": "Page layout depends on actual image orientations and copy volume.",
+      "provenance": "domain_rule",
+      "isCritical": false,
+      "isAuthoritative": true
+    },
+    {
+      "id": "DEP-02",
+      "sourceId": "R-01",
+      "targetId": "R-08",
+      "type": "depends_on",
+      "label": "Website delivery depends on hosting and domain setup",
+      "reason": "Extracted relationship candidate (depends_on).",
+      "provenance": "inferred_candidate",
+      "isCritical": false,
+      "isAuthoritative": false
+    },
+    {
+      "id": "DEP-03",
+      "sourceId": "R-02",
+      "targetId": "R-05",
+      "type": "depends_on",
+      "label": "Photo gallery depends on client providing photographs",
+      "reason": "Extracted relationship candidate (depends_on).",
+      "provenance": "inferred_candidate",
+      "isCritical": false,
+      "isAuthoritative": false
+    },
+    {
+      "id": "DEP-04",
+      "sourceId": "R-03",
+      "targetId": "R-05",
+      "type": "depends_on",
+      "label": "Biography section depends on client providing text",
+      "reason": "Extracted relationship candidate (depends_on).",
+      "provenance": "inferred_candidate",
+      "isCritical": false,
+      "isAuthoritative": false
+    }
+  ],
+  "dependencyAnalysis": {
+    "nodeCount": 11,
+    "edgeCount": 4,
+    "isAcyclic": true,
+    "cycles": [],
+    "stronglyConnectedGroups": [],
+    "topologicalOrder": [
+      "R-01",
+      "R-02",
+      "R-03",
+      "R-04",
+      "R-06",
+      "R-09",
+      "R-10",
+      "R-11",
+      "R-08",
+      "R-07",
+      "R-05"
+    ],
+    "criticalBlockerIds": []
+  },
+  "questions": [
+    {
+      "id": "Q-R-11",
+      "priorityRank": 1,
+      "priorityTier": "high",
+      "requirementId": "R-11",
+      "question": "What is your comfortable build budget range and expected monthly limit for hosting or third-party services?",
+      "whyItMatters": "Prevents proposing architecture or integrations outside financial constraints.",
+      "affectedRequirementIds": [],
+      "resolutionStatus": "unanswered",
+      "clientAnswer": "",
+      "updatedAt": null,
+      "suggestedResolutionNote": "P = 0.4(0.80) + 0.35(0.00) + 0.25(0.92) = 0.551 (55.1/100). Weight 4/5, 0 unique downstream item(s), missing status. No deadline information supplied; neutral default T = 0.5 applied (no urgency fabricated).",
+      "answerType": "numeric_or_range",
+      "suggestedOptions": [],
+      "rrpaScore100": 55.1,
+      "rrpaExplanation": "P = 0.4(0.80) + 0.35(0.00) + 0.25(0.92) = 0.551 (55.1/100). Weight 4/5, 0 unique downstream item(s), missing status. No deadline information supplied; neutral default T = 0.5 applied (no urgency fabricated)."
+    },
+    {
+      "id": "Q-R-09",
+      "priorityRank": 2,
+      "priorityTier": "high",
+      "requirementId": "R-09",
+      "question": "What is your target launch date, and are there interim dates for review or soft launch?",
+      "whyItMatters": "Without a concrete date, feature phasing and delivery commitments cannot be verified.",
+      "affectedRequirementIds": [],
+      "resolutionStatus": "unanswered",
+      "clientAnswer": "",
+      "updatedAt": null,
+      "suggestedResolutionNote": "P = 0.4(0.80) + 0.35(0.00) + 0.25(0.90) = 0.545 (54.5/100). Weight 4/5, 0 unique downstream item(s), missing status. No deadline information supplied; neutral default T = 0.5 applied (no urgency fabricated).",
+      "answerType": "date_or_text",
+      "suggestedOptions": [],
+      "rrpaScore100": 54.5,
+      "rrpaExplanation": "P = 0.4(0.80) + 0.35(0.00) + 0.25(0.90) = 0.545 (54.5/100). Weight 4/5, 0 unique downstream item(s), missing status. No deadline information supplied; neutral default T = 0.5 applied (no urgency fabricated)."
+    },
+    {
+      "id": "Q-R-08",
+      "priorityRank": 3,
+      "priorityTier": "medium",
+      "requirementId": "R-08",
+      "question": "Do you already own a domain name and hosting account, and who will manage renewals after launch?",
+      "whyItMatters": "Clarifies handover responsibilities and avoids deployment delays.",
+      "affectedRequirementIds": [],
+      "resolutionStatus": "unanswered",
+      "clientAnswer": "",
+      "updatedAt": null,
+      "suggestedResolutionNote": "P = 0.4(0.60) + 0.35(0.00) + 0.25(0.92) = 0.471 (47.1/100). Weight 3/5, 0 unique downstream item(s), missing status. No deadline information supplied; neutral default T = 0.5 applied (no urgency fabricated).",
+      "answerType": "single_choice_or_text",
+      "suggestedOptions": [
+        "Client already owns domain & hosting",
+        "Developer helps purchase under client account",
+        "Not decided yet"
+      ],
+      "rrpaScore100": 47.1,
+      "rrpaExplanation": "P = 0.4(0.60) + 0.35(0.00) + 0.25(0.92) = 0.471 (47.1/100). Weight 3/5, 0 unique downstream item(s), missing status. No deadline information supplied; neutral default T = 0.5 applied (no urgency fabricated)."
+    },
+    {
+      "id": "Q-R-10",
+      "priorityRank": 4,
+      "priorityTier": "medium",
+      "requirementId": "R-10",
+      "question": "Do you want a CMS to add new case studies yourself, or are occasional developer updates acceptable?",
+      "whyItMatters": "Avoids building unnecessary admin software if content changes rarely.",
+      "affectedRequirementIds": [],
+      "resolutionStatus": "unanswered",
+      "clientAnswer": "",
+      "updatedAt": null,
+      "suggestedResolutionNote": "P = 0.4(0.60) + 0.35(0.00) + 0.25(0.92) = 0.471 (47.1/100). Weight 3/5, 0 unique downstream item(s), missing status. No deadline information supplied; neutral default T = 0.5 applied (no urgency fabricated).",
+      "answerType": "single_choice_or_text",
+      "suggestedOptions": [],
+      "rrpaScore100": 47.1,
+      "rrpaExplanation": "P = 0.4(0.60) + 0.35(0.00) + 0.25(0.92) = 0.471 (47.1/100). Weight 3/5, 0 unique downstream item(s), missing status. No deadline information supplied; neutral default T = 0.5 applied (no urgency fabricated)."
+    },
+    {
+      "id": "Q-R-07",
+      "priorityRank": 5,
+      "priorityTier": "medium",
+      "requirementId": "R-07",
+      "question": "What visual style, color palette, or branding guidelines should be applied to the portfolio?",
+      "whyItMatters": "Without design direction, the delivered website may not match the photographer's personal brand and aesthetic expectations.",
+      "affectedRequirementIds": [],
+      "resolutionStatus": "unanswered",
+      "clientAnswer": "",
+      "updatedAt": null,
+      "suggestedResolutionNote": "P = 0.4(0.40) + 0.35(0.00) + 0.25(0.84) = 0.369 (36.9/100). Weight 2/5, 0 unique downstream item(s), missing status. No deadline information supplied; neutral default T = 0.5 applied (no urgency fabricated).",
+      "answerType": "text",
+      "suggestedOptions": [],
+      "rrpaScore100": 36.9,
+      "rrpaExplanation": "P = 0.4(0.40) + 0.35(0.00) + 0.25(0.84) = 0.369 (36.9/100). Weight 2/5, 0 unique downstream item(s), missing status. No deadline information supplied; neutral default T = 0.5 applied (no urgency fabricated)."
+    }
+  ],
+  "readiness": {
+    "score": 58,
+    "maxScore": 100,
+    "status": "ready",
+    "isProvisional": false,
+    "assessment": "Needs clarification",
+    "assessmentNote": "22 of 38 importance weight points are confirmed (0 unclear, 16 missing; both scored s_i = 0 under the proposal formula).",
+    "readyAllowed": false,
+    "formulaId": "proposal_prs_v1",
+    "formulaNote": "Proposal formula (BuildWithBold.pdf Slide 6): Readiness (%) = 100 × SUM(w_i × s_i) / SUM(w_i), with w_i ∈ [1..5] and s_i = 1.0 for Confirmed, 0.0 for Unclear or Missing. Optional, irrelevant, and duplicate items are excluded.",
+    "totalWeight": 38,
+    "weightedConfirmed": 22,
+    "weightedUnclear": 0,
+    "weightedMissing": 16,
+    "criticalBlockerCount": 0,
+    "counts": {
+      "confirmed": 6,
+      "unclear": 0,
+      "missing": 5,
+      "total": 11
+    },
+    "criticalBlockerIds": [],
+    "categoryBreakdown": [
+      {
+        "category": "deliverable",
+        "confirmed": 2,
+        "unclear": 0,
+        "missing": 0
+      },
+      {
+        "category": "feature",
+        "confirmed": 2,
+        "unclear": 0,
+        "missing": 0
+      },
+      {
+        "category": "responsibility",
+        "confirmed": 1,
+        "unclear": 0,
+        "missing": 0
+      },
+      {
+        "category": "constraint",
+        "confirmed": 1,
+        "unclear": 0,
+        "missing": 0
+      },
+      {
+        "category": "design",
+        "confirmed": 0,
+        "unclear": 0,
+        "missing": 1
+      },
+      {
+        "category": "technical",
+        "confirmed": 0,
+        "unclear": 0,
+        "missing": 1
+      },
+      {
+        "category": "timeline",
+        "confirmed": 0,
+        "unclear": 0,
+        "missing": 1
+      },
+      {
+        "category": "operations",
+        "confirmed": 0,
+        "unclear": 0,
+        "missing": 1
+      },
+      {
+        "category": "commercial",
+        "confirmed": 0,
+        "unclear": 0,
+        "missing": 1
+      }
+    ],
+    "categoryScores": [
+      {
+        "category": "commercial",
+        "score": 0.0,
+        "weightedConfirmed": 0,
+        "totalWeight": 4,
+        "confirmed": 0,
+        "unclear": 0,
+        "missing": 1
+      },
+      {
+        "category": "constraint",
+        "score": 100.0,
+        "weightedConfirmed": 5,
+        "totalWeight": 5,
+        "confirmed": 1,
+        "unclear": 0,
+        "missing": 0
+      },
+      {
+        "category": "deliverable",
+        "score": 100.0,
+        "weightedConfirmed": 8,
+        "totalWeight": 8,
+        "confirmed": 2,
+        "unclear": 0,
+        "missing": 0
+      },
+      {
+        "category": "design",
+        "score": 0.0,
+        "weightedConfirmed": 0,
+        "totalWeight": 2,
+        "confirmed": 0,
+        "unclear": 0,
+        "missing": 1
+      },
+      {
+        "category": "feature",
+        "score": 100.0,
+        "weightedConfirmed": 6,
+        "totalWeight": 6,
+        "confirmed": 2,
+        "unclear": 0,
+        "missing": 0
+      },
+      {
+        "category": "operations",
+        "score": 0.0,
+        "weightedConfirmed": 0,
+        "totalWeight": 3,
+        "confirmed": 0,
+        "unclear": 0,
+        "missing": 1
+      },
+      {
+        "category": "responsibility",
+        "score": 100.0,
+        "weightedConfirmed": 3,
+        "totalWeight": 3,
+        "confirmed": 1,
+        "unclear": 0,
+        "missing": 0
+      },
+      {
+        "category": "technical",
+        "score": 0.0,
+        "weightedConfirmed": 0,
+        "totalWeight": 3,
+        "confirmed": 0,
+        "unclear": 0,
+        "missing": 1
+      },
+      {
+        "category": "timeline",
+        "score": 0.0,
+        "weightedConfirmed": 0,
+        "totalWeight": 4,
+        "confirmed": 0,
+        "unclear": 0,
+        "missing": 1
+      }
+    ],
+    "disclaimer": "Readiness reflects weighted requirement clarity inside the submitted scope only. It is not AI confidence, a probability of delivery success, or an industry benchmark."
+  },
+  "brief": {
+    "projectTitle": "One-Page Photographer Portfolio",
+    "generatedAt": "2026-12-31T10:47:47.934098Z",
+    "analysisMode": "ai_assisted",
+    "overview": {
+      "id": "brief-overview",
+      "label": "Project overview",
+      "value": "Create a one-page portfolio website for a photographer featuring a gallery of 20 photographs, a short biography, and a contact form using client-provided photos and text, with no login, database, payments, or booking systems.",
+      "isConfirmed": true,
+      "isUserEdited": false,
+      "sourceRequirementIds": [
+        "R-01",
+        "R-02",
+        "R-03",
+        "R-04"
+      ],
+      "defaultValue": "Create a one-page portfolio website for a photographer featuring a gallery of 20 photographs, a short biography, and a contact form using client-provided photos and text, with no login, database, payments, or booking systems."
+    },
+    "objectives": [
+      {
+        "id": "obj-1",
+        "label": "One-Page Portfolio Website",
+        "detail": "Create a single-page website acting as a portfolio for a photographer.",
+        "isConfirmed": true,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-01"
+        ]
+      },
+      {
+        "id": "obj-2",
+        "label": "Photo Gallery",
+        "detail": "Include a gallery containing 20 photographs.",
+        "isConfirmed": true,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-02"
+        ]
+      },
+      {
+        "id": "obj-3",
+        "label": "Biography Section",
+        "detail": "Include a short biography section on the page.",
+        "isConfirmed": true,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-03"
+        ]
+      }
+    ],
+    "timeline": {
+      "id": "brief-timeline",
+      "label": "Target launch timeline",
+      "value": "To be confirmed",
+      "isConfirmed": false,
+      "isUserEdited": false,
+      "sourceRequirementIds": [
+        "R-09"
+      ],
+      "defaultValue": "To be confirmed"
+    },
+    "confirmedScope": [
+      {
+        "id": "scope-1",
+        "label": "One-Page Portfolio Website",
+        "detail": "Create a single-page website acting as a portfolio for a photographer.",
+        "isConfirmed": true,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-01"
+        ]
+      },
+      {
+        "id": "scope-2",
+        "label": "Photo Gallery",
+        "detail": "Include a gallery containing 20 photographs.",
+        "isConfirmed": true,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-02"
+        ]
+      },
+      {
+        "id": "scope-3",
+        "label": "Biography Section",
+        "detail": "Include a short biography section on the page.",
+        "isConfirmed": true,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-03"
+        ]
+      },
+      {
+        "id": "scope-4",
+        "label": "Contact Form",
+        "detail": "Include a contact form for inquiries.",
+        "isConfirmed": true,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-04"
+        ]
+      },
+      {
+        "id": "scope-5",
+        "label": "Asset Provision",
+        "detail": "Client will provide all photographs and text content.",
+        "isConfirmed": true,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-05"
+        ]
+      },
+      {
+        "id": "scope-6",
+        "label": "Exclusion of Complex Features",
+        "detail": "No login, database, online payments or booking system is required.",
+        "isConfirmed": true,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-06"
+        ]
+      }
+    ],
+    "deliverables": [
+      {
+        "id": "del-1",
+        "label": "One-Page Portfolio Website",
+        "detail": "Create a single-page website acting as a portfolio for a photographer.",
+        "isConfirmed": true,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-01"
+        ]
+      },
+      {
+        "id": "del-2",
+        "label": "Biography Section",
+        "detail": "Include a short biography section on the page.",
+        "isConfirmed": true,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-03"
+        ]
+      }
+    ],
+    "functionalRequirements": [
+      {
+        "id": "func-1",
+        "label": "Hosting and Domain Setup",
+        "detail": "To be confirmed (Details regarding web hosting provider, domain name registration, and DNS management are missing.)",
+        "isConfirmed": false,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-08"
+        ]
+      },
+      {
+        "id": "func-2",
+        "label": "Visual Design and Styling",
+        "detail": "To be confirmed (The aesthetic, color scheme, typography, and visual layout of the one-page portfolio have not been specified.)",
+        "isConfirmed": false,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-07"
+        ]
+      },
+      {
+        "id": "func-3",
+        "label": "Photo Gallery",
+        "detail": "Include a gallery containing 20 photographs.",
+        "isConfirmed": true,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-02"
+        ]
+      },
+      {
+        "id": "func-4",
+        "label": "Contact Form",
+        "detail": "Include a contact form for inquiries.",
+        "isConfirmed": true,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-04"
+        ]
+      }
+    ],
+    "constraints": [
+      {
+        "id": "con-1",
+        "label": "Budget range and ongoing cost expectations",
+        "detail": "To be confirmed (No build budget ceiling or recurring hosting/tool budget was specified.)",
+        "isConfirmed": false,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-11"
+        ]
+      },
+      {
+        "id": "con-2",
+        "label": "Self-editing and future project publishing workflow",
+        "detail": "To be confirmed (Unclear whether the owner needs a CMS to add projects independently.)",
+        "isConfirmed": false,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-10"
+        ]
+      },
+      {
+        "id": "con-3",
+        "label": "Exclusion of Complex Features",
+        "detail": "No login, database, online payments or booking system is required.",
+        "isConfirmed": true,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-06"
+        ]
+      }
+    ],
+    "responsibilities": [
+      {
+        "id": "resp-1",
+        "label": "Asset Provision",
+        "detail": "Client will provide all photographs and text content.",
+        "isConfirmed": true,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-05"
+        ]
+      }
+    ],
+    "unresolvedDetails": [
+      {
+        "id": "unres-1",
+        "label": "Budget range and ongoing cost expectations",
+        "detail": "To be confirmed (No build budget ceiling or recurring hosting/tool budget was specified.)",
+        "isConfirmed": false,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-11"
+        ]
+      },
+      {
+        "id": "unres-2",
+        "label": "Project Timeline and Launch Date",
+        "detail": "To be confirmed (No target launch date, deadline, or milestone schedule was provided.)",
+        "isConfirmed": false,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-09"
+        ]
+      },
+      {
+        "id": "unres-3",
+        "label": "Hosting and Domain Setup",
+        "detail": "To be confirmed (Details regarding web hosting provider, domain name registration, and DNS management are missing.)",
+        "isConfirmed": false,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-08"
+        ]
+      },
+      {
+        "id": "unres-4",
+        "label": "Self-editing and future project publishing workflow",
+        "detail": "To be confirmed (Unclear whether the owner needs a CMS to add projects independently.)",
+        "isConfirmed": false,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-10"
+        ]
+      },
+      {
+        "id": "unres-5",
+        "label": "Visual Design and Styling",
+        "detail": "To be confirmed (The aesthetic, color scheme, typography, and visual layout of the one-page portfolio have not been specified.)",
+        "isConfirmed": false,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-07"
+        ]
+      }
+    ],
+    "deliverablesChecklist": [
+      {
+        "id": "CHK-01",
+        "label": "One-Page Portfolio Website",
+        "requirementId": "R-01",
+        "status": "confirmed",
+        "completed": false
+      },
+      {
+        "id": "CHK-02",
+        "label": "Photo Gallery",
+        "requirementId": "R-02",
+        "status": "confirmed",
+        "completed": false
+      },
+      {
+        "id": "CHK-03",
+        "label": "Biography Section",
+        "requirementId": "R-03",
+        "status": "confirmed",
+        "completed": false
+      },
+      {
+        "id": "CHK-04",
+        "label": "Contact Form",
+        "requirementId": "R-04",
+        "status": "confirmed",
+        "completed": false
+      },
+      {
+        "id": "CHK-05",
+        "label": "Asset Provision",
+        "requirementId": "R-05",
+        "status": "confirmed",
+        "completed": false
+      }
+    ]
+  },
+  "metadata": {
+    "fallbackUsed": false,
+    "fallbackReason": null,
+    "attemptedProviders": [
+      {
+        "provider": "gemini",
+        "outcome": "succeeded",
+        "durationMs": 5827,
+        "errorCode": null,
+        "note": "Model: gemini-3.5-flash-lite"
+      }
+    ],
+    "processingDurationMs": 5827,
+    "promptVersion": "extraction-v1.0.0",
+    "modelUsed": "gemini-3.5-flash-lite",
+    "injectionSignalsDetected": 0,
+    "evidenceRejectedCount": 0,
+    "evidenceDowngradedCount": 0,
+    "capabilities": {
+      "extraction": "live_ai",
+      "evidenceVerification": "verified_utf16",
+      "readinessScoring": "deterministic_prs_v1",
+      "dependencyIntelligence": "deterministic_networkx_v1",
+      "rrpaRanking": "deterministic_rrpa_v1",
+      "clarificationQuestions": "prioritised_deterministic"
+    },
+    "limitations": [
+      "Readiness Score and RRPA follow the Round 1 proposal heuristics (BuildWithBold.pdf Slide 6) and are project-specific indicators, not scientifically validated predictive models.",
+      "AI-assisted extraction can miss implied constraints or misclassify ambiguous wording; verify every highlighted quote against the unchanged client request."
+    ]
+  }
+}

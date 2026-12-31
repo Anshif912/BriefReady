@@ -1,0 +1,912 @@
+{
+  "schemaVersion": "1.2.0-stage4",
+  "analysisId": "analysis-8458e932c7e3",
+  "mode": "ai_assisted",
+  "provider": "gemini",
+  "degradedReason": null,
+  "generatedAt": "2026-12-31T10:47:32.565598Z",
+  "warnings": [
+    "The client request contains multiple direct contradictions across authentication, pricing, uploads, and timeline which need resolution."
+  ],
+  "projectRequest": {
+    "id": "req-ee2c789ca2",
+    "projectName": "Contradictory Learning Platform",
+    "projectDomain": "EdTech",
+    "rawText": "We need an online learning platform. Students must be able to access all lessons without logging in. However, every student must log in before accessing any lesson. All courses should be completely free, but students must pay ₹499 to unlock every course. Teachers should be able to upload videos, but video uploads must not be supported. The project must launch on March 1, 2027, although the earliest possible launch date is April 15, 2027. We want a simple interface.",
+    "characterCount": 469,
+    "submittedAt": "2026-12-31T10:47:32.565598Z",
+    "isSample": false
+  },
+  "requirements": [
+    {
+      "id": "R-02",
+      "title": "Student authentication contradiction",
+      "category": "feature",
+      "status": "unclear",
+      "description": "Students accessing lessons without logging in versus logging in before accessing any lesson.",
+      "evidence": [
+        {
+          "id": "EV-02",
+          "quote": "Students must be able to access all lessons without logging in. However, every student must log in before accessing any lesson.",
+          "startOffset": 37,
+          "endOffset": 164,
+          "ambiguityTerms": [
+            "without logging in",
+            "must log in"
+          ],
+          "note": null,
+          "offsetVerified": true,
+          "supportCheck": "supported"
+        }
+      ],
+      "clarificationAnswer": null,
+      "explanation": "The client request contains a direct contradiction regarding whether student login is required before accessing lessons.",
+      "ambiguityFlags": [
+        "without logging in",
+        "must log in"
+      ],
+      "relatedQuestionId": "Q-R-02",
+      "origin": "source",
+      "excludedFromScore": false,
+      "importanceWeight": 5,
+      "weightReason": "Critical project decision (roles permissions) with broad architectural or scope impact.",
+      "priorityRank": 1,
+      "priorityTier": "high",
+      "rrpaScorePlaceholder": 60.1,
+      "rrpa": {
+        "formulaId": "proposal_rrpa_v1",
+        "rawScore": 0.601458,
+        "score100": 60.1,
+        "tier": "high",
+        "criticality": 1.0,
+        "dependencyImpact": 0.1667,
+        "reworkRisk": 0.5725,
+        "uncertaintyFactor": 0.5,
+        "timeSensitivity": 0.4,
+        "deadlineState": "explicit_later",
+        "weightedCriticality": 0.4,
+        "weightedDependency": 0.0583,
+        "weightedRework": 0.1431,
+        "explanation": "P = 0.4(1.00) + 0.35(0.17) + 0.25(0.57) = 0.601 (60.1/100). Weight 5/5, 1 unique downstream item(s), unclear status. Explicit date 2027-03-01 is >35 days out (T = 0.4)."
+      },
+      "isCriticalBlocker": false,
+      "directDownstreamCount": 1,
+      "transitiveDownstreamCount": 1,
+      "blockedByIds": [],
+      "missingRuleSource": null
+    },
+    {
+      "id": "R-04",
+      "title": "Teacher video upload contradiction",
+      "category": "feature",
+      "status": "unclear",
+      "description": "Teachers uploading videos versus video uploads not being supported.",
+      "evidence": [
+        {
+          "id": "EV-04",
+          "quote": "Teachers should be able to upload videos, but video uploads must not be supported.",
+          "startOffset": 255,
+          "endOffset": 337,
+          "ambiguityTerms": [
+            "upload videos",
+            "must not be supported"
+          ],
+          "note": null,
+          "offsetVerified": true,
+          "supportCheck": "supported"
+        }
+      ],
+      "clarificationAnswer": null,
+      "explanation": "The client request contains a direct contradiction regarding whether video upload functionality is supported.",
+      "ambiguityFlags": [
+        "upload videos",
+        "must not be supported"
+      ],
+      "relatedQuestionId": "Q-R-04",
+      "origin": "source",
+      "excludedFromScore": false,
+      "importanceWeight": 5,
+      "weightReason": "Critical project decision (roles permissions) with broad architectural or scope impact.",
+      "priorityRank": 2,
+      "priorityTier": "high",
+      "rrpaScorePlaceholder": 54.3,
+      "rrpa": {
+        "formulaId": "proposal_rrpa_v1",
+        "rawScore": 0.543125,
+        "score100": 54.3,
+        "tier": "high",
+        "criticality": 1.0,
+        "dependencyImpact": 0.0,
+        "reworkRisk": 0.5725,
+        "uncertaintyFactor": 0.5,
+        "timeSensitivity": 0.4,
+        "deadlineState": "explicit_later",
+        "weightedCriticality": 0.4,
+        "weightedDependency": 0.0,
+        "weightedRework": 0.1431,
+        "explanation": "P = 0.4(1.00) + 0.35(0.00) + 0.25(0.57) = 0.543 (54.3/100). Weight 5/5, 0 unique downstream item(s), unclear status. Explicit date 2027-03-01 is >35 days out (T = 0.4)."
+      },
+      "isCriticalBlocker": false,
+      "directDownstreamCount": 0,
+      "transitiveDownstreamCount": 0,
+      "blockedByIds": [],
+      "missingRuleSource": null
+    },
+    {
+      "id": "R-03",
+      "title": "Course pricing contradiction",
+      "category": "commercial",
+      "status": "unclear",
+      "description": "All courses completely free versus students paying ₹499 to unlock every course.",
+      "evidence": [
+        {
+          "id": "EV-03",
+          "quote": "All courses should be completely free, but students must pay ₹499 to unlock every course.",
+          "startOffset": 165,
+          "endOffset": 254,
+          "ambiguityTerms": [
+            "completely free",
+            "pay ₹499"
+          ],
+          "note": null,
+          "offsetVerified": true,
+          "supportCheck": "supported"
+        }
+      ],
+      "clarificationAnswer": null,
+      "explanation": "The client request contains a direct contradiction regarding whether courses are free or require payment.",
+      "ambiguityFlags": [
+        "completely free",
+        "pay ₹499"
+      ],
+      "relatedQuestionId": "Q-R-03",
+      "origin": "source",
+      "excludedFromScore": false,
+      "importanceWeight": 4,
+      "weightReason": "Budget dictates custom development vs. hosted platform trade-offs.",
+      "priorityRank": 3,
+      "priorityTier": "high",
+      "rrpaScorePlaceholder": 53.1,
+      "rrpa": {
+        "formulaId": "proposal_rrpa_v1",
+        "rawScore": 0.530833,
+        "score100": 53.1,
+        "tier": "high",
+        "criticality": 0.8,
+        "dependencyImpact": 0.1667,
+        "reworkRisk": 0.61,
+        "uncertaintyFactor": 0.5,
+        "timeSensitivity": 0.4,
+        "deadlineState": "explicit_later",
+        "weightedCriticality": 0.32,
+        "weightedDependency": 0.0583,
+        "weightedRework": 0.1525,
+        "explanation": "P = 0.4(0.80) + 0.35(0.17) + 0.25(0.61) = 0.531 (53.1/100). Weight 4/5, 1 unique downstream item(s), unclear status. Explicit date 2027-03-01 is >35 days out (T = 0.4)."
+      },
+      "isCriticalBlocker": false,
+      "directDownstreamCount": 1,
+      "transitiveDownstreamCount": 1,
+      "blockedByIds": [],
+      "missingRuleSource": null
+    },
+    {
+      "id": "R-05",
+      "title": "Launch date contradiction",
+      "category": "timeline",
+      "status": "unclear",
+      "description": "Project launching on March 1, 2027 versus earliest possible launch date being April 15, 2027.",
+      "evidence": [
+        {
+          "id": "EV-05",
+          "quote": "The project must launch on March 1, 2027, although the earliest possible launch date is April 15, 2027.",
+          "startOffset": 338,
+          "endOffset": 441,
+          "ambiguityTerms": [
+            "March 1, 2027",
+            "April 15, 2027"
+          ],
+          "note": null,
+          "offsetVerified": true,
+          "supportCheck": "supported"
+        }
+      ],
+      "clarificationAnswer": null,
+      "explanation": "The client request contains a contradictory launch schedule where the target date precedes the earliest possible date.",
+      "ambiguityFlags": [
+        "March 1, 2027",
+        "April 15, 2027"
+      ],
+      "relatedQuestionId": "Q-R-05",
+      "origin": "source",
+      "excludedFromScore": false,
+      "importanceWeight": 4,
+      "weightReason": "Schedule bounds MVP scope, phasing, and sprint capacity.",
+      "priorityRank": 4,
+      "priorityTier": "medium",
+      "rrpaScorePlaceholder": 46.6,
+      "rrpa": {
+        "formulaId": "proposal_rrpa_v1",
+        "rawScore": 0.46625,
+        "score100": 46.6,
+        "tier": "medium",
+        "criticality": 0.8,
+        "dependencyImpact": 0.0,
+        "reworkRisk": 0.585,
+        "uncertaintyFactor": 0.5,
+        "timeSensitivity": 0.4,
+        "deadlineState": "explicit_later",
+        "weightedCriticality": 0.32,
+        "weightedDependency": 0.0,
+        "weightedRework": 0.1462,
+        "explanation": "P = 0.4(0.80) + 0.35(0.00) + 0.25(0.58) = 0.466 (46.6/100). Weight 4/5, 0 unique downstream item(s), unclear status. Explicit date 2027-03-01 is >35 days out (T = 0.4)."
+      },
+      "isCriticalBlocker": false,
+      "directDownstreamCount": 0,
+      "transitiveDownstreamCount": 0,
+      "blockedByIds": [],
+      "missingRuleSource": null
+    },
+    {
+      "id": "R-07",
+      "title": "Hosting and Infrastructure Ownership",
+      "category": "responsibility",
+      "status": "missing",
+      "description": "Details regarding who provides and maintains cloud hosting or server infrastructure.",
+      "evidence": [],
+      "clarificationAnswer": null,
+      "explanation": "Hosting ownership is not specified in the client request.",
+      "ambiguityFlags": [],
+      "relatedQuestionId": "Q-R-07",
+      "origin": "domain_rule",
+      "excludedFromScore": false,
+      "importanceWeight": 3,
+      "weightReason": "Launch-week DNS access and billing ownership prevent handover delays.",
+      "priorityRank": 5,
+      "priorityTier": "medium",
+      "rrpaScorePlaceholder": 45.2,
+      "rrpa": {
+        "formulaId": "proposal_rrpa_v1",
+        "rawScore": 0.451875,
+        "score100": 45.2,
+        "tier": "medium",
+        "criticality": 0.6,
+        "dependencyImpact": 0.0,
+        "reworkRisk": 0.8475,
+        "uncertaintyFactor": 1.0,
+        "timeSensitivity": 0.4,
+        "deadlineState": "explicit_later",
+        "weightedCriticality": 0.24,
+        "weightedDependency": 0.0,
+        "weightedRework": 0.2119,
+        "explanation": "P = 0.4(0.60) + 0.35(0.00) + 0.25(0.85) = 0.452 (45.2/100). Weight 3/5, 0 unique downstream item(s), missing status. Explicit date 2027-03-01 is >35 days out (T = 0.4)."
+      },
+      "isCriticalBlocker": false,
+      "directDownstreamCount": 0,
+      "transitiveDownstreamCount": 0,
+      "blockedByIds": [],
+      "missingRuleSource": "Hosting ownership is not specified in the client request."
+    },
+    {
+      "id": "R-06",
+      "title": "Interface design style",
+      "category": "design",
+      "status": "unclear",
+      "description": "A simple interface is requested.",
+      "evidence": [
+        {
+          "id": "EV-06",
+          "quote": "We want a simple interface.",
+          "startOffset": 442,
+          "endOffset": 469,
+          "ambiguityTerms": [
+            "simple"
+          ],
+          "note": null,
+          "offsetVerified": true,
+          "supportCheck": "supported"
+        }
+      ],
+      "clarificationAnswer": null,
+      "explanation": "The term 'simple' is subjective and lacks specific design guidelines, wireframes, or brand style definitions.",
+      "ambiguityFlags": [
+        "simple"
+      ],
+      "relatedQuestionId": "Q-R-06",
+      "origin": "source",
+      "excludedFromScore": false,
+      "importanceWeight": 2,
+      "weightReason": "Supporting visual preference with lower architectural blast radius.",
+      "priorityRank": 6,
+      "priorityTier": "medium",
+      "rrpaScorePlaceholder": 29.1,
+      "rrpa": {
+        "formulaId": "proposal_rrpa_v1",
+        "rawScore": 0.290625,
+        "score100": 29.1,
+        "tier": "medium",
+        "criticality": 0.4,
+        "dependencyImpact": 0.0,
+        "reworkRisk": 0.5225,
+        "uncertaintyFactor": 0.5,
+        "timeSensitivity": 0.4,
+        "deadlineState": "explicit_later",
+        "weightedCriticality": 0.16,
+        "weightedDependency": 0.0,
+        "weightedRework": 0.1306,
+        "explanation": "P = 0.4(0.40) + 0.35(0.00) + 0.25(0.52) = 0.291 (29.1/100). Weight 2/5, 0 unique downstream item(s), unclear status. Explicit date 2027-03-01 is >35 days out (T = 0.4)."
+      },
+      "isCriticalBlocker": false,
+      "directDownstreamCount": 0,
+      "transitiveDownstreamCount": 0,
+      "blockedByIds": [],
+      "missingRuleSource": null
+    },
+    {
+      "id": "R-01",
+      "title": "Online learning platform deliverable",
+      "category": "deliverable",
+      "status": "confirmed",
+      "description": "An online learning platform needs to be built.",
+      "evidence": [
+        {
+          "id": "EV-01",
+          "quote": "We need an online learning platform.",
+          "startOffset": 0,
+          "endOffset": 36,
+          "ambiguityTerms": [],
+          "note": null,
+          "offsetVerified": true,
+          "supportCheck": "supported"
+        }
+      ],
+      "clarificationAnswer": null,
+      "explanation": "Grounded verbatim in the original client request.",
+      "ambiguityFlags": [],
+      "relatedQuestionId": null,
+      "origin": "source",
+      "excludedFromScore": false,
+      "importanceWeight": 5,
+      "weightReason": "Critical project decision (mobile platform) with broad architectural or scope impact.",
+      "priorityRank": 7,
+      "priorityTier": "low",
+      "rrpaScorePlaceholder": 0.0,
+      "rrpa": {
+        "formulaId": "proposal_rrpa_v1",
+        "rawScore": 0.0,
+        "score100": 0.0,
+        "tier": "low",
+        "criticality": 1.0,
+        "dependencyImpact": 0.0,
+        "reworkRisk": 0.0,
+        "uncertaintyFactor": 0.0,
+        "timeSensitivity": 0.4,
+        "deadlineState": "explicit_later",
+        "weightedCriticality": 0.4,
+        "weightedDependency": 0.0,
+        "weightedRework": 0.0,
+        "explanation": "Confirmed requirement (weight 5/5); no clarification priority needed (P = 0.000). Downstream items: 0."
+      },
+      "isCriticalBlocker": false,
+      "directDownstreamCount": 0,
+      "transitiveDownstreamCount": 0,
+      "blockedByIds": [
+        "R-02",
+        "R-03"
+      ],
+      "missingRuleSource": null
+    }
+  ],
+  "dependencies": [
+    {
+      "id": "DEP-01",
+      "sourceId": "R-02",
+      "targetId": "R-01",
+      "type": "impacts",
+      "label": "Authentication rules impact platform architecture",
+      "reason": "Extracted relationship candidate (impacts).",
+      "provenance": "inferred_candidate",
+      "isCritical": false,
+      "isAuthoritative": false
+    },
+    {
+      "id": "DEP-02",
+      "sourceId": "R-03",
+      "targetId": "R-01",
+      "type": "impacts",
+      "label": "Monetization model impacts checkout and enrollment flows",
+      "reason": "Extracted relationship candidate (impacts).",
+      "provenance": "inferred_candidate",
+      "isCritical": false,
+      "isAuthoritative": false
+    }
+  ],
+  "dependencyAnalysis": {
+    "nodeCount": 7,
+    "edgeCount": 2,
+    "isAcyclic": true,
+    "cycles": [],
+    "stronglyConnectedGroups": [],
+    "topologicalOrder": [
+      "R-02",
+      "R-03",
+      "R-04",
+      "R-05",
+      "R-06",
+      "R-07",
+      "R-01"
+    ],
+    "criticalBlockerIds": []
+  },
+  "questions": [
+    {
+      "id": "Q-R-02",
+      "priorityRank": 1,
+      "priorityTier": "high",
+      "requirementId": "R-02",
+      "question": "Do students need to log in to access lessons, or should lessons be publicly accessible without authentication?",
+      "whyItMatters": "Authentication affects route protection, database schemas, and user state management.",
+      "affectedRequirementIds": [
+        "R-01"
+      ],
+      "resolutionStatus": "unanswered",
+      "clientAnswer": "",
+      "updatedAt": null,
+      "suggestedResolutionNote": "P = 0.4(1.00) + 0.35(0.17) + 0.25(0.57) = 0.601 (60.1/100). Weight 5/5, 1 unique downstream item(s), unclear status. Explicit date 2027-03-01 is >35 days out (T = 0.4).",
+      "answerType": "text",
+      "suggestedOptions": [],
+      "rrpaScore100": 60.1,
+      "rrpaExplanation": "P = 0.4(1.00) + 0.35(0.17) + 0.25(0.57) = 0.601 (60.1/100). Weight 5/5, 1 unique downstream item(s), unclear status. Explicit date 2027-03-01 is >35 days out (T = 0.4)."
+    },
+    {
+      "id": "Q-R-04",
+      "priorityRank": 2,
+      "priorityTier": "high",
+      "requirementId": "R-04",
+      "question": "Should teachers be able to upload videos or is video upload disabled?",
+      "whyItMatters": "Determines storage infrastructure, file processing, and teacher portal capabilities.",
+      "affectedRequirementIds": [],
+      "resolutionStatus": "unanswered",
+      "clientAnswer": "",
+      "updatedAt": null,
+      "suggestedResolutionNote": "P = 0.4(1.00) + 0.35(0.00) + 0.25(0.57) = 0.543 (54.3/100). Weight 5/5, 0 unique downstream item(s), unclear status. Explicit date 2027-03-01 is >35 days out (T = 0.4).",
+      "answerType": "text",
+      "suggestedOptions": [],
+      "rrpaScore100": 54.3,
+      "rrpaExplanation": "P = 0.4(1.00) + 0.35(0.00) + 0.25(0.57) = 0.543 (54.3/100). Weight 5/5, 0 unique downstream item(s), unclear status. Explicit date 2027-03-01 is >35 days out (T = 0.4)."
+    },
+    {
+      "id": "Q-R-03",
+      "priorityRank": 3,
+      "priorityTier": "high",
+      "requirementId": "R-03",
+      "question": "What is your comfortable build budget range and expected monthly limit for hosting or third-party services?",
+      "whyItMatters": "Prevents proposing architecture or integrations outside financial constraints.",
+      "affectedRequirementIds": [
+        "R-01"
+      ],
+      "resolutionStatus": "unanswered",
+      "clientAnswer": "",
+      "updatedAt": null,
+      "suggestedResolutionNote": "P = 0.4(0.80) + 0.35(0.17) + 0.25(0.61) = 0.531 (53.1/100). Weight 4/5, 1 unique downstream item(s), unclear status. Explicit date 2027-03-01 is >35 days out (T = 0.4).",
+      "answerType": "numeric_or_range",
+      "suggestedOptions": [],
+      "rrpaScore100": 53.1,
+      "rrpaExplanation": "P = 0.4(0.80) + 0.35(0.17) + 0.25(0.61) = 0.531 (53.1/100). Weight 4/5, 1 unique downstream item(s), unclear status. Explicit date 2027-03-01 is >35 days out (T = 0.4)."
+    },
+    {
+      "id": "Q-R-05",
+      "priorityRank": 4,
+      "priorityTier": "medium",
+      "requirementId": "R-05",
+      "question": "What is your target launch date, and are there interim dates for review or soft launch?",
+      "whyItMatters": "Without a concrete date, feature phasing and delivery commitments cannot be verified.",
+      "affectedRequirementIds": [],
+      "resolutionStatus": "unanswered",
+      "clientAnswer": "",
+      "updatedAt": null,
+      "suggestedResolutionNote": "P = 0.4(0.80) + 0.35(0.00) + 0.25(0.58) = 0.466 (46.6/100). Weight 4/5, 0 unique downstream item(s), unclear status. Explicit date 2027-03-01 is >35 days out (T = 0.4).",
+      "answerType": "date_or_text",
+      "suggestedOptions": [],
+      "rrpaScore100": 46.6,
+      "rrpaExplanation": "P = 0.4(0.80) + 0.35(0.00) + 0.25(0.58) = 0.466 (46.6/100). Weight 4/5, 0 unique downstream item(s), unclear status. Explicit date 2027-03-01 is >35 days out (T = 0.4)."
+    },
+    {
+      "id": "Q-R-07",
+      "priorityRank": 5,
+      "priorityTier": "medium",
+      "requirementId": "R-07",
+      "question": "Do you already own a domain name and hosting account, and who will manage renewals after launch?",
+      "whyItMatters": "Clarifies handover responsibilities and avoids deployment delays.",
+      "affectedRequirementIds": [],
+      "resolutionStatus": "unanswered",
+      "clientAnswer": "",
+      "updatedAt": null,
+      "suggestedResolutionNote": "P = 0.4(0.60) + 0.35(0.00) + 0.25(0.85) = 0.452 (45.2/100). Weight 3/5, 0 unique downstream item(s), missing status. Explicit date 2027-03-01 is >35 days out (T = 0.4).",
+      "answerType": "single_choice_or_text",
+      "suggestedOptions": [
+        "Client already owns domain & hosting",
+        "Developer helps purchase under client account",
+        "Not decided yet"
+      ],
+      "rrpaScore100": 45.2,
+      "rrpaExplanation": "P = 0.4(0.60) + 0.35(0.00) + 0.25(0.85) = 0.452 (45.2/100). Weight 3/5, 0 unique downstream item(s), missing status. Explicit date 2027-03-01 is >35 days out (T = 0.4)."
+    },
+    {
+      "id": "Q-R-06",
+      "priorityRank": 6,
+      "priorityTier": "medium",
+      "requirementId": "R-06",
+      "question": "Could you provide specific design guidelines, brand assets, or wireframes that define what 'simple' means for this platform?",
+      "whyItMatters": "Subjective design terms can lead to misaligned UI/UX expectations and redesign overhead.",
+      "affectedRequirementIds": [],
+      "resolutionStatus": "unanswered",
+      "clientAnswer": "",
+      "updatedAt": null,
+      "suggestedResolutionNote": "P = 0.4(0.40) + 0.35(0.00) + 0.25(0.52) = 0.291 (29.1/100). Weight 2/5, 0 unique downstream item(s), unclear status. Explicit date 2027-03-01 is >35 days out (T = 0.4).",
+      "answerType": "text",
+      "suggestedOptions": [],
+      "rrpaScore100": 29.1,
+      "rrpaExplanation": "P = 0.4(0.40) + 0.35(0.00) + 0.25(0.52) = 0.291 (29.1/100). Weight 2/5, 0 unique downstream item(s), unclear status. Explicit date 2027-03-01 is >35 days out (T = 0.4)."
+    }
+  ],
+  "readiness": {
+    "score": 18,
+    "maxScore": 100,
+    "status": "ready",
+    "isProvisional": false,
+    "assessment": "Not ready",
+    "assessmentNote": "5 of 28 importance weight points are confirmed (20 unclear, 3 missing; both scored s_i = 0 under the proposal formula).",
+    "readyAllowed": false,
+    "formulaId": "proposal_prs_v1",
+    "formulaNote": "Proposal formula (BuildWithBold.pdf Slide 6): Readiness (%) = 100 × SUM(w_i × s_i) / SUM(w_i), with w_i ∈ [1..5] and s_i = 1.0 for Confirmed, 0.0 for Unclear or Missing. Optional, irrelevant, and duplicate items are excluded.",
+    "totalWeight": 28,
+    "weightedConfirmed": 5,
+    "weightedUnclear": 20,
+    "weightedMissing": 3,
+    "criticalBlockerCount": 0,
+    "counts": {
+      "confirmed": 1,
+      "unclear": 5,
+      "missing": 1,
+      "total": 7
+    },
+    "criticalBlockerIds": [],
+    "categoryBreakdown": [
+      {
+        "category": "deliverable",
+        "confirmed": 1,
+        "unclear": 0,
+        "missing": 0
+      },
+      {
+        "category": "feature",
+        "confirmed": 0,
+        "unclear": 2,
+        "missing": 0
+      },
+      {
+        "category": "commercial",
+        "confirmed": 0,
+        "unclear": 1,
+        "missing": 0
+      },
+      {
+        "category": "timeline",
+        "confirmed": 0,
+        "unclear": 1,
+        "missing": 0
+      },
+      {
+        "category": "design",
+        "confirmed": 0,
+        "unclear": 1,
+        "missing": 0
+      },
+      {
+        "category": "responsibility",
+        "confirmed": 0,
+        "unclear": 0,
+        "missing": 1
+      }
+    ],
+    "categoryScores": [
+      {
+        "category": "commercial",
+        "score": 0.0,
+        "weightedConfirmed": 0,
+        "totalWeight": 4,
+        "confirmed": 0,
+        "unclear": 1,
+        "missing": 0
+      },
+      {
+        "category": "deliverable",
+        "score": 100.0,
+        "weightedConfirmed": 5,
+        "totalWeight": 5,
+        "confirmed": 1,
+        "unclear": 0,
+        "missing": 0
+      },
+      {
+        "category": "design",
+        "score": 0.0,
+        "weightedConfirmed": 0,
+        "totalWeight": 2,
+        "confirmed": 0,
+        "unclear": 1,
+        "missing": 0
+      },
+      {
+        "category": "feature",
+        "score": 0.0,
+        "weightedConfirmed": 0,
+        "totalWeight": 10,
+        "confirmed": 0,
+        "unclear": 2,
+        "missing": 0
+      },
+      {
+        "category": "responsibility",
+        "score": 0.0,
+        "weightedConfirmed": 0,
+        "totalWeight": 3,
+        "confirmed": 0,
+        "unclear": 0,
+        "missing": 1
+      },
+      {
+        "category": "timeline",
+        "score": 0.0,
+        "weightedConfirmed": 0,
+        "totalWeight": 4,
+        "confirmed": 0,
+        "unclear": 1,
+        "missing": 0
+      }
+    ],
+    "disclaimer": "Readiness reflects weighted requirement clarity inside the submitted scope only. It is not AI confidence, a probability of delivery success, or an industry benchmark."
+  },
+  "brief": {
+    "projectTitle": "Contradictory Learning Platform",
+    "generatedAt": "2026-12-31T10:47:32.565598Z",
+    "analysisMode": "ai_assisted",
+    "overview": {
+      "id": "brief-overview",
+      "label": "Project overview",
+      "value": "Confirmed requirements identified: Online learning platform deliverable.",
+      "isConfirmed": true,
+      "isUserEdited": false,
+      "sourceRequirementIds": [
+        "R-01"
+      ],
+      "defaultValue": "Confirmed requirements identified: Online learning platform deliverable."
+    },
+    "objectives": [
+      {
+        "id": "obj-1",
+        "label": "Online learning platform deliverable",
+        "detail": "An online learning platform needs to be built.",
+        "isConfirmed": true,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-01"
+        ]
+      }
+    ],
+    "timeline": {
+      "id": "brief-timeline",
+      "label": "Target launch timeline",
+      "value": "To be confirmed",
+      "isConfirmed": false,
+      "isUserEdited": false,
+      "sourceRequirementIds": [
+        "R-05"
+      ],
+      "defaultValue": "To be confirmed"
+    },
+    "confirmedScope": [
+      {
+        "id": "scope-1",
+        "label": "Online learning platform deliverable",
+        "detail": "An online learning platform needs to be built.",
+        "isConfirmed": true,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-01"
+        ]
+      }
+    ],
+    "deliverables": [
+      {
+        "id": "del-1",
+        "label": "Online learning platform deliverable",
+        "detail": "An online learning platform needs to be built.",
+        "isConfirmed": true,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-01"
+        ]
+      }
+    ],
+    "functionalRequirements": [
+      {
+        "id": "func-1",
+        "label": "Student authentication contradiction",
+        "detail": "To be confirmed (Students accessing lessons without logging in versus logging in before accessing any lesson.)",
+        "isConfirmed": false,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-02"
+        ]
+      },
+      {
+        "id": "func-2",
+        "label": "Teacher video upload contradiction",
+        "detail": "To be confirmed (Teachers uploading videos versus video uploads not being supported.)",
+        "isConfirmed": false,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-04"
+        ]
+      },
+      {
+        "id": "func-3",
+        "label": "Interface design style",
+        "detail": "To be confirmed (A simple interface is requested.)",
+        "isConfirmed": false,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-06"
+        ]
+      }
+    ],
+    "constraints": [
+      {
+        "id": "con-1",
+        "label": "Course pricing contradiction",
+        "detail": "To be confirmed (All courses completely free versus students paying ₹499 to unlock every course.)",
+        "isConfirmed": false,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-03"
+        ]
+      }
+    ],
+    "responsibilities": [
+      {
+        "id": "resp-1",
+        "label": "Hosting and Infrastructure Ownership",
+        "detail": "To be confirmed (Details regarding who provides and maintains cloud hosting or server infrastructure.)",
+        "isConfirmed": false,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-07"
+        ]
+      }
+    ],
+    "unresolvedDetails": [
+      {
+        "id": "unres-1",
+        "label": "Student authentication contradiction",
+        "detail": "To be confirmed (Students accessing lessons without logging in versus logging in before accessing any lesson.)",
+        "isConfirmed": false,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-02"
+        ]
+      },
+      {
+        "id": "unres-2",
+        "label": "Teacher video upload contradiction",
+        "detail": "To be confirmed (Teachers uploading videos versus video uploads not being supported.)",
+        "isConfirmed": false,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-04"
+        ]
+      },
+      {
+        "id": "unres-3",
+        "label": "Course pricing contradiction",
+        "detail": "To be confirmed (All courses completely free versus students paying ₹499 to unlock every course.)",
+        "isConfirmed": false,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-03"
+        ]
+      },
+      {
+        "id": "unres-4",
+        "label": "Launch date contradiction",
+        "detail": "To be confirmed (Project launching on March 1, 2027 versus earliest possible launch date being April 15, 2027.)",
+        "isConfirmed": false,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-05"
+        ]
+      },
+      {
+        "id": "unres-5",
+        "label": "Hosting and Infrastructure Ownership",
+        "detail": "To be confirmed (Details regarding who provides and maintains cloud hosting or server infrastructure.)",
+        "isConfirmed": false,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-07"
+        ]
+      },
+      {
+        "id": "unres-6",
+        "label": "Interface design style",
+        "detail": "To be confirmed (A simple interface is requested.)",
+        "isConfirmed": false,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-06"
+        ]
+      }
+    ],
+    "deliverablesChecklist": [
+      {
+        "id": "CHK-01",
+        "label": "Student authentication contradiction (pending Q-R-02)",
+        "requirementId": "R-02",
+        "status": "unclear",
+        "completed": false
+      },
+      {
+        "id": "CHK-02",
+        "label": "Teacher video upload contradiction (pending Q-R-04)",
+        "requirementId": "R-04",
+        "status": "unclear",
+        "completed": false
+      },
+      {
+        "id": "CHK-03",
+        "label": "Hosting and Infrastructure Ownership (pending Q-R-07)",
+        "requirementId": "R-07",
+        "status": "missing",
+        "completed": false
+      },
+      {
+        "id": "CHK-04",
+        "label": "Online learning platform deliverable",
+        "requirementId": "R-01",
+        "status": "confirmed",
+        "completed": false
+      }
+    ]
+  },
+  "metadata": {
+    "fallbackUsed": false,
+    "fallbackReason": null,
+    "attemptedProviders": [
+      {
+        "provider": "gemini",
+        "outcome": "succeeded",
+        "durationMs": 7375,
+        "errorCode": null,
+        "note": "Model: gemini-3.5-flash-lite"
+      }
+    ],
+    "processingDurationMs": 7375,
+    "promptVersion": "extraction-v1.0.0",
+    "modelUsed": "gemini-3.5-flash-lite",
+    "injectionSignalsDetected": 0,
+    "evidenceRejectedCount": 0,
+    "evidenceDowngradedCount": 0,
+    "capabilities": {
+      "extraction": "live_ai",
+      "evidenceVerification": "verified_utf16",
+      "readinessScoring": "deterministic_prs_v1",
+      "dependencyIntelligence": "deterministic_networkx_v1",
+      "rrpaRanking": "deterministic_rrpa_v1",
+      "clarificationQuestions": "prioritised_deterministic"
+    },
+    "limitations": [
+      "Readiness Score and RRPA follow the Round 1 proposal heuristics (BuildWithBold.pdf Slide 6) and are project-specific indicators, not scientifically validated predictive models.",
+      "AI-assisted extraction can miss implied constraints or misclassify ambiguous wording; verify every highlighted quote against the unchanged client request."
+    ]
+  }
+}

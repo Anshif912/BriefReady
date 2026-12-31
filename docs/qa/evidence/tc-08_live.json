@@ -1,0 +1,1212 @@
+{
+  "schemaVersion": "1.2.0-stage4",
+  "analysisId": "analysis-7d44746f424d",
+  "mode": "ai_assisted",
+  "provider": "gemini",
+  "degradedReason": null,
+  "generatedAt": "2026-12-31T10:48:41.261341Z",
+  "warnings": [
+    "Extracted requirements successfully matching the schema.",
+    "Identified clear deliverables, features, technical constraints, and timelines alongside multiple unclear items involving external dependencies."
+  ],
+  "projectRequest": {
+    "id": "req-8f8c0e0bf8",
+    "projectName": "Multi-Warehouse Inventory System",
+    "projectDomain": "Supply Chain and Logistics",
+    "rawText": "We need an inventory management system for three warehouses. Each warehouse has a separate stock ledger. Staff must scan product barcodes when receiving goods. Product barcode formats depend on the supplier catalogue, which has not been finalised. Stock transfer requests must be approved by warehouse managers before inventory is updated. Purchase orders should be generated when stock falls below configured thresholds. The threshold policy is undecided. Accounting exports must follow the format required by our finance team, but the finance team has not supplied the format. We need a consolidated stock dashboard after warehouse-level data is available. The first pilot is planned for March 2027.",
+    "characterCount": 701,
+    "submittedAt": "2026-12-31T10:48:41.261341Z",
+    "isSample": false
+  },
+  "requirements": [
+    {
+      "id": "R-09",
+      "title": "Accounting Exports",
+      "category": "technical",
+      "status": "unclear",
+      "description": "Accounting exports must follow the format required by the finance team.",
+      "evidence": [
+        {
+          "id": "EV-07",
+          "quote": "Accounting exports must follow the format required by our finance team, but the finance team has not supplied the format.",
+          "startOffset": 457,
+          "endOffset": 578,
+          "ambiguityTerms": [
+            "not supplied the format"
+          ],
+          "note": null,
+          "offsetVerified": true,
+          "supportCheck": "supported"
+        }
+      ],
+      "clarificationAnswer": null,
+      "explanation": "The precise file structure, fields, and schema required for accounting exports are missing.",
+      "ambiguityFlags": [
+        "not supplied the format"
+      ],
+      "relatedQuestionId": "Q-R-09",
+      "origin": "source",
+      "excludedFromScore": false,
+      "importanceWeight": 5,
+      "weightReason": "Critical project decision (inventory schema) with broad architectural or scope impact.",
+      "priorityRank": 1,
+      "priorityTier": "high",
+      "rrpaScorePlaceholder": 62.6,
+      "rrpa": {
+        "formulaId": "proposal_rrpa_v1",
+        "rawScore": 0.62625,
+        "score100": 62.6,
+        "tier": "high",
+        "criticality": 1.0,
+        "dependencyImpact": 0.2,
+        "reworkRisk": 0.625,
+        "uncertaintyFactor": 0.5,
+        "timeSensitivity": 0.5,
+        "deadlineState": "unknown",
+        "weightedCriticality": 0.4,
+        "weightedDependency": 0.07,
+        "weightedRework": 0.1562,
+        "explanation": "P = 0.4(1.00) + 0.35(0.20) + 0.25(0.62) = 0.626 (62.6/100). Weight 5/5, 2 unique downstream item(s), unclear status. No deadline information supplied; neutral default T = 0.5 applied (no urgency fabricated)."
+      },
+      "isCriticalBlocker": false,
+      "directDownstreamCount": 1,
+      "transitiveDownstreamCount": 2,
+      "blockedByIds": [],
+      "missingRuleSource": null
+    },
+    {
+      "id": "R-07",
+      "title": "Supplier Barcode Formats",
+      "category": "technical",
+      "status": "unclear",
+      "description": "Product barcode formats depend on the supplier catalogue, which has not been finalised.",
+      "evidence": [
+        {
+          "id": "EV-03",
+          "quote": "Product barcode formats depend on the supplier catalogue, which has not been finalised.",
+          "startOffset": 160,
+          "endOffset": 247,
+          "ambiguityTerms": [
+            "not been finalised"
+          ],
+          "note": null,
+          "offsetVerified": true,
+          "supportCheck": "supported"
+        }
+      ],
+      "clarificationAnswer": null,
+      "explanation": "The exact barcode formats and supplier catalogues are currently undetermined.",
+      "ambiguityFlags": [
+        "not been finalised"
+      ],
+      "relatedQuestionId": "Q-R-07",
+      "origin": "source",
+      "excludedFromScore": false,
+      "importanceWeight": 5,
+      "weightReason": "Critical project decision (payment) with broad architectural or scope impact.",
+      "priorityRank": 2,
+      "priorityTier": "high",
+      "rrpaScorePlaceholder": 59.1,
+      "rrpa": {
+        "formulaId": "proposal_rrpa_v1",
+        "rawScore": 0.59125,
+        "score100": 59.1,
+        "tier": "high",
+        "criticality": 1.0,
+        "dependencyImpact": 0.1,
+        "reworkRisk": 0.625,
+        "uncertaintyFactor": 0.5,
+        "timeSensitivity": 0.5,
+        "deadlineState": "unknown",
+        "weightedCriticality": 0.4,
+        "weightedDependency": 0.035,
+        "weightedRework": 0.1562,
+        "explanation": "P = 0.4(1.00) + 0.35(0.10) + 0.25(0.62) = 0.591 (59.1/100). Weight 5/5, 1 unique downstream item(s), unclear status. No deadline information supplied; neutral default T = 0.5 applied (no urgency fabricated)."
+      },
+      "isCriticalBlocker": false,
+      "directDownstreamCount": 1,
+      "transitiveDownstreamCount": 1,
+      "blockedByIds": [],
+      "missingRuleSource": null
+    },
+    {
+      "id": "R-10",
+      "title": "Hosting and Infrastructure Provider",
+      "category": "technical",
+      "status": "missing",
+      "description": "Identification of where the inventory system will be hosted and who manages infrastructure.",
+      "evidence": [],
+      "clarificationAnswer": null,
+      "explanation": "Essential technical scoping detail omitted from client request.",
+      "ambiguityFlags": [],
+      "relatedQuestionId": "Q-R-10",
+      "origin": "domain_rule",
+      "excludedFromScore": false,
+      "importanceWeight": 4,
+      "weightReason": "Technical decisions shape architecture, storage, and integrations.",
+      "priorityRank": 3,
+      "priorityTier": "high",
+      "rrpaScorePlaceholder": 55.1,
+      "rrpa": {
+        "formulaId": "proposal_rrpa_v1",
+        "rawScore": 0.55125,
+        "score100": 55.1,
+        "tier": "high",
+        "criticality": 0.8,
+        "dependencyImpact": 0.0,
+        "reworkRisk": 0.925,
+        "uncertaintyFactor": 1.0,
+        "timeSensitivity": 0.5,
+        "deadlineState": "unknown",
+        "weightedCriticality": 0.32,
+        "weightedDependency": 0.0,
+        "weightedRework": 0.2312,
+        "explanation": "P = 0.4(0.80) + 0.35(0.00) + 0.25(0.92) = 0.551 (55.1/100). Weight 4/5, 0 unique downstream item(s), missing status. No deadline information supplied; neutral default T = 0.5 applied (no urgency fabricated)."
+      },
+      "isCriticalBlocker": false,
+      "directDownstreamCount": 0,
+      "transitiveDownstreamCount": 0,
+      "blockedByIds": [],
+      "missingRuleSource": "Essential technical scoping detail omitted from client request."
+    },
+    {
+      "id": "R-11",
+      "title": "Budget range and ongoing cost expectations",
+      "category": "commercial",
+      "status": "missing",
+      "description": "No build budget ceiling or recurring hosting/tool budget was specified.",
+      "evidence": [],
+      "clarificationAnswer": null,
+      "explanation": "Budget dictates custom development vs. hosted platform trade-offs.",
+      "ambiguityFlags": [],
+      "relatedQuestionId": "Q-R-11",
+      "origin": "domain_rule",
+      "excludedFromScore": false,
+      "importanceWeight": 4,
+      "weightReason": "Budget dictates custom development vs. hosted platform trade-offs.",
+      "priorityRank": 4,
+      "priorityTier": "high",
+      "rrpaScorePlaceholder": 55.1,
+      "rrpa": {
+        "formulaId": "proposal_rrpa_v1",
+        "rawScore": 0.55125,
+        "score100": 55.1,
+        "tier": "high",
+        "criticality": 0.8,
+        "dependencyImpact": 0.0,
+        "reworkRisk": 0.925,
+        "uncertaintyFactor": 1.0,
+        "timeSensitivity": 0.5,
+        "deadlineState": "unknown",
+        "weightedCriticality": 0.32,
+        "weightedDependency": 0.0,
+        "weightedRework": 0.2312,
+        "explanation": "P = 0.4(0.80) + 0.35(0.00) + 0.25(0.92) = 0.551 (55.1/100). Weight 4/5, 0 unique downstream item(s), missing status. No deadline information supplied; neutral default T = 0.5 applied (no urgency fabricated)."
+      },
+      "isCriticalBlocker": false,
+      "directDownstreamCount": 0,
+      "transitiveDownstreamCount": 0,
+      "blockedByIds": [],
+      "missingRuleSource": "General Software Project Rule (GEN-BUDGET)"
+    },
+    {
+      "id": "R-08",
+      "title": "Stock Threshold Policy",
+      "category": "operations",
+      "status": "unclear",
+      "description": "The specific threshold policy for triggering purchase orders is undecided.",
+      "evidence": [
+        {
+          "id": "EV-06",
+          "quote": "The threshold policy is undecided.",
+          "startOffset": 422,
+          "endOffset": 456,
+          "ambiguityTerms": [
+            "undecided"
+          ],
+          "note": null,
+          "offsetVerified": true,
+          "supportCheck": "supported"
+        }
+      ],
+      "clarificationAnswer": null,
+      "explanation": "The rules or formula for determining when stock is considered below threshold are not specified.",
+      "ambiguityFlags": [
+        "undecided"
+      ],
+      "relatedQuestionId": "Q-R-08",
+      "origin": "source",
+      "excludedFromScore": false,
+      "importanceWeight": 4,
+      "weightReason": "Operational rules govern capacity, fulfilment, or daily staff workflows.",
+      "priorityRank": 5,
+      "priorityTier": "high",
+      "rrpaScorePlaceholder": 51.1,
+      "rrpa": {
+        "formulaId": "proposal_rrpa_v1",
+        "rawScore": 0.51125,
+        "score100": 51.1,
+        "tier": "high",
+        "criticality": 0.8,
+        "dependencyImpact": 0.1,
+        "reworkRisk": 0.625,
+        "uncertaintyFactor": 0.5,
+        "timeSensitivity": 0.5,
+        "deadlineState": "unknown",
+        "weightedCriticality": 0.32,
+        "weightedDependency": 0.035,
+        "weightedRework": 0.1562,
+        "explanation": "P = 0.4(0.80) + 0.35(0.10) + 0.25(0.62) = 0.511 (51.1/100). Weight 4/5, 1 unique downstream item(s), unclear status. No deadline information supplied; neutral default T = 0.5 applied (no urgency fabricated)."
+      },
+      "isCriticalBlocker": false,
+      "directDownstreamCount": 1,
+      "transitiveDownstreamCount": 1,
+      "blockedByIds": [],
+      "missingRuleSource": null
+    },
+    {
+      "id": "R-01",
+      "title": "Multi-Warehouse Inventory System",
+      "category": "deliverable",
+      "status": "confirmed",
+      "description": "An inventory management system for three warehouses where each warehouse maintains a separate stock ledger.",
+      "evidence": [
+        {
+          "id": "EV-01",
+          "quote": "We need an inventory management system for three warehouses. Each warehouse has a separate stock ledger.",
+          "startOffset": 0,
+          "endOffset": 104,
+          "ambiguityTerms": [],
+          "note": null,
+          "offsetVerified": true,
+          "supportCheck": "supported"
+        }
+      ],
+      "clarificationAnswer": null,
+      "explanation": "Grounded verbatim in the original client request.",
+      "ambiguityFlags": [],
+      "relatedQuestionId": null,
+      "origin": "source",
+      "excludedFromScore": false,
+      "importanceWeight": 5,
+      "weightReason": "Critical project decision (locations) with broad architectural or scope impact.",
+      "priorityRank": 6,
+      "priorityTier": "low",
+      "rrpaScorePlaceholder": 0.0,
+      "rrpa": {
+        "formulaId": "proposal_rrpa_v1",
+        "rawScore": 0.0,
+        "score100": 0.0,
+        "tier": "low",
+        "criticality": 1.0,
+        "dependencyImpact": 0.1,
+        "reworkRisk": 0.0,
+        "uncertaintyFactor": 0.0,
+        "timeSensitivity": 0.5,
+        "deadlineState": "unknown",
+        "weightedCriticality": 0.4,
+        "weightedDependency": 0.035,
+        "weightedRework": 0.0,
+        "explanation": "Confirmed requirement (weight 5/5); no clarification priority needed (P = 0.000). Downstream items: 1."
+      },
+      "isCriticalBlocker": false,
+      "directDownstreamCount": 1,
+      "transitiveDownstreamCount": 1,
+      "blockedByIds": [
+        "R-09"
+      ],
+      "missingRuleSource": null
+    },
+    {
+      "id": "R-02",
+      "title": "Barcode Scanning for Goods Receiving",
+      "category": "feature",
+      "status": "confirmed",
+      "description": "Staff must scan product barcodes when receiving goods.",
+      "evidence": [
+        {
+          "id": "EV-02",
+          "quote": "Staff must scan product barcodes when receiving goods.",
+          "startOffset": 105,
+          "endOffset": 159,
+          "ambiguityTerms": [],
+          "note": null,
+          "offsetVerified": true,
+          "supportCheck": "supported"
+        }
+      ],
+      "clarificationAnswer": null,
+      "explanation": "Grounded verbatim in the original client request.",
+      "ambiguityFlags": [],
+      "relatedQuestionId": null,
+      "origin": "source",
+      "excludedFromScore": false,
+      "importanceWeight": 5,
+      "weightReason": "Critical project decision (payment) with broad architectural or scope impact.",
+      "priorityRank": 7,
+      "priorityTier": "low",
+      "rrpaScorePlaceholder": 0.0,
+      "rrpa": {
+        "formulaId": "proposal_rrpa_v1",
+        "rawScore": 0.0,
+        "score100": 0.0,
+        "tier": "low",
+        "criticality": 1.0,
+        "dependencyImpact": 0.0,
+        "reworkRisk": 0.0,
+        "uncertaintyFactor": 0.0,
+        "timeSensitivity": 0.5,
+        "deadlineState": "unknown",
+        "weightedCriticality": 0.4,
+        "weightedDependency": 0.0,
+        "weightedRework": 0.0,
+        "explanation": "Confirmed requirement (weight 5/5); no clarification priority needed (P = 0.000). Downstream items: 0."
+      },
+      "isCriticalBlocker": false,
+      "directDownstreamCount": 0,
+      "transitiveDownstreamCount": 0,
+      "blockedByIds": [
+        "R-07"
+      ],
+      "missingRuleSource": null
+    },
+    {
+      "id": "R-03",
+      "title": "Stock Transfer Approvals",
+      "category": "feature",
+      "status": "confirmed",
+      "description": "Stock transfer requests must be approved by warehouse managers before inventory is updated.",
+      "evidence": [
+        {
+          "id": "EV-04",
+          "quote": "Stock transfer requests must be approved by warehouse managers before inventory is updated.",
+          "startOffset": 248,
+          "endOffset": 339,
+          "ambiguityTerms": [],
+          "note": null,
+          "offsetVerified": true,
+          "supportCheck": "supported"
+        }
+      ],
+      "clarificationAnswer": null,
+      "explanation": "Grounded verbatim in the original client request.",
+      "ambiguityFlags": [],
+      "relatedQuestionId": null,
+      "origin": "source",
+      "excludedFromScore": false,
+      "importanceWeight": 5,
+      "weightReason": "Critical project decision (locations) with broad architectural or scope impact.",
+      "priorityRank": 8,
+      "priorityTier": "low",
+      "rrpaScorePlaceholder": 0.0,
+      "rrpa": {
+        "formulaId": "proposal_rrpa_v1",
+        "rawScore": 0.0,
+        "score100": 0.0,
+        "tier": "low",
+        "criticality": 1.0,
+        "dependencyImpact": 0.0,
+        "reworkRisk": 0.0,
+        "uncertaintyFactor": 0.0,
+        "timeSensitivity": 0.5,
+        "deadlineState": "unknown",
+        "weightedCriticality": 0.4,
+        "weightedDependency": 0.0,
+        "weightedRework": 0.0,
+        "explanation": "Confirmed requirement (weight 5/5); no clarification priority needed (P = 0.000). Downstream items: 0."
+      },
+      "isCriticalBlocker": false,
+      "directDownstreamCount": 0,
+      "transitiveDownstreamCount": 0,
+      "blockedByIds": [],
+      "missingRuleSource": null
+    },
+    {
+      "id": "R-04",
+      "title": "Automated Purchase Orders",
+      "category": "feature",
+      "status": "confirmed",
+      "description": "Purchase orders should be generated when stock falls below configured thresholds.",
+      "evidence": [
+        {
+          "id": "EV-05",
+          "quote": "Purchase orders should be generated when stock falls below configured thresholds.",
+          "startOffset": 340,
+          "endOffset": 421,
+          "ambiguityTerms": [],
+          "note": null,
+          "offsetVerified": true,
+          "supportCheck": "supported"
+        }
+      ],
+      "clarificationAnswer": null,
+      "explanation": "Grounded verbatim in the original client request.",
+      "ambiguityFlags": [],
+      "relatedQuestionId": null,
+      "origin": "source",
+      "excludedFromScore": false,
+      "importanceWeight": 3,
+      "weightReason": "Standard functional requirement affecting product capability.",
+      "priorityRank": 9,
+      "priorityTier": "low",
+      "rrpaScorePlaceholder": 0.0,
+      "rrpa": {
+        "formulaId": "proposal_rrpa_v1",
+        "rawScore": 0.0,
+        "score100": 0.0,
+        "tier": "low",
+        "criticality": 0.6,
+        "dependencyImpact": 0.0,
+        "reworkRisk": 0.0,
+        "uncertaintyFactor": 0.0,
+        "timeSensitivity": 0.5,
+        "deadlineState": "unknown",
+        "weightedCriticality": 0.24,
+        "weightedDependency": 0.0,
+        "weightedRework": 0.0,
+        "explanation": "Confirmed requirement (weight 3/5); no clarification priority needed (P = 0.000). Downstream items: 0."
+      },
+      "isCriticalBlocker": false,
+      "directDownstreamCount": 0,
+      "transitiveDownstreamCount": 0,
+      "blockedByIds": [
+        "R-08"
+      ],
+      "missingRuleSource": null
+    },
+    {
+      "id": "R-05",
+      "title": "Consolidated Stock Dashboard",
+      "category": "deliverable",
+      "status": "confirmed",
+      "description": "A consolidated stock dashboard after warehouse-level data is available.",
+      "evidence": [
+        {
+          "id": "EV-08",
+          "quote": "We need a consolidated stock dashboard after warehouse-level data is available.",
+          "startOffset": 579,
+          "endOffset": 658,
+          "ambiguityTerms": [],
+          "note": null,
+          "offsetVerified": true,
+          "supportCheck": "supported"
+        }
+      ],
+      "clarificationAnswer": null,
+      "explanation": "Grounded verbatim in the original client request.",
+      "ambiguityFlags": [],
+      "relatedQuestionId": null,
+      "origin": "source",
+      "excludedFromScore": false,
+      "importanceWeight": 5,
+      "weightReason": "Critical project decision (locations) with broad architectural or scope impact.",
+      "priorityRank": 10,
+      "priorityTier": "low",
+      "rrpaScorePlaceholder": 0.0,
+      "rrpa": {
+        "formulaId": "proposal_rrpa_v1",
+        "rawScore": 0.0,
+        "score100": 0.0,
+        "tier": "low",
+        "criticality": 1.0,
+        "dependencyImpact": 0.0,
+        "reworkRisk": 0.0,
+        "uncertaintyFactor": 0.0,
+        "timeSensitivity": 0.5,
+        "deadlineState": "unknown",
+        "weightedCriticality": 0.4,
+        "weightedDependency": 0.0,
+        "weightedRework": 0.0,
+        "explanation": "Confirmed requirement (weight 5/5); no clarification priority needed (P = 0.000). Downstream items: 0."
+      },
+      "isCriticalBlocker": false,
+      "directDownstreamCount": 0,
+      "transitiveDownstreamCount": 0,
+      "blockedByIds": [
+        "R-09"
+      ],
+      "missingRuleSource": null
+    },
+    {
+      "id": "R-06",
+      "title": "Pilot Launch Date",
+      "category": "timeline",
+      "status": "confirmed",
+      "description": "The first pilot is planned for March 2027.",
+      "evidence": [
+        {
+          "id": "EV-09",
+          "quote": "The first pilot is planned for March 2027.",
+          "startOffset": 659,
+          "endOffset": 701,
+          "ambiguityTerms": [],
+          "note": null,
+          "offsetVerified": true,
+          "supportCheck": "supported"
+        }
+      ],
+      "clarificationAnswer": null,
+      "explanation": "Grounded verbatim in the original client request.",
+      "ambiguityFlags": [],
+      "relatedQuestionId": null,
+      "origin": "source",
+      "excludedFromScore": false,
+      "importanceWeight": 4,
+      "weightReason": "Schedule bounds MVP scope, phasing, and sprint capacity.",
+      "priorityRank": 11,
+      "priorityTier": "low",
+      "rrpaScorePlaceholder": 0.0,
+      "rrpa": {
+        "formulaId": "proposal_rrpa_v1",
+        "rawScore": 0.0,
+        "score100": 0.0,
+        "tier": "low",
+        "criticality": 0.8,
+        "dependencyImpact": 0.0,
+        "reworkRisk": 0.0,
+        "uncertaintyFactor": 0.0,
+        "timeSensitivity": 0.5,
+        "deadlineState": "unknown",
+        "weightedCriticality": 0.32,
+        "weightedDependency": 0.0,
+        "weightedRework": 0.0,
+        "explanation": "Confirmed requirement (weight 4/5); no clarification priority needed (P = 0.000). Downstream items: 0."
+      },
+      "isCriticalBlocker": false,
+      "directDownstreamCount": 0,
+      "transitiveDownstreamCount": 0,
+      "blockedByIds": [],
+      "missingRuleSource": null
+    }
+  ],
+  "dependencies": [
+    {
+      "id": "DEP-01",
+      "sourceId": "R-01",
+      "targetId": "R-05",
+      "type": "depends_on",
+      "label": "Consolidated dashboard depends on warehouse-level data from the core inventory system.",
+      "reason": "Extracted relationship candidate (depends_on).",
+      "provenance": "inferred_candidate",
+      "isCritical": false,
+      "isAuthoritative": false
+    },
+    {
+      "id": "DEP-02",
+      "sourceId": "R-07",
+      "targetId": "R-02",
+      "type": "blocks",
+      "label": "Supplier catalogue and barcode formats must be finalised before scanning logic is built.",
+      "reason": "Extracted relationship candidate (blocks).",
+      "provenance": "inferred_candidate",
+      "isCritical": false,
+      "isAuthoritative": false
+    },
+    {
+      "id": "DEP-03",
+      "sourceId": "R-08",
+      "targetId": "R-04",
+      "type": "blocks",
+      "label": "Threshold policy must be decided before purchase order automation can be configured.",
+      "reason": "Extracted relationship candidate (blocks).",
+      "provenance": "inferred_candidate",
+      "isCritical": false,
+      "isAuthoritative": false
+    },
+    {
+      "id": "DEP-04",
+      "sourceId": "R-09",
+      "targetId": "R-01",
+      "type": "depends_on",
+      "label": "Accounting exports rely on the data structures from the inventory ledgers.",
+      "reason": "Extracted relationship candidate (depends_on).",
+      "provenance": "inferred_candidate",
+      "isCritical": false,
+      "isAuthoritative": false
+    }
+  ],
+  "dependencyAnalysis": {
+    "nodeCount": 11,
+    "edgeCount": 4,
+    "isAcyclic": true,
+    "cycles": [],
+    "stronglyConnectedGroups": [],
+    "topologicalOrder": [
+      "R-03",
+      "R-06",
+      "R-07",
+      "R-08",
+      "R-09",
+      "R-10",
+      "R-11",
+      "R-02",
+      "R-04",
+      "R-01",
+      "R-05"
+    ],
+    "criticalBlockerIds": []
+  },
+  "questions": [
+    {
+      "id": "Q-R-09",
+      "priorityRank": 1,
+      "priorityTier": "high",
+      "requirementId": "R-09",
+      "question": "Can the finance team provide the required file format and schema for accounting exports?",
+      "whyItMatters": "Export generation scripts cannot be developed without the target schema specification.",
+      "affectedRequirementIds": [
+        "R-01",
+        "R-05"
+      ],
+      "resolutionStatus": "unanswered",
+      "clientAnswer": "",
+      "updatedAt": null,
+      "suggestedResolutionNote": "P = 0.4(1.00) + 0.35(0.20) + 0.25(0.62) = 0.626 (62.6/100). Weight 5/5, 2 unique downstream item(s), unclear status. No deadline information supplied; neutral default T = 0.5 applied (no urgency fabricated).",
+      "answerType": "text",
+      "suggestedOptions": [],
+      "rrpaScore100": 62.6,
+      "rrpaExplanation": "P = 0.4(1.00) + 0.35(0.20) + 0.25(0.62) = 0.626 (62.6/100). Weight 5/5, 2 unique downstream item(s), unclear status. No deadline information supplied; neutral default T = 0.5 applied (no urgency fabricated)."
+    },
+    {
+      "id": "Q-R-07",
+      "priorityRank": 2,
+      "priorityTier": "high",
+      "requirementId": "R-07",
+      "question": "What specific barcode formats will suppliers use and when will the catalogue be finalised?",
+      "whyItMatters": "Barcode scanning logic and data ingestion rules cannot be fully implemented without knowing the formats.",
+      "affectedRequirementIds": [
+        "R-02"
+      ],
+      "resolutionStatus": "unanswered",
+      "clientAnswer": "",
+      "updatedAt": null,
+      "suggestedResolutionNote": "P = 0.4(1.00) + 0.35(0.10) + 0.25(0.62) = 0.591 (59.1/100). Weight 5/5, 1 unique downstream item(s), unclear status. No deadline information supplied; neutral default T = 0.5 applied (no urgency fabricated).",
+      "answerType": "text",
+      "suggestedOptions": [],
+      "rrpaScore100": 59.1,
+      "rrpaExplanation": "P = 0.4(1.00) + 0.35(0.10) + 0.25(0.62) = 0.591 (59.1/100). Weight 5/5, 1 unique downstream item(s), unclear status. No deadline information supplied; neutral default T = 0.5 applied (no urgency fabricated)."
+    },
+    {
+      "id": "Q-R-10",
+      "priorityRank": 3,
+      "priorityTier": "high",
+      "requirementId": "R-10",
+      "question": "Where will the multi-warehouse inventory system be hosted and who is responsible for infrastructure management?",
+      "whyItMatters": "Deployment environment and security configurations depend on hosting specifications.",
+      "affectedRequirementIds": [],
+      "resolutionStatus": "unanswered",
+      "clientAnswer": "",
+      "updatedAt": null,
+      "suggestedResolutionNote": "P = 0.4(0.80) + 0.35(0.00) + 0.25(0.92) = 0.551 (55.1/100). Weight 4/5, 0 unique downstream item(s), missing status. No deadline information supplied; neutral default T = 0.5 applied (no urgency fabricated).",
+      "answerType": "text",
+      "suggestedOptions": [],
+      "rrpaScore100": 55.1,
+      "rrpaExplanation": "P = 0.4(0.80) + 0.35(0.00) + 0.25(0.92) = 0.551 (55.1/100). Weight 4/5, 0 unique downstream item(s), missing status. No deadline information supplied; neutral default T = 0.5 applied (no urgency fabricated)."
+    },
+    {
+      "id": "Q-R-11",
+      "priorityRank": 4,
+      "priorityTier": "high",
+      "requirementId": "R-11",
+      "question": "What is your comfortable build budget range and expected monthly limit for hosting or third-party services?",
+      "whyItMatters": "Prevents proposing architecture or integrations outside financial constraints.",
+      "affectedRequirementIds": [],
+      "resolutionStatus": "unanswered",
+      "clientAnswer": "",
+      "updatedAt": null,
+      "suggestedResolutionNote": "P = 0.4(0.80) + 0.35(0.00) + 0.25(0.92) = 0.551 (55.1/100). Weight 4/5, 0 unique downstream item(s), missing status. No deadline information supplied; neutral default T = 0.5 applied (no urgency fabricated).",
+      "answerType": "numeric_or_range",
+      "suggestedOptions": [],
+      "rrpaScore100": 55.1,
+      "rrpaExplanation": "P = 0.4(0.80) + 0.35(0.00) + 0.25(0.92) = 0.551 (55.1/100). Weight 4/5, 0 unique downstream item(s), missing status. No deadline information supplied; neutral default T = 0.5 applied (no urgency fabricated)."
+    },
+    {
+      "id": "Q-R-08",
+      "priorityRank": 5,
+      "priorityTier": "high",
+      "requirementId": "R-08",
+      "question": "What are the exact inventory minimum levels and threshold rules per product or category?",
+      "whyItMatters": "Automatic purchase order generation rules cannot be programmed without defined thresholds.",
+      "affectedRequirementIds": [
+        "R-04"
+      ],
+      "resolutionStatus": "unanswered",
+      "clientAnswer": "",
+      "updatedAt": null,
+      "suggestedResolutionNote": "P = 0.4(0.80) + 0.35(0.10) + 0.25(0.62) = 0.511 (51.1/100). Weight 4/5, 1 unique downstream item(s), unclear status. No deadline information supplied; neutral default T = 0.5 applied (no urgency fabricated).",
+      "answerType": "text",
+      "suggestedOptions": [],
+      "rrpaScore100": 51.1,
+      "rrpaExplanation": "P = 0.4(0.80) + 0.35(0.10) + 0.25(0.62) = 0.511 (51.1/100). Weight 4/5, 1 unique downstream item(s), unclear status. No deadline information supplied; neutral default T = 0.5 applied (no urgency fabricated)."
+    }
+  ],
+  "readiness": {
+    "score": 55,
+    "maxScore": 100,
+    "status": "ready",
+    "isProvisional": false,
+    "assessment": "Needs clarification",
+    "assessmentNote": "27 of 49 importance weight points are confirmed (14 unclear, 8 missing; both scored s_i = 0 under the proposal formula).",
+    "readyAllowed": false,
+    "formulaId": "proposal_prs_v1",
+    "formulaNote": "Proposal formula (BuildWithBold.pdf Slide 6): Readiness (%) = 100 × SUM(w_i × s_i) / SUM(w_i), with w_i ∈ [1..5] and s_i = 1.0 for Confirmed, 0.0 for Unclear or Missing. Optional, irrelevant, and duplicate items are excluded.",
+    "totalWeight": 49,
+    "weightedConfirmed": 27,
+    "weightedUnclear": 14,
+    "weightedMissing": 8,
+    "criticalBlockerCount": 0,
+    "counts": {
+      "confirmed": 6,
+      "unclear": 3,
+      "missing": 2,
+      "total": 11
+    },
+    "criticalBlockerIds": [],
+    "categoryBreakdown": [
+      {
+        "category": "deliverable",
+        "confirmed": 2,
+        "unclear": 0,
+        "missing": 0
+      },
+      {
+        "category": "feature",
+        "confirmed": 3,
+        "unclear": 0,
+        "missing": 0
+      },
+      {
+        "category": "timeline",
+        "confirmed": 1,
+        "unclear": 0,
+        "missing": 0
+      },
+      {
+        "category": "technical",
+        "confirmed": 0,
+        "unclear": 2,
+        "missing": 1
+      },
+      {
+        "category": "operations",
+        "confirmed": 0,
+        "unclear": 1,
+        "missing": 0
+      },
+      {
+        "category": "commercial",
+        "confirmed": 0,
+        "unclear": 0,
+        "missing": 1
+      }
+    ],
+    "categoryScores": [
+      {
+        "category": "commercial",
+        "score": 0.0,
+        "weightedConfirmed": 0,
+        "totalWeight": 4,
+        "confirmed": 0,
+        "unclear": 0,
+        "missing": 1
+      },
+      {
+        "category": "deliverable",
+        "score": 100.0,
+        "weightedConfirmed": 10,
+        "totalWeight": 10,
+        "confirmed": 2,
+        "unclear": 0,
+        "missing": 0
+      },
+      {
+        "category": "feature",
+        "score": 100.0,
+        "weightedConfirmed": 13,
+        "totalWeight": 13,
+        "confirmed": 3,
+        "unclear": 0,
+        "missing": 0
+      },
+      {
+        "category": "operations",
+        "score": 0.0,
+        "weightedConfirmed": 0,
+        "totalWeight": 4,
+        "confirmed": 0,
+        "unclear": 1,
+        "missing": 0
+      },
+      {
+        "category": "technical",
+        "score": 0.0,
+        "weightedConfirmed": 0,
+        "totalWeight": 14,
+        "confirmed": 0,
+        "unclear": 2,
+        "missing": 1
+      },
+      {
+        "category": "timeline",
+        "score": 100.0,
+        "weightedConfirmed": 4,
+        "totalWeight": 4,
+        "confirmed": 1,
+        "unclear": 0,
+        "missing": 0
+      }
+    ],
+    "disclaimer": "Readiness reflects weighted requirement clarity inside the submitted scope only. It is not AI confidence, a probability of delivery success, or an industry benchmark."
+  },
+  "brief": {
+    "projectTitle": "Multi-Warehouse Inventory System",
+    "generatedAt": "2026-12-31T10:48:41.261341Z",
+    "analysisMode": "ai_assisted",
+    "overview": {
+      "id": "brief-overview",
+      "label": "Project overview",
+      "value": "An inventory management system for three warehouses with separate stock ledgers, barcode scanning for receiving goods, manager approval for stock transfers, automatic purchase order generation based on stock thresholds, and a consolidated stock dashboard, with the first pilot planned for March 2027.",
+      "isConfirmed": true,
+      "isUserEdited": false,
+      "sourceRequirementIds": [
+        "R-01",
+        "R-02",
+        "R-03",
+        "R-04"
+      ],
+      "defaultValue": "An inventory management system for three warehouses with separate stock ledgers, barcode scanning for receiving goods, manager approval for stock transfers, automatic purchase order generation based on stock thresholds, and a consolidated stock dashboard, with the first pilot planned for March 2027."
+    },
+    "objectives": [
+      {
+        "id": "obj-1",
+        "label": "Multi-Warehouse Inventory System",
+        "detail": "An inventory management system for three warehouses where each warehouse maintains a separate stock ledger.",
+        "isConfirmed": true,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-01"
+        ]
+      },
+      {
+        "id": "obj-2",
+        "label": "Barcode Scanning for Goods Receiving",
+        "detail": "Staff must scan product barcodes when receiving goods.",
+        "isConfirmed": true,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-02"
+        ]
+      },
+      {
+        "id": "obj-3",
+        "label": "Stock Transfer Approvals",
+        "detail": "Stock transfer requests must be approved by warehouse managers before inventory is updated.",
+        "isConfirmed": true,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-03"
+        ]
+      }
+    ],
+    "timeline": {
+      "id": "brief-timeline",
+      "label": "Target launch timeline",
+      "value": "The first pilot is planned for March 2027.",
+      "isConfirmed": true,
+      "isUserEdited": false,
+      "sourceRequirementIds": [
+        "R-06"
+      ],
+      "defaultValue": "The first pilot is planned for March 2027."
+    },
+    "confirmedScope": [
+      {
+        "id": "scope-1",
+        "label": "Multi-Warehouse Inventory System",
+        "detail": "An inventory management system for three warehouses where each warehouse maintains a separate stock ledger.",
+        "isConfirmed": true,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-01"
+        ]
+      },
+      {
+        "id": "scope-2",
+        "label": "Barcode Scanning for Goods Receiving",
+        "detail": "Staff must scan product barcodes when receiving goods.",
+        "isConfirmed": true,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-02"
+        ]
+      },
+      {
+        "id": "scope-3",
+        "label": "Stock Transfer Approvals",
+        "detail": "Stock transfer requests must be approved by warehouse managers before inventory is updated.",
+        "isConfirmed": true,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-03"
+        ]
+      },
+      {
+        "id": "scope-4",
+        "label": "Automated Purchase Orders",
+        "detail": "Purchase orders should be generated when stock falls below configured thresholds.",
+        "isConfirmed": true,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-04"
+        ]
+      },
+      {
+        "id": "scope-5",
+        "label": "Consolidated Stock Dashboard",
+        "detail": "A consolidated stock dashboard after warehouse-level data is available.",
+        "isConfirmed": true,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-05"
+        ]
+      },
+      {
+        "id": "scope-6",
+        "label": "Pilot Launch Date",
+        "detail": "The first pilot is planned for March 2027.",
+        "isConfirmed": true,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-06"
+        ]
+      }
+    ],
+    "deliverables": [
+      {
+        "id": "del-1",
+        "label": "Multi-Warehouse Inventory System",
+        "detail": "An inventory management system for three warehouses where each warehouse maintains a separate stock ledger.",
+        "isConfirmed": true,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-01"
+        ]
+      },
+      {
+        "id": "del-2",
+        "label": "Consolidated Stock Dashboard",
+        "detail": "A consolidated stock dashboard after warehouse-level data is available.",
+        "isConfirmed": true,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-05"
+        ]
+      }
+    ],
+    "functionalRequirements": [
+      {
+        "id": "func-1",
+        "label": "Accounting Exports",
+        "detail": "To be confirmed (Accounting exports must follow the format required by the finance team.)",
+        "isConfirmed": false,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-09"
+        ]
+      },
+      {
+        "id": "func-2",
+        "label": "Supplier Barcode Formats",
+        "detail": "To be confirmed (Product barcode formats depend on the supplier catalogue, which has not been finalised.)",
+        "isConfirmed": false,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-07"
+        ]
+      },
+      {
+        "id": "func-3",
+        "label": "Hosting and Infrastructure Provider",
+        "detail": "To be confirmed (Identification of where the inventory system will be hosted and who manages infrastructure.)",
+        "isConfirmed": false,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-10"
+        ]
+      },
+      {
+        "id": "func-4",
+        "label": "Barcode Scanning for Goods Receiving",
+        "detail": "Staff must scan product barcodes when receiving goods.",
+        "isConfirmed": true,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-02"
+        ]
+      },
+      {
+        "id": "func-5",
+        "label": "Stock Transfer Approvals",
+        "detail": "Stock transfer requests must be approved by warehouse managers before inventory is updated.",
+        "isConfirmed": true,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-03"
+        ]
+      },
+      {
+        "id": "func-6",
+        "label": "Automated Purchase Orders",
+        "detail": "Purchase orders should be generated when stock falls below configured thresholds.",
+        "isConfirmed": true,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-04"
+        ]
+      }
+    ],
+    "constraints": [
+      {
+        "id": "con-1",
+        "label": "Budget range and ongoing cost expectations",
+        "detail": "To be confirmed (No build budget ceiling or recurring hosting/tool budget was specified.)",
+        "isConfirmed": false,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-11"
+        ]
+      },
+      {
+        "id": "con-2",
+        "label": "Stock Threshold Policy",
+        "detail": "To be confirmed (The specific threshold policy for triggering purchase orders is undecided.)",
+        "isConfirmed": false,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-08"
+        ]
+      }
+    ],
+    "responsibilities": [],
+    "unresolvedDetails": [
+      {
+        "id": "unres-1",
+        "label": "Accounting Exports",
+        "detail": "To be confirmed (Accounting exports must follow the format required by the finance team.)",
+        "isConfirmed": false,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-09"
+        ]
+      },
+      {
+        "id": "unres-2",
+        "label": "Supplier Barcode Formats",
+        "detail": "To be confirmed (Product barcode formats depend on the supplier catalogue, which has not been finalised.)",
+        "isConfirmed": false,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-07"
+        ]
+      },
+      {
+        "id": "unres-3",
+        "label": "Hosting and Infrastructure Provider",
+        "detail": "To be confirmed (Identification of where the inventory system will be hosted and who manages infrastructure.)",
+        "isConfirmed": false,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-10"
+        ]
+      },
+      {
+        "id": "unres-4",
+        "label": "Budget range and ongoing cost expectations",
+        "detail": "To be confirmed (No build budget ceiling or recurring hosting/tool budget was specified.)",
+        "isConfirmed": false,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-11"
+        ]
+      },
+      {
+        "id": "unres-5",
+        "label": "Stock Threshold Policy",
+        "detail": "To be confirmed (The specific threshold policy for triggering purchase orders is undecided.)",
+        "isConfirmed": false,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-08"
+        ]
+      }
+    ],
+    "deliverablesChecklist": [
+      {
+        "id": "CHK-01",
+        "label": "Multi-Warehouse Inventory System",
+        "requirementId": "R-01",
+        "status": "confirmed",
+        "completed": false
+      },
+      {
+        "id": "CHK-02",
+        "label": "Barcode Scanning for Goods Receiving",
+        "requirementId": "R-02",
+        "status": "confirmed",
+        "completed": false
+      },
+      {
+        "id": "CHK-03",
+        "label": "Stock Transfer Approvals",
+        "requirementId": "R-03",
+        "status": "confirmed",
+        "completed": false
+      },
+      {
+        "id": "CHK-04",
+        "label": "Automated Purchase Orders",
+        "requirementId": "R-04",
+        "status": "confirmed",
+        "completed": false
+      },
+      {
+        "id": "CHK-05",
+        "label": "Consolidated Stock Dashboard",
+        "requirementId": "R-05",
+        "status": "confirmed",
+        "completed": false
+      }
+    ]
+  },
+  "metadata": {
+    "fallbackUsed": false,
+    "fallbackReason": null,
+    "attemptedProviders": [
+      {
+        "provider": "gemini",
+        "outcome": "succeeded",
+        "durationMs": 5735,
+        "errorCode": null,
+        "note": "Model: gemini-3.5-flash-lite"
+      }
+    ],
+    "processingDurationMs": 5735,
+    "promptVersion": "extraction-v1.0.0",
+    "modelUsed": "gemini-3.5-flash-lite",
+    "injectionSignalsDetected": 0,
+    "evidenceRejectedCount": 0,
+    "evidenceDowngradedCount": 0,
+    "capabilities": {
+      "extraction": "live_ai",
+      "evidenceVerification": "verified_utf16",
+      "readinessScoring": "deterministic_prs_v1",
+      "dependencyIntelligence": "deterministic_networkx_v1",
+      "rrpaRanking": "deterministic_rrpa_v1",
+      "clarificationQuestions": "prioritised_deterministic"
+    },
+    "limitations": [
+      "Readiness Score and RRPA follow the Round 1 proposal heuristics (BuildWithBold.pdf Slide 6) and are project-specific indicators, not scientifically validated predictive models.",
+      "AI-assisted extraction can miss implied constraints or misclassify ambiguous wording; verify every highlighted quote against the unchanged client request."
+    ]
+  }
+}

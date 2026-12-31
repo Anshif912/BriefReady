@@ -1,0 +1,59 @@
+import { createContext } from 'react'
+import type {
+  AnalysisResult,
+  CustomRequestNotice,
+  QuestionResolutionStatus,
+} from '../types/briefready'
+
+export interface AnswerDraft {
+  text: string
+  status: QuestionResolutionStatus
+  updatedAt: string
+}
+
+export interface BriefEdits {
+  projectTitle?: string
+  overview?: string
+  timeline?: string
+}
+
+export interface WorkspaceContextValue {
+  projectName: string
+  rawText: string
+  isSampleTextLoaded: boolean
+  analysis: AnalysisResult | null
+  customNotice: CustomRequestNotice | null
+  isAnalyzing: boolean
+  analyzeError: string | null
+  activeRequirementId: string | null
+  answers: Record<string, AnswerDraft>
+  briefEdits: BriefEdits
+  checklistState: Record<string, boolean>
+  draftPersistenceEnabled: boolean
+  lastDraftSavedAt: string | null
+  hasSavedDraft: boolean
+  setProjectName: (value: string) => void
+  setRawText: (value: string) => void
+  setActiveRequirementId: (id: string | null) => void
+  loadSampleIntoEditor: () => void
+  clearRequest: () => void
+  runAnalysis: () => Promise<'analysis' | 'error'>
+  cancelAnalysis: () => void
+  openSampleWorkspace: () => Promise<void>
+  updateQuestionAnswer: (questionId: string, text: string) => void
+  setQuestionResolutionStatus: (questionId: string, status: QuestionResolutionStatus) => void
+  recalculateWithAnswers: (confirmIds: Record<string, boolean>) => Promise<void>
+  isRecalculating: boolean
+  recalculateError: string | null
+  recalculateSuccessMessage: string | null
+  updateBriefEdit: (field: keyof BriefEdits, value: string) => void
+  resetBriefField: (field: keyof BriefEdits) => void
+  toggleChecklistItem: (itemId: string) => void
+  setDraftPersistenceEnabled: (enabled: boolean) => void
+  saveDraftNow: () => void
+  clearSavedDraft: () => void
+  simulateDegradedBanner: boolean
+  setSimulateDegradedBanner: (enabled: boolean) => void
+}
+
+export const WorkspaceContext = createContext<WorkspaceContextValue | null>(null)
