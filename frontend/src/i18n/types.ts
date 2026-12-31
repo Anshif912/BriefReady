@@ -233,4 +233,44 @@ export interface TranslationDictionary {
     emptyTitle: string
     emptyBody: string
   }
+  voice: {
+    modeType: string
+    modeRecord: string
+    modeUpload: string
+    englishOnlyNotice: string
+    disabledNotice: string
+    consentLabel: string
+    consentDisclosure: string
+    startRecord: string
+    pauseRecord: string
+    resumeRecord: string
+    stopRecord: string
+    discardRecord: string
+    recordAgain: string
+    transcribeBtn: string
+    transcribingBtn: string
+    cancelTranscribe: string
+    deleteAudio: string
+    uploadPrompt: string
+    uploadFormats: string
+    chooseFile: string
+    reviewTitle: string
+    reviewSubtitle: string
+    originalTranscriptLabel: string
+    reviewedTranscriptLabel: string
+    restoreOriginal: string
+    approveCheckbox: string
+    approveDisclaimer: string
+    confirmAnalyzeBtn: string
+    highlightsHeading: string
+    playEvidence: string
+    stopEvidence: string
+    editedWarning: string
+    ambiguousWarning: string
+    deletedNotice: string
+    unavailableNotice: string
+    switchConfirm: string
+    pdfProvenanceHeading: string
+    pdfNoAudioEmbedded: string
+  }
 }

@@ -2,17 +2,30 @@ import { useEffect, useRef, useState } from 'react'
 import {
   AlertCircle,
   ArrowRight,
+  FileText,
   FlaskConical,
   Loader2,
   Lock,
+  Mic,
   Save,
   Trash2,
+  Upload,
 } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
 import { useWorkspace } from '../hooks/useWorkspace'
 import { useDocumentTitle } from '../hooks/useDocumentTitle'
 import { useI18n } from '../i18n/useI18n'
 import { INPUT_LANGUAGE_OPTIONS, type InputLanguageHint } from '../i18n/types'
+import { AudioUploadPanel } from '../features/voicetrace/AudioUploadPanel'
+import { TranscriptReviewWorkspace } from '../features/voicetrace/TranscriptReviewWorkspace'
+import { VoiceRecorderPanel } from '../features/voicetrace/VoiceRecorderPanel'
+import { AnalysisApiError } from '../services/analysisService'
+import {
+  DEFAULT_VOICETRACE_CAPABILITIES,
+  fetchVoiceTraceCapabilities,
+  transcribeEnglishAudio,
+} from '../services/voiceTraceService'
+import type { VoiceTraceCapabilities } from '../types/voicetrace'
 
 const MAX_RECOMMENDED_CHARS = 12000
 
@@ -23,6 +36,14 @@ export function RequestPage() {
   const errorSummaryRef = useRef<HTMLDivElement>(null)
   const [confirmClearDraft, setConfirmClearDraft] = useState(false)
   const [showColdStartHint, setShowColdStartHint] = useState(false)
+  const [inputMode, setInputMode] = useState<'type' | 'record' | 'upload'>('type')
+  const [voiceCaps, setVoiceCaps] = useState<VoiceTraceCapabilities>(DEFAULT_VOICETRACE_CAPABILITIES)
+  const [voiceConsent, setVoiceConsent] = useState(false)
+  const [voiceExt, setVoiceExt] = useState('.webm')
+  const [voiceDisplayName, setVoiceDisplayName] = useState<string | null>(null)
+  const [isTranscribing, setIsTranscribing] = useState(false)
+  const [transcribeError, setTranscribeError] = useState<string | null>(null)
+  const transcribeAbortRef = useRef<AbortController | null>(null)
 
   const {
     projectName,
@@ -42,7 +63,78 @@ export function RequestPage() {
     setDraftPersistenceEnabled,
     saveDraftNow,
     clearSavedDraft,
+    voiceSession,
+    setVoiceAudio,
+    setVoiceTranscription,
+    setReviewedTranscript,
+    restoreOriginalTranscript,
+    setVoiceReviewerApproved,
+    deleteVoiceAudio,
+    clearVoiceSession,
+    runVoiceAnalysis,
   } = useWorkspace()
+
+  useEffect(() => {
+    let active = true
+    void fetchVoiceTraceCapabilities().then((caps) => {
+      if (active && caps) setVoiceCaps(caps)
+    })
+    return () => {
+      active = false
+      transcribeAbortRef.current?.abort()
+    }
+  }, [])
+
+  const handleModeSwitch = (next: 'type' | 'record' | 'upload') => {
+    if (next === inputMode) return
+    if (next === 'type' && voiceSession?.audioBlob && !voiceSession.transcription) {
+      if (!window.confirm(t.voice.switchConfirm)) return
+    }
+    setTranscribeError(null)
+    setInputMode(next)
+  }
+
+  const handleTranscribe = async () => {
+    if (!voiceSession?.audioBlob || !voiceConsent) return
+    transcribeAbortRef.current?.abort()
+    const controller = new AbortController()
+    transcribeAbortRef.current = controller
+    setIsTranscribing(true)
+    setTranscribeError(null)
+    try {
+      const safeName = voiceDisplayName || `recording${voiceExt}`
+      const result = await transcribeEnglishAudio({
+        audioBlob: voiceSession.audioBlob,
+        filename: safeName,
+        consent: true,
+        projectSessionId: voiceSession.projectSessionId,
+        signal: controller.signal,
+      })
+      setVoiceTranscription(result)
+    } catch (err) {
+      if (err instanceof AnalysisApiError) {
+        setTranscribeError(err.message)
+      } else {
+        setTranscribeError('Transcription failed. Your recording is preserved locally — retry or type your request.')
+      }
+    } finally {
+      if (transcribeAbortRef.current === controller) transcribeAbortRef.current = null
+      setIsTranscribing(false)
+    }
+  }
+
+  const handleCancelTranscribe = () => {
+    transcribeAbortRef.current?.abort()
+    transcribeAbortRef.current = null
+    setIsTranscribing(false)
+  }
+
+  const handleConfirmVoiceAndAnalyze = async () => {
+    const outcome = await runVoiceAnalysis()
+    if (outcome === 'analysis') {
+      navigate('/review')
+    }
+  }
 
   const trimmedLength = rawText.trim().length
   const charCount = rawText.length
@@ -93,6 +185,168 @@ export function RequestPage() {
             </p>
           </div>
 
+          {/* Three input modes (Type / Record English voice / Upload English audio) */}
+          <div className="mb-4 space-y-2.5">
+            <div
+              role="tablist"
+              aria-label="Project request input mode"
+              className="inline-flex flex-wrap gap-1 rounded-[10px] border border-border bg-sage-soft/70 p-1"
+            >
+              <button
+                type="button"
+                role="tab"
+                aria-selected={inputMode === 'type'}
+                onClick={() => handleModeSwitch('type')}
+                className={`inline-flex h-9 items-center gap-1.5 rounded-[7px] px-3.5 text-[13px] font-medium transition-colors ${
+                  inputMode === 'type'
+                    ? 'bg-surface text-ink shadow-[var(--shadow-sheet)]'
+                    : 'text-ink-secondary hover:text-ink'
+                }`}
+              >
+                <FileText className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
+                <span>{t.voice.modeType}</span>
+              </button>
+              {voiceCaps.enabled ? (
+                <>
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={inputMode === 'record'}
+                    onClick={() => handleModeSwitch('record')}
+                    className={`inline-flex h-9 items-center gap-1.5 rounded-[7px] px-3.5 text-[13px] font-medium transition-colors ${
+                      inputMode === 'record'
+                        ? 'bg-surface text-ink shadow-[var(--shadow-sheet)]'
+                        : 'text-ink-secondary hover:text-ink'
+                    }`}
+                  >
+                    <Mic className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
+                    <span>{t.voice.modeRecord}</span>
+                  </button>
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={inputMode === 'upload'}
+                    onClick={() => handleModeSwitch('upload')}
+                    className={`inline-flex h-9 items-center gap-1.5 rounded-[7px] px-3.5 text-[13px] font-medium transition-colors ${
+                      inputMode === 'upload'
+                        ? 'bg-surface text-ink shadow-[var(--shadow-sheet)]'
+                        : 'text-ink-secondary hover:text-ink'
+                    }`}
+                  >
+                    <Upload className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
+                    <span>{t.voice.modeUpload}</span>
+                  </button>
+                </>
+              ) : null}
+            </div>
+
+            {!voiceCaps.enabled ? (
+              <p className="text-[12.5px] text-ink-muted">{t.voice.disabledNotice}</p>
+            ) : inputMode !== 'type' ? (
+              <p className="rounded-[8px] border border-border bg-surface px-3.5 py-2 text-[12.5px] text-ink-secondary">
+                {t.voice.englishOnlyNotice}
+              </p>
+            ) : null}
+          </div>
+
+          {inputMode !== 'type' && voiceCaps.enabled ? (
+            <div className="space-y-5">
+              <div className="rounded-[12px] border border-border-strong bg-surface p-5 shadow-[var(--shadow-sheet)] sm:p-7">
+                <div className="mb-4">
+                  <label
+                    htmlFor="voice-project-name-input"
+                    className="block text-[13px] font-medium text-ink"
+                  >
+                    {t.request.projectNameLabel}
+                  </label>
+                  <input
+                    id="voice-project-name-input"
+                    type="text"
+                    value={projectName}
+                    onChange={(e) => setProjectName(e.target.value)}
+                    placeholder="Client discovery voice brief"
+                    className="mt-1.5 h-10 w-full rounded-[8px] border border-border-strong bg-surface px-3.5 text-[14px] text-ink placeholder:text-ink-muted/75 focus:border-olive focus:outline-none focus:ring-2 focus:ring-olive/20"
+                  />
+                </div>
+
+                {inputMode === 'record' ? (
+                  <VoiceRecorderPanel
+                    maxDurationSeconds={voiceCaps.maxDurationSeconds}
+                    audioUrl={voiceSession?.audioUrl ?? null}
+                    audioBlob={voiceSession?.audioBlob ?? null}
+                    isTranscribing={isTranscribing}
+                    transcribeError={transcribeError}
+                    consentChecked={voiceConsent}
+                    onConsentChange={setVoiceConsent}
+                    onAudioCaptured={(blob, ext, mime) => {
+                      setVoiceExt(ext)
+                      setVoiceDisplayName(null)
+                      setTranscribeError(null)
+                      setVoiceAudio(blob, ext, mime)
+                    }}
+                    onDiscardAudio={() => {
+                      setVoiceConsent(false)
+                      setVoiceDisplayName(null)
+                      setTranscribeError(null)
+                      clearVoiceSession()
+                    }}
+                    onTranscribe={() => void handleTranscribe()}
+                    onCancelTranscribe={handleCancelTranscribe}
+                  />
+                ) : (
+                  <AudioUploadPanel
+                    maxUploadBytes={voiceCaps.maxUploadBytes}
+                    audioUrl={voiceSession?.audioUrl ?? null}
+                    audioBlob={voiceSession?.audioBlob ?? null}
+                    isTranscribing={isTranscribing}
+                    transcribeError={transcribeError}
+                    consentChecked={voiceConsent}
+                    onConsentChange={setVoiceConsent}
+                    onFileAccepted={(blob, ext, mime, displayName) => {
+                      setVoiceExt(ext)
+                      setVoiceDisplayName(displayName)
+                      setTranscribeError(null)
+                      setVoiceAudio(blob, ext, mime)
+                    }}
+                    onDiscardAudio={() => {
+                      setVoiceConsent(false)
+                      setVoiceDisplayName(null)
+                      setTranscribeError(null)
+                      clearVoiceSession()
+                    }}
+                    onTranscribe={() => void handleTranscribe()}
+                    onCancelTranscribe={handleCancelTranscribe}
+                  />
+                )}
+              </div>
+
+              {analyzeError ? (
+                <div
+                  role="alert"
+                  className="flex items-start gap-2.5 rounded-[8px] border border-missing-border bg-missing-bg px-4 py-3 text-[13px] text-missing-ink"
+                >
+                  <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
+                  <span>{analyzeError}</span>
+                </div>
+              ) : null}
+
+              {voiceSession?.transcription ? (
+                <TranscriptReviewWorkspace
+                  transcription={voiceSession.transcription}
+                  reviewedTranscript={voiceSession.reviewedTranscript}
+                  audioUrl={voiceSession.audioUrl}
+                  audioDeleted={voiceSession.audioDeleted}
+                  reviewerApproved={voiceSession.reviewerApproved}
+                  isAnalyzing={isAnalyzing}
+                  onReviewedChange={setReviewedTranscript}
+                  onRestoreOriginal={restoreOriginalTranscript}
+                  onApprovedChange={setVoiceReviewerApproved}
+                  onDeleteAudio={deleteVoiceAudio}
+                  onConfirmAndAnalyze={() => void handleConfirmVoiceAndAnalyze()}
+                />
+              ) : null}
+            </div>
+          ) : (
           <form
             onSubmit={handleAnalyse}
             noValidate
@@ -291,6 +545,7 @@ export function RequestPage() {
               </button>
             </div>
           </form>
+          )}
         </div>
 
         {/* Right rail: privacy notice, draft controls, Stage 1 disclosure */}

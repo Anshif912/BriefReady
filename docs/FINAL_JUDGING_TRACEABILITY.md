@@ -62,7 +62,8 @@
 | **Cross-domain terminology, financial semantics & context-aware weights** | **Completed & Live-Verified** | `financial.py`, domain-scoped `infer_topic_key()`, bilingual/WCAG `w=4` & RBAC `w=5`; see [STAGE6C_LIMITATION_RESOLUTION_REPORT.md](qa/STAGE6C_LIMITATION_RESOLUTION_REPORT.md) |
 | **EN / HI / TA (+ Hinglish/Tanglish) multilingual architecture** | **Completed & Live-Verified** | Zero-dep static dictionaries (`frontend/src/i18n/`), 3 independent language settings, `POST /api/v1/translate`, Noto Sans Devanagari/Tamil fonts, verbatim source PDF appendix, visually verified 4-page EN/HI/TA A4 PDFs; see [STAGE6C_MULTILINGUAL_REPORT.md](qa/STAGE6C_MULTILINGUAL_REPORT.md) |
 | **Stage 6C Regression & E2E verification** | **Completed** | `73 passed, 2 skipped` backend pytest; `30/30` Playwright E2E across Chrome & Edge (incl. HI/TA overflow + `axe-core`); see [STAGE6C_REGRESSION_REPORT.md](qa/STAGE6C_REGRESSION_REPORT.md) |
-| **Stage 6D innovations (`VoiceTrace`, `Recommend`, `What-If Lab`, `ScopeGuard`)** | **Design only (next stage)** | Architecture plan in [INNOVATION_ARCHITECTURE_PLAN.md](INNOVATION_ARCHITECTURE_PLAN.md) |
+| **Stage 6D.1 — VoiceTrace (English voice → timestamped audio evidence)** | **Implemented on `develop/v2` (Human Voice Validation Pending)** | `POST /api/v1/transcribe` (`whisper-large-v3-turbo`, EN only), `POST /api/v1/voicetrace/align` (`bisect` + `SequenceMatcher`), `TaskGateway`, `MediaRecorder` + upload, mandatory transcript review, segment playback, PDF provenance; live synthetic TTS smoke test passed (`2,320 ms`, `exact=6/6`). 12-recording human eval protocol pending. See [STAGE6D1_VOICETRACE_REPORT.md](qa/STAGE6D1_VOICETRACE_REPORT.md). |
+| **Remaining Stage 6D innovations (`Recommend`, `What-If Lab`, `ScopeGuard`)** | **Design only (next stages)** | Architecture plan in [INNOVATION_ARCHITECTURE_PLAN.md](INNOVATION_ARCHITECTURE_PLAN.md) |
 
 ## 6. Explicit Non-Claims
 

@@ -12,6 +12,8 @@ from typing import List, Literal, Optional
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
+from app.schemas.voicetrace import RequirementAudioEvidence, VoiceSourceMetadata
+
 SchemaVersion = Literal["1.0.0-provisional", "1.1.0-stage3", "1.2.0-stage4"]
 
 RequirementStatus = Literal["confirmed", "unclear", "missing"]
@@ -40,7 +42,7 @@ PriorityTier = Literal["critical", "high", "medium", "low"]
 
 QuestionResolutionStatus = Literal["unanswered", "answered", "accepted_sample"]
 
-RequirementOrigin = Literal["source", "domain_rule", "ai_gap", "user_edit"]
+RequirementOrigin = Literal["source", "domain_rule", "ai_gap", "user_edit", "voice_transcript"]
 
 ReadinessStatus = Literal["sample_provisional", "pending_stage4", "insufficient_data", "ready"]
 
@@ -51,6 +53,7 @@ class AnalyzeRequestPayload(BaseModel):
     projectName: str = Field(default="", max_length=160)
     rawText: str = Field(..., max_length=50000)
     inputLanguage: Optional[str] = Field(default=None, max_length=16)
+    voiceSource: Optional[VoiceSourceMetadata] = None
 
 
 class ProjectRequest(BaseModel):
@@ -129,6 +132,7 @@ class Requirement(BaseModel):
     status: RequirementStatus
     description: str
     evidence: List[Evidence] = Field(default_factory=list)
+    audioEvidence: List[RequirementAudioEvidence] = Field(default_factory=list)
     clarificationAnswer: Optional[AnswerEvidence] = None
     explanation: str
     ambiguityFlags: List[str] = Field(default_factory=list)
@@ -364,6 +368,7 @@ class AnalysisResult(BaseModel):
     readiness: ReadinessResult
     brief: ProjectBrief
     metadata: Optional[AnalysisMetadata] = None
+    voiceSource: Optional[VoiceSourceMetadata] = None
 
 
 class ClarificationAnswerUpdate(BaseModel):

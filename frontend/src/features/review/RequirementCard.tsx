@@ -1,6 +1,7 @@
 import { AlertTriangle, ArrowUpRight, Quote } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { StatusBadge } from '../../components/StatusBadge'
+import { AudioEvidencePlayer } from '../voicetrace/AudioEvidencePlayer'
 import { useI18n } from '../../i18n/useI18n'
 import { CATEGORY_LABELS, type Requirement } from '../../types/briefready'
 
@@ -8,9 +9,17 @@ interface RequirementCardProps {
   requirement: Requirement
   isActive: boolean
   onSelect: (id: string) => void
+  audioUrl?: string | null
+  audioDeleted?: boolean
 }
 
-export function RequirementCard({ requirement, isActive, onSelect }: RequirementCardProps) {
+export function RequirementCard({
+  requirement,
+  isActive,
+  onSelect,
+  audioUrl = null,
+  audioDeleted = false,
+}: RequirementCardProps) {
   const { t } = useI18n()
   const hasEvidence = requirement.status !== 'missing' && requirement.evidence.length > 0
 
@@ -86,6 +95,16 @@ export function RequirementCard({ requirement, isActive, onSelect }: Requirement
                 {requirement.evidence[0]!.note}
               </p>
             ) : null}
+            {requirement.audioEvidence && requirement.audioEvidence.length > 0
+              ? requirement.audioEvidence.map((ae) => (
+                  <AudioEvidencePlayer
+                    key={`${ae.requirementId}-${ae.evidenceId}`}
+                    alignment={ae}
+                    audioUrl={audioUrl}
+                    audioDeleted={audioDeleted}
+                  />
+                ))
+              : null}
           </div>
         ) : requirement.status === 'missing' ? (
           <div className="mt-3.5 rounded-[8px] border border-dashed border-missing-border bg-missing-bg/45 px-3.5 py-2.5 text-[12.5px] text-ink-secondary">

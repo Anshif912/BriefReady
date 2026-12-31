@@ -24,10 +24,10 @@ To keep latency, free-tier quotas, and model capabilities cleanly decoupled with
 
 ## 2. Four Signature Innovations (Design for Stages 6D+)
 
-### Innovation 1: VoiceTrace (Multilingual Voice → Timestamped Requirement Evidence)
-- **User flow:** Record client discovery call / voice note via browser `MediaRecorder` (WebM/MP4/WAV size-capped, e.g., ≤ 10 MB / 5 min) OR upload existing audio → transcribe via backend `POST /api/v1/voicetrace/transcribe` → reviewer edits transcript before extraction → extract requirements linked to **both** UTF-16 transcript offsets **and** audio `[startMs, endMs]` timestamps.
-- **Provenance extension:** Add optional `audioEvidence: { segmentId, startMs, endMs, transcriptExcerpt, provenance: 'audio_transcript' }` on `Requirement` (audio blobs stay ephemeral in memory, never persisted on server; one-click clear/delete in browser).
-- **Privacy:** Explicit consent notice before sending audio to external STT providers; warn against confidential recordings.
+### Innovation 1: VoiceTrace (English Voice → Timestamped Requirement Evidence) — **Implemented in Stage 6D.1 (`develop/v2`; Human Voice Validation Pending)**
+- **Updated scope:** English speech recognition only (Indian English accents supported; HI/TA/mixed remain text-only).
+- **Implemented:** `POST /api/v1/transcribe` (`whisper-large-v3-turbo`), `POST /api/v1/voicetrace/align` (deterministic interval + `SequenceMatcher` revision engine), `MediaRecorder` + drag-and-drop upload, mandatory transcript review, segment-level playback, PDF provenance section. See [VOICETRACE_ARCHITECTURE.md](VOICETRACE_ARCHITECTURE.md).
+- **Privacy:** Explicit consent notice before sending audio to Groq Cloud Whisper; session-only in-memory Blobs; one-click **Delete recording**.
 
 ### Innovation 2: Recommend (Context-Aware Suggestions with Explicit Human Approval)
 - **User flow:** Given current domain, confirmed scope, and missing gaps, `POST /api/v1/recommend` proposes up to 5–8 context-aware, non-duplicative suggestions (e.g., allergen note, GST invoice, backup policy, accessibility WCAG check) — never duplicating excluded scope!

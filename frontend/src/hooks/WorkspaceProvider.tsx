@@ -1,13 +1,21 @@
 import { useEffect, useState, useCallback, useMemo, useRef, type ReactNode } from 'react'
 import { createSampleBakeryAnalysis, SAMPLE_PROJECT_REQUEST } from '../data/sampleBakeryProject'
 import { useI18n } from '../i18n/useI18n'
+import { stopAllAudioPlayback } from '../features/voicetrace/audioPlaybackCoordinator'
 import { AnalysisApiError, getAnalysisService } from '../services/analysisService'
+import { alignAnalysisToAudio } from '../services/voiceTraceService'
 import type {
   AnalysisResult,
   CustomRequestNotice,
   QuestionResolutionStatus,
   SavedDraft,
 } from '../types/briefready'
+import type {
+  RequirementAudioEvidence,
+  TranscriptionResponse,
+  VoiceSourceMetadata,
+  VoiceTraceSession,
+} from '../types/voicetrace'
 import {
   WorkspaceContext,
   type AnswerDraft,
@@ -95,7 +103,143 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
   const [isRecalculating, setIsRecalculating] = useState(false)
   const [recalculateError, setRecalculateError] = useState<string | null>(null)
   const [recalculateSuccessMessage, setRecalculateSuccessMessage] = useState<string | null>(null)
+  const [voiceSession, setVoiceSession] = useState<VoiceTraceSession | null>(null)
+  const voiceUrlRef = useRef<string | null>(null)
+  const voiceExtRef = useRef<string>('.webm')
   const abortControllerRef = useRef<AbortController | null>(null)
+
+  const revokeVoiceUrl = useCallback(() => {
+    if (voiceUrlRef.current) {
+      URL.revokeObjectURL(voiceUrlRef.current)
+      voiceUrlRef.current = null
+    }
+  }, [])
+
+  useEffect(() => {
+    return () => {
+      stopAllAudioPlayback()
+      revokeVoiceUrl()
+    }
+  }, [revokeVoiceUrl])
+
+  const setVoiceAudio = useCallback(
+    (blob: Blob, ext: string, mime: string) => {
+      stopAllAudioPlayback()
+      revokeVoiceUrl()
+      const url = URL.createObjectURL(blob)
+      voiceUrlRef.current = url
+      voiceExtRef.current = ext
+      setVoiceSession({
+        projectSessionId: `vs-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`,
+        audioBlob: blob,
+        audioUrl: url,
+        audioMimeType: mime,
+        audioSizeBytes: blob.size,
+        audioDeleted: false,
+        transcription: null,
+        reviewedTranscript: '',
+        transcriptRevisionId: 'rev-1',
+        reviewerApproved: false,
+        reviewerApprovedAt: null,
+        alignmentsByReqId: {},
+      })
+    },
+    [revokeVoiceUrl],
+  )
+
+  const setVoiceTranscription = useCallback((transcription: TranscriptionResponse) => {
+    setVoiceSession((prev) =>
+      prev
+        ? {
+            ...prev,
+            transcription,
+            reviewedTranscript: transcription.transcript,
+            transcriptRevisionId: 'rev-1',
+            reviewerApproved: false,
+            reviewerApprovedAt: null,
+            alignmentsByReqId: {},
+          }
+        : null,
+    )
+  }, [])
+
+  const setReviewedTranscript = useCallback((text: string) => {
+    setVoiceSession((prev) => {
+      if (!prev) return null
+      const rev = text === prev.transcription?.transcript ? 'rev-1' : 'rev-2'
+      return {
+        ...prev,
+        reviewedTranscript: text,
+        transcriptRevisionId: rev,
+        reviewerApproved: false,
+        reviewerApprovedAt: null,
+      }
+    })
+  }, [])
+
+  const restoreOriginalTranscript = useCallback(() => {
+    setVoiceSession((prev) =>
+      prev && prev.transcription
+        ? {
+            ...prev,
+            reviewedTranscript: prev.transcription.transcript,
+            transcriptRevisionId: 'rev-1',
+            reviewerApproved: false,
+            reviewerApprovedAt: null,
+          }
+        : prev,
+    )
+  }, [])
+
+  const setVoiceReviewerApproved = useCallback((approved: boolean) => {
+    setVoiceSession((prev) =>
+      prev
+        ? {
+            ...prev,
+            reviewerApproved: approved,
+            reviewerApprovedAt: approved ? new Date().toISOString() : null,
+          }
+        : null,
+    )
+  }, [])
+
+  const deleteVoiceAudio = useCallback(() => {
+    stopAllAudioPlayback()
+    revokeVoiceUrl()
+    setVoiceSession((prev) =>
+      prev
+        ? {
+            ...prev,
+            audioBlob: null,
+            audioUrl: null,
+            audioDeleted: true,
+          }
+        : null,
+    )
+    setAnalysis((prev) =>
+      prev && prev.voiceSource
+        ? {
+            ...prev,
+            voiceSource: { ...prev.voiceSource, audioDeleted: true },
+            requirements: prev.requirements.map((r) => ({
+              ...r,
+              audioEvidence: (r.audioEvidence ?? []).map((ae) => ({
+                ...ae,
+                alignmentStatus: 'audio_deleted',
+                ranges: [],
+                reason: 'Original audio recording was deleted; textual evidence remains preserved.',
+              })),
+            })),
+          }
+        : prev,
+    )
+  }, [revokeVoiceUrl])
+
+  const clearVoiceSession = useCallback(() => {
+    stopAllAudioPlayback()
+    revokeVoiceUrl()
+    setVoiceSession(null)
+  }, [revokeVoiceUrl])
 
   // Debounced external sync to localStorage only when user opted in
   useEffect(() => {
@@ -146,6 +290,9 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
   }, [])
 
   const clearRequest = useCallback(() => {
+    stopAllAudioPlayback()
+    revokeVoiceUrl()
+    setVoiceSession(null)
     setProjectNameState('')
     setRawTextState('')
     setIsSampleTextLoaded(false)
@@ -155,7 +302,7 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
     setRecalculateError(null)
     setRecalculateSuccessMessage(null)
     setActiveRequirementId(null)
-  }, [])
+  }, [revokeVoiceUrl])
 
   const openSampleWorkspace = useCallback(async () => {
     setIsAnalyzing(true)
@@ -215,6 +362,7 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
         },
         controller.signal,
       )
+      clearVoiceSession()
       setAnalysis(result)
       setIsSampleTextLoaded(result.mode === 'sample')
       setActiveRequirementId(result.requirements[0]?.id ?? null)
@@ -240,7 +388,101 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
       }
       setIsAnalyzing(false)
     }
-  }, [projectName, rawText, inputLangHint, service])
+  }, [projectName, rawText, inputLangHint, service, clearVoiceSession])
+
+  const runVoiceAnalysis = useCallback(async (): Promise<'analysis' | 'error'> => {
+    if (!voiceSession || !voiceSession.transcription || !voiceSession.reviewerApproved) {
+      setAnalyzeError('Review and approve the English transcript before running requirement analysis.')
+      return 'error'
+    }
+    const approvedText = voiceSession.reviewedTranscript.trim()
+    if (approvedText.length < 20) {
+      setAnalyzeError('Approved transcript must contain at least 20 characters.')
+      return 'error'
+    }
+
+    abortControllerRef.current?.abort()
+    const controller = new AbortController()
+    abortControllerRef.current = controller
+
+    setIsAnalyzing(true)
+    setAnalyzeError(null)
+    setRecalculateError(null)
+    setRecalculateSuccessMessage(null)
+    setCustomNotice(null)
+
+    const voiceSource: VoiceSourceMetadata = {
+      transcriptionId: voiceSession.transcription.transcriptionId,
+      provider: voiceSession.transcription.provider,
+      model: voiceSession.transcription.model,
+      language: 'en',
+      audioDurationSeconds: voiceSession.transcription.audioDurationSeconds,
+      timestampGranularity: voiceSession.transcription.timestampGranularity,
+      transcriptRevisionId: voiceSession.transcriptRevisionId,
+      wasEditedByReviewer:
+        voiceSession.reviewedTranscript !== voiceSession.transcription.transcript,
+      reviewerApprovedAt: voiceSession.reviewerApprovedAt,
+      audioDeleted: voiceSession.audioDeleted,
+    }
+
+    try {
+      const result = await service.analyzeRequest(
+        {
+          projectName: projectName || 'VoiceTrace English Client Request',
+          rawText: voiceSession.reviewedTranscript,
+          inputLanguage: 'en',
+          voiceSource,
+        },
+        controller.signal,
+      )
+
+      const aligned = await alignAnalysisToAudio({
+        transcription: voiceSession.transcription,
+        reviewedTranscript: voiceSession.reviewedTranscript,
+        transcriptRevisionId: voiceSession.transcriptRevisionId,
+        audioDeleted: voiceSession.audioDeleted,
+        analysis: result,
+      })
+
+      const byReq: Record<string, RequirementAudioEvidence[]> = {}
+      if (aligned) {
+        for (const item of aligned.alignments) {
+          if (!byReq[item.requirementId]) byReq[item.requirementId] = []
+          byReq[item.requirementId]!.push(item)
+        }
+      }
+
+      const enriched: AnalysisResult = {
+        ...result,
+        voiceSource,
+        requirements: result.requirements.map((r) => ({
+          ...r,
+          audioEvidence: r.status === 'missing' ? [] : (byReq[r.id] ?? []),
+        })),
+      }
+
+      setVoiceSession((prev) => (prev ? { ...prev, alignmentsByReqId: byReq } : prev))
+      setRawTextState(voiceSession.reviewedTranscript)
+      setAnalysis(enriched)
+      setIsSampleTextLoaded(false)
+      setActiveRequirementId(enriched.requirements[0]?.id ?? null)
+      setAnswers({})
+      setBriefEdits({})
+      setChecklistState({})
+      setSimulateDegradedBanner(false)
+      return 'analysis'
+    } catch (err) {
+      if (err instanceof AnalysisApiError) {
+        setAnalyzeError(err.message)
+      } else {
+        setAnalyzeError('Voice transcript analysis failed. Your transcript and recording remain preserved.')
+      }
+      return 'error'
+    } finally {
+      if (abortControllerRef.current === controller) abortControllerRef.current = null
+      setIsAnalyzing(false)
+    }
+  }, [voiceSession, projectName, service])
 
   const updateQuestionAnswer = useCallback((questionId: string, text: string) => {
     const updatedAt = new Date().toISOString()
@@ -421,6 +663,15 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
     clearSavedDraft,
     simulateDegradedBanner,
     setSimulateDegradedBanner,
+    voiceSession,
+    setVoiceAudio,
+    setVoiceTranscription,
+    setReviewedTranscript,
+    restoreOriginalTranscript,
+    setVoiceReviewerApproved,
+    deleteVoiceAudio,
+    clearVoiceSession,
+    runVoiceAnalysis,
   }
 
   return <WorkspaceContext.Provider value={value}>{children}</WorkspaceContext.Provider>

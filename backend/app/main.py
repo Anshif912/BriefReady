@@ -9,6 +9,7 @@ from fastapi.responses import JSONResponse
 
 from app.api.routes import router as api_v1_router
 from app.config import Settings, get_settings
+from app.providers.ai_gateway import TaskGateway
 from app.providers.registry import ProviderRegistry
 from app.services.analysis_service import AnalysisService
 from app.utils.security import InMemoryRateLimiter, redact_secrets
@@ -29,6 +30,7 @@ def create_app(settings_override: Settings | None = None) -> FastAPI:
     registry = ProviderRegistry(settings)
     app.state.settings = settings
     app.state.registry = registry
+    app.state.gateway = TaskGateway(settings, registry)
     app.state.analysis_service = AnalysisService(settings, registry)
     app.state.rate_limiter = InMemoryRateLimiter(
         max_requests=settings.rate_limit_requests_per_minute,

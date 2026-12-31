@@ -91,6 +91,7 @@ export const httpAnalysisService: AnalysisService = {
           ...(input.inputLanguage && input.inputLanguage !== 'auto'
             ? { inputLanguage: input.inputLanguage }
             : {}),
+          ...(input.voiceSource ? { voiceSource: input.voiceSource } : {}),
         }),
         signal: timeoutController.signal,
       })

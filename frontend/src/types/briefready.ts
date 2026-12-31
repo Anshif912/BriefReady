@@ -1,3 +1,5 @@
+import type { RequirementAudioEvidence, VoiceSourceMetadata } from './voicetrace'
+
 export type SchemaVersion = '1.0.0-provisional' | '1.1.0-stage3' | '1.2.0-stage4'
 
 export type RequirementStatus = 'confirmed' | 'unclear' | 'missing'
@@ -23,7 +25,7 @@ export type PriorityTier = 'critical' | 'high' | 'medium' | 'low'
 
 export type QuestionResolutionStatus = 'unanswered' | 'answered' | 'accepted_sample'
 
-export type RequirementOrigin = 'source' | 'domain_rule' | 'ai_gap' | 'user_edit'
+export type RequirementOrigin = 'source' | 'domain_rule' | 'ai_gap' | 'user_edit' | 'voice_transcript'
 
 export interface ProjectRequest {
   id: string
@@ -109,6 +111,7 @@ export interface Requirement {
   description: string
   /** Must remain empty when status === 'missing' */
   evidence: Evidence[]
+  audioEvidence?: RequirementAudioEvidence[]
   clarificationAnswer?: AnswerEvidence | null
   explanation: string
   ambiguityFlags: string[]
@@ -290,12 +293,14 @@ export interface AnalysisResult {
   readiness: ReadinessResult
   brief: ProjectBrief
   metadata?: AnalysisMetadata | null
+  voiceSource?: VoiceSourceMetadata | null
 }
 
 export interface AnalyzeRequestInput {
   projectName: string
   rawText: string
   inputLanguage?: string
+  voiceSource?: VoiceSourceMetadata | null
 }
 
 export interface TranslatableReq {

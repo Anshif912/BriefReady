@@ -162,6 +162,9 @@ npx playwright test --workers=2
 - [docs/RESOLVE_INTELLIGENCE.md](docs/RESOLVE_INTELLIGENCE.md) — PRS, RRPA, DAG semantics, and worked math examples.
 - [docs/FINAL_JUDGING_TRACEABILITY.md](docs/FINAL_JUDGING_TRACEABILITY.md) — Mapping to Round 1 commitments & judging criteria.
 - [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) — Live URLs, environment config, `httpx` build fix, and troubleshooting.
+- [docs/VOICETRACE_ARCHITECTURE.md](docs/VOICETRACE_ARCHITECTURE.md) · [docs/AUDIO_EVIDENCE_ALIGNMENT.md](docs/AUDIO_EVIDENCE_ALIGNMENT.md) · [docs/VOICETRACE_PRIVACY_AND_SECURITY.md](docs/VOICETRACE_PRIVACY_AND_SECURITY.md) — v2.0 VoiceTrace (`develop/v2`, English speech recognition only; gated via `VOICETRACE_ENABLED`).
+- [docs/AI_GATEWAY_ARCHITECTURE.md](docs/AI_GATEWAY_ARCHITECTURE.md) · [docs/AI_MODEL_CAPABILITY_MATRIX.md](docs/AI_MODEL_CAPABILITY_MATRIX.md) — Task-based AI Gateway and verified model matrix.
+- [docs/qa/STAGE6D1_VOICETRACE_REPORT.md](docs/qa/STAGE6D1_VOICETRACE_REPORT.md) · [docs/qa/STAGE6D1_HUMAN_VOICE_EVALUATION.md](docs/qa/STAGE6D1_HUMAN_VOICE_EVALUATION.md) — VoiceTrace live smoke & pending human voice evaluation protocol.
 - [docs/qa/PRODUCTION_SMOKE_REPORT.md](docs/qa/PRODUCTION_SMOKE_REPORT.md) · [docs/qa/PRODUCTION_EVIDENCE_INDEX.md](docs/qa/PRODUCTION_EVIDENCE_INDEX.md) · [docs/qa/FINAL_PRODUCTION_JUDGE_EVALUATION.md](docs/qa/FINAL_PRODUCTION_JUDGE_EVALUATION.md) — Stage 6B live production verification.
 - [docs/qa/FINAL_QA_REPORT.md](docs/qa/FINAL_QA_REPORT.md) · [docs/qa/DEFECT_REGISTER.md](docs/qa/DEFECT_REGISTER.md) · [docs/qa/JUDGE_EVALUATION.md](docs/qa/JUDGE_EVALUATION.md) — Stage 5B adversarial QA evidence.
 

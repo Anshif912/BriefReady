@@ -26,6 +26,7 @@ from app.schemas.contract import (
     ProjectRequest,
     Requirement,
 )
+from app.schemas.voicetrace import VoiceSourceMetadata
 from app.utils.evidence import locate_and_verify_quote, py_index_to_utf16_offset
 from app.utils.security import (
     detect_injection_signals,
@@ -49,7 +50,12 @@ class AnalysisService:
         self._registry = registry
         self._resolve_engine = ResolveEngine()
 
-    async def analyze(self, project_name: str, raw_text: str) -> AnalysisResult:
+    async def analyze(
+        self,
+        project_name: str,
+        raw_text: str,
+        voice_source: Optional[VoiceSourceMetadata] = None,
+    ) -> AnalysisResult:
         # 1. Input validation without mutating original verbatim client text
         try:
             sanitize_client_text_for_checks(raw_text)
@@ -341,6 +347,7 @@ class AnalysisService:
             readiness=resolve_out.readiness,
             brief=brief,
             metadata=metadata,
+            voiceSource=voice_source,
         )
 
 

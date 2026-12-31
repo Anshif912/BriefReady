@@ -11,6 +11,7 @@ import { OUTPUT_LANGUAGE_OPTIONS, type OutputLanguage } from '../i18n/types'
 import { getAnalysisService } from '../services/analysisService'
 import type { BriefListItem, TranslateResponsePayload } from '../types/briefready'
 import { formatProjectBriefForCopy } from '../utils/briefFormatters'
+import { formatSecondsDecimal } from '../types/voicetrace'
 
 const NON_LATIN_SCRIPT_RE = /[\u0900-\u097F\u0B80-\u0BFF]/
 
@@ -618,6 +619,51 @@ export function BriefPage() {
             </ol>
           )}
         </section>
+
+        {/* VoiceTrace source provenance (never embeds raw audio inside PDF) */}
+        {analysis.voiceSource ? (
+          <section className="print-avoid-break border-t border-border py-6">
+            <h2 className="editorial-title text-[21px] font-medium text-ink">
+              {t.voice.pdfProvenanceHeading}
+            </h2>
+            <div className="mt-2.5 space-y-1.5 rounded-[8px] border border-border bg-cream/40 p-4 text-[13px] text-ink-secondary">
+              <p>
+                <strong className="text-ink">Input source:</strong> Reviewed English voice transcript
+                ({analysis.voiceSource.provider} · {analysis.voiceSource.model}
+                {analysis.voiceSource.audioDurationSeconds
+                  ? ` · ${formatSecondsDecimal(analysis.voiceSource.audioDurationSeconds)}`
+                  : ''}
+                )
+              </p>
+              <p>
+                <strong className="text-ink">Transcript status:</strong>{' '}
+                {analysis.voiceSource.wasEditedByReviewer
+                  ? 'Reviewer-edited revision (substantively edited quotes are flagged rather than auto-aligned)'
+                  : 'Exact unedited machine transcript (locally approved — not authenticated client sign-off)'}
+              </p>
+              <p className="text-[12px] text-ink-muted">{t.voice.pdfNoAudioEmbedded}</p>
+              {analysis.requirements.some((r) => (r.audioEvidence ?? []).length > 0) ? (
+                <ul className="mt-2 space-y-1 border-t border-border pt-2 text-[12px]">
+                  {analysis.requirements
+                    .flatMap((r) => (r.audioEvidence ?? []).map((ae) => ({ r, ae })))
+                    .map(({ r, ae }) => (
+                      <li key={`${ae.requirementId}-${ae.evidenceId}`} className="tabular-nums">
+                        <strong className="text-ink">{r.id}</strong>:{' '}
+                        {ae.ranges.length > 0
+                          ? ae.ranges
+                              .map(
+                                (rng) =>
+                                  `${formatSecondsDecimal(rng.startSeconds)}–${formatSecondsDecimal(rng.endSeconds)}`,
+                              )
+                              .join(', ')
+                          : ae.alignmentStatus.replaceAll('_', ' ')}
+                      </li>
+                    ))}
+                </ul>
+              ) : null}
+            </div>
+          </section>
+        ) : null}
 
         {/* Verbatim original client request appendix (default ON for Hindi/Tamil/mixed requests) */}
         {includeOriginalAppendix ? (

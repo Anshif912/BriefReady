@@ -4,6 +4,7 @@ import type {
   CustomRequestNotice,
   QuestionResolutionStatus,
 } from '../types/briefready'
+import type { TranscriptionResponse, VoiceTraceSession } from '../types/voicetrace'
 
 export interface AnswerDraft {
   text: string
@@ -54,6 +55,15 @@ export interface WorkspaceContextValue {
   clearSavedDraft: () => void
   simulateDegradedBanner: boolean
   setSimulateDegradedBanner: (enabled: boolean) => void
+  voiceSession: VoiceTraceSession | null
+  setVoiceAudio: (blob: Blob, ext: string, mime: string) => void
+  setVoiceTranscription: (transcription: TranscriptionResponse) => void
+  setReviewedTranscript: (text: string) => void
+  restoreOriginalTranscript: () => void
+  setVoiceReviewerApproved: (approved: boolean) => void
+  deleteVoiceAudio: () => void
+  clearVoiceSession: () => void
+  runVoiceAnalysis: () => Promise<'analysis' | 'error'>
 }
 
 export const WorkspaceContext = createContext<WorkspaceContextValue | null>(null)

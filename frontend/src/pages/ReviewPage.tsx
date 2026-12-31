@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { ArrowRight, Filter } from 'lucide-react'
+import { ArrowRight, Filter, Mic, Trash2 } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { ModeBanner } from '../components/ModeBanner'
 import { WorkspaceEmptyState } from '../components/WorkspaceEmptyState'
@@ -19,11 +19,18 @@ type CategoryFilter = 'all' | RequirementCategory
 
 export function ReviewPage() {
   useDocumentTitle('Requirement review')
-  const { analysis, activeRequirementId, setActiveRequirementId } = useWorkspace()
+  const {
+    analysis,
+    activeRequirementId,
+    setActiveRequirementId,
+    voiceSession,
+    deleteVoiceAudio,
+  } = useWorkspace()
   const { t } = useI18n()
   const [statusFilter, setStatusFilter] = useState<StatusFilter>('all')
   const [categoryFilter, setCategoryFilter] = useState<CategoryFilter>('all')
   const [mobilePane, setMobilePane] = useState<'requirements' | 'source'>('requirements')
+  const [showOriginalMachineTranscript, setShowOriginalMachineTranscript] = useState(false)
 
   const categories = useMemo(() => {
     if (!analysis) return []
@@ -85,6 +92,49 @@ export function ReviewPage() {
           degradedMessage={analysis.degradedReason}
           compact
         />
+        {analysis.voiceSource ? (
+          <div
+            role="note"
+            className="rounded-[8px] border border-border-strong bg-sage-soft/55 px-4 py-3 text-[12.5px] text-ink"
+          >
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex flex-wrap items-center gap-2">
+                <Mic className="h-4 w-4 shrink-0 text-olive" strokeWidth={1.75} aria-hidden="true" />
+                <span className="font-semibold">Voice-derived reviewed transcript (English)</span>
+                <span className="text-ink-muted">
+                  · {analysis.voiceSource.provider} ({analysis.voiceSource.model})
+                  {analysis.voiceSource.wasEditedByReviewer ? ' · Reviewer edited' : ' · Exact machine transcript'}
+                </span>
+              </div>
+              <div className="flex flex-wrap items-center gap-2">
+                {voiceSession?.transcription ? (
+                  <button
+                    type="button"
+                    onClick={() => setShowOriginalMachineTranscript((prev) => !prev)}
+                    className="h-7 rounded-[6px] border border-border-strong bg-surface px-2.5 text-[11.5px] font-medium text-ink hover:bg-cream"
+                  >
+                    {showOriginalMachineTranscript ? 'Hide original transcript' : 'View original transcript'}
+                  </button>
+                ) : null}
+                {voiceSession && !voiceSession.audioDeleted && voiceSession.audioUrl ? (
+                  <button
+                    type="button"
+                    onClick={deleteVoiceAudio}
+                    className="inline-flex h-7 items-center gap-1 rounded-[6px] border border-missing-border bg-surface px-2.5 text-[11.5px] font-medium text-missing-ink hover:bg-missing-bg"
+                  >
+                    <Trash2 className="h-3 w-3" strokeWidth={1.75} aria-hidden="true" />
+                    {t.voice.deleteAudio}
+                  </button>
+                ) : null}
+              </div>
+            </div>
+            {showOriginalMachineTranscript && voiceSession?.transcription ? (
+              <p className="mt-2.5 whitespace-pre-wrap rounded-[6px] border border-border bg-surface p-3 text-[12.5px] leading-relaxed text-ink-secondary">
+                {voiceSession.transcription.transcript}
+              </p>
+            ) : null}
+          </div>
+        ) : null}
         {analysis.warnings.length > 0 && analysis.mode !== 'sample' ? (
           <div
             role="note"
@@ -236,6 +286,8 @@ export function ReviewPage() {
                   onSelect={(id) => {
                     handleSelectRequirement(id)
                   }}
+                  audioUrl={voiceSession?.audioUrl ?? null}
+                  audioDeleted={Boolean(voiceSession?.audioDeleted || analysis.voiceSource?.audioDeleted)}
                 />
               ))}
             </div>
