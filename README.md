@@ -4,6 +4,12 @@
 
 Built by **Supreme Quads** (`Anshif H`, `Dhanuja V`, `Jeevanraj S S`, `Gayathri P`) for the **BuildWithBold Hackathon Final Round** (submission deadline: **January 2, 2027, 10:00 AM IST**).
 
+### Live Production Links (No Login Required)
+- **Web App (Vercel):** https://brief-ready-sepia-six.vercel.app/
+- **Backend API (Render):** https://briefready-backend-o47a.onrender.com
+- **Health Check:** https://briefready-backend-o47a.onrender.com/api/v1/health
+- **GitHub Repository:** https://github.com/Anshif912/BriefReady *(branch `main`, commit `300e250`)*
+
 BriefReady helps freelancers, small software development teams, and project managers review incomplete or ambiguous client requests **before** committing to scope, deadlines, or deliverables. The original client request always remains visible and unchanged; every confirmed or unclear requirement links directly back to verbatim supporting phrases with UTF-16 verified character offsets.
 
 ---
@@ -155,6 +161,8 @@ npx playwright test --workers=2
 - [docs/BACKEND_ARCHITECTURE.md](docs/BACKEND_ARCHITECTURE.md) — Provider abstraction and security model.
 - [docs/RESOLVE_INTELLIGENCE.md](docs/RESOLVE_INTELLIGENCE.md) — PRS, RRPA, DAG semantics, and worked math examples.
 - [docs/FINAL_JUDGING_TRACEABILITY.md](docs/FINAL_JUDGING_TRACEABILITY.md) — Mapping to Round 1 commitments & judging criteria.
+- [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) — Live URLs, environment config, `httpx` build fix, and troubleshooting.
+- [docs/qa/PRODUCTION_SMOKE_REPORT.md](docs/qa/PRODUCTION_SMOKE_REPORT.md) · [docs/qa/PRODUCTION_EVIDENCE_INDEX.md](docs/qa/PRODUCTION_EVIDENCE_INDEX.md) · [docs/qa/FINAL_PRODUCTION_JUDGE_EVALUATION.md](docs/qa/FINAL_PRODUCTION_JUDGE_EVALUATION.md) — Stage 6B live production verification.
 - [docs/qa/FINAL_QA_REPORT.md](docs/qa/FINAL_QA_REPORT.md) · [docs/qa/DEFECT_REGISTER.md](docs/qa/DEFECT_REGISTER.md) · [docs/qa/JUDGE_EVALUATION.md](docs/qa/JUDGE_EVALUATION.md) — Stage 5B adversarial QA evidence.
 
 ---

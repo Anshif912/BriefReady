@@ -203,7 +203,7 @@ def _rebuild_brief_from_resolved(
     def format_detail(r: Requirement, force_unconfirmed: bool = False) -> str:
         if r.status == "confirmed" and not force_unconfirmed:
             if r.clarificationAnswer is not None:
-                return f"{r.description} Confirmed answer: {r.clarificationAnswer.text}"
+                return f"Confirmed via client clarification: {r.clarificationAnswer.text}"
             return r.description
         return f"To be confirmed ({r.description})"
 
@@ -214,6 +214,7 @@ def _rebuild_brief_from_resolved(
                 label=r.title,
                 detail=format_detail(r, force_unconfirmed=force_unconfirmed),
                 isConfirmed=not force_unconfirmed and r.status == "confirmed",
+                isClarified=(not force_unconfirmed and r.status == "confirmed" and r.clarificationAnswer is not None),
                 isUserEdited=False,
                 sourceRequirementIds=[r.id],
             )

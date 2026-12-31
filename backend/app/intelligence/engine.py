@@ -133,15 +133,30 @@ class ResolveEngine:
                     )
                 )
         else:
-            # During recalculation, still re-match critical gates against existing requirements
+            # During recalculation, pin existing domain_rule items by their exact rule ID
+            # in missingRuleSource first (prevents e.g. GEN-BUDGET drifting to GEN-HOSTING).
             all_rules = list(domain_cfg.gap_rules) + list(COMMON_GENERAL_RULES)
+            rules_by_id = {rule.rule_id: rule for rule in all_rules}
+            import re as _re
+
             for r in working_reqs:
-                r_topic = infer_topic_key(f"{r.title} {r.description}")
+                pinned_rule: Optional[ConditionalGapRule] = None
+                if r.missingRuleSource:
+                    m_id = _re.search(r"\(([A-Z]+-[A-Z0-9-]+)\)", r.missingRuleSource)
+                    if m_id and m_id.group(1) in rules_by_id:
+                        pinned_rule = rules_by_id[m_id.group(1)]
+                if pinned_rule is not None:
+                    matched_rules_by_id[r.id] = pinned_rule
+                    if pinned_rule.is_critical_gate:
+                        critical_gate_ids.add(r.id)
+                    continue
+                r_topic = infer_topic_key(f"{r.title} {r.description}", category=r.category)
                 for rule in all_rules:
                     if r_topic == rule.topic_key:
                         matched_rules_by_id.setdefault(r.id, rule)
                         if rule.is_critical_gate:
                             critical_gate_ids.add(r.id)
+                        break
 
         # 2. Deduplicate overlapping requirements & separate optional suggestions
         deduped_reqs, dedup_notes = deduplicate_requirements(working_reqs)

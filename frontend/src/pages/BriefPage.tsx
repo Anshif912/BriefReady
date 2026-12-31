@@ -10,10 +10,12 @@ import { formatProjectBriefForCopy } from '../utils/briefFormatters'
 
 function ProvenanceTag({
   isConfirmed,
+  isClarified,
   isUserEdited,
   derivedNote,
 }: {
   isConfirmed: boolean
+  isClarified?: boolean
   isUserEdited: boolean
   derivedNote?: string | null
 }) {
@@ -30,6 +32,15 @@ function ProvenanceTag({
     return (
       <span className="inline-flex items-center rounded-[5px] border border-unclear-border bg-unclear-bg px-2 py-0.5 text-[11px] font-medium text-unclear-ink whitespace-nowrap">
         Calculated / inferred
+      </span>
+    )
+  }
+
+  if (isClarified) {
+    return (
+      <span className="inline-flex items-center gap-1 rounded-[5px] border border-confirmed-border bg-sage-soft px-2 py-0.5 text-[11px] font-medium text-confirmed-ink whitespace-nowrap">
+        <CheckCircle2 className="h-3 w-3" strokeWidth={1.75} aria-hidden="true" />
+        Client clarified
       </span>
     )
   }
@@ -79,6 +90,7 @@ function BriefSectionList({
                   ) : null}
                   <ProvenanceTag
                     isConfirmed={item.isConfirmed}
+                    isClarified={item.isClarified}
                     isUserEdited={item.isUserEdited}
                   />
                 </div>
@@ -147,7 +159,7 @@ export function BriefPage() {
   ).length
 
   return (
-    <div className="mx-auto max-w-[1040px] px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
+    <div className="mx-auto max-w-[1040px] px-4 py-6 print:p-0 sm:px-6 lg:px-8 lg:py-8">
       <div className="no-print mb-5 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <h1 className="editorial-title text-[clamp(1.75rem,2.6vw,2.15rem)] font-medium leading-[1.15] tracking-[-0.015em] text-ink">
@@ -383,9 +395,9 @@ export function BriefPage() {
         ) : null}
 
         {/* Deliverables Checklist */}
-        <section className="print-avoid-break border-t border-border py-6">
+        <section className="border-t border-border py-6 print:py-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 className="editorial-title text-[21px] font-medium text-ink">
+            <h2 className="editorial-title break-after-avoid text-[21px] font-medium text-ink">
               Deliverables checklist
             </h2>
             <span className="tabular-nums text-[12.5px] text-ink-muted">
@@ -420,8 +432,8 @@ export function BriefPage() {
         </section>
 
         {/* Remaining clarification questions */}
-        <section className="print-avoid-break border-t border-border pt-6">
-          <h2 className="editorial-title text-[21px] font-medium text-ink">
+        <section className="border-t border-border pt-6 print:pt-4">
+          <h2 className="editorial-title break-after-avoid text-[21px] font-medium text-ink">
             Remaining client clarification questions
           </h2>
           {remainingQuestions.length === 0 ? (
@@ -433,7 +445,7 @@ export function BriefPage() {
               {remainingQuestions.map((q) => (
                 <li
                   key={q.id}
-                  className="rounded-[8px] border border-border bg-cream/40 px-4 py-3 text-[13.5px]"
+                  className="print-avoid-break rounded-[8px] border border-border bg-cream/40 px-4 py-3 text-[13.5px]"
                 >
                   <span className="tabular-nums font-semibold text-olive">{q.id}</span>
                   <span className="mx-2 text-ink-muted">·</span>

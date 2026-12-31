@@ -44,7 +44,7 @@ def generate_prioritised_questions(
             why = "Your previous note was still too vague to confirm scope without rework risk."
             answer_type = "text"
             options: List[str] = []
-        elif req.origin == "source" and existing and existing.question.strip():
+        elif existing and existing.question.strip():
             q_text = existing.question.strip()
             why = existing.whyItMatters or "Clarifying this item reduces scope ambiguity."
             answer_type = existing.answerType
@@ -54,11 +54,6 @@ def generate_prioritised_questions(
             why = rule.why_it_matters or "Clarifying this rule avoids architectural rework."
             answer_type = rule.answer_type
             options = list(rule.suggested_options)
-        elif existing and existing.question.strip():
-            q_text = existing.question.strip()
-            why = existing.whyItMatters or "Clarifying this item reduces scope ambiguity."
-            answer_type = existing.answerType
-            options = list(existing.suggestedOptions)
         else:
             topic = infer_topic_key(f"{req.title} {req.description}")
             q_text = _build_fallback_question(req, topic)

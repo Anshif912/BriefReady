@@ -9,7 +9,8 @@
 **Round:** Final Round (Round 2 — no Round 3)  
 **Submission Deadline:** January 2, 2027, 10:00 AM IST  
 **Proposal Verified Against:** [docs/BuildWithBold.pdf](BuildWithBold.pdf) (all 12 slides read visually)  
-**Last Updated:** Stage 6 release hardening (December 31, 2026)
+**Last Updated:** Stage 6B live production verification (December 31, 2026)  
+**Live URLs:** [Web App](https://brief-ready-sepia-six.vercel.app/) · [Backend API](https://briefready-backend-o47a.onrender.com) · [Health](https://briefready-backend-o47a.onrender.com/api/v1/health) · [GitHub](https://github.com/Anshif912/BriefReady)
 
 ## 1. Formula Alignment Audit (Round 1 PDF vs. Stage 4 Prompt Fallbacks)
 
@@ -45,15 +46,15 @@
 
 | Criterion | Status | Evidence | Remaining Work |
 |---|---|---|---|
-| **Product functionality** | Strong (all 6 stages + Resolve live) | End-to-end extraction, verification, Resolve intelligence, adaptive recalculation, brief editing/export. | Public deployment & final demo script. |
+| **Product functionality** | Verified live in production | End-to-end 6-stage flow live on Vercel → Render (`SC-A/B/C`: `30/30` exact UTF-16 quotes, `3/3` exact PRS, exclusions separated, `Client clarified` provenance + recalc invariance patched). | Finalize demo script & multi-device team check. |
 | **Technical implementation** | Strong | Modular FastAPI + Pydantic v2 + NetworkX 3.6.1 + `google-genai 1.56.0` + `groq 1.7.0` + React 19 strict TS. | Code-split `@xyflow/react` chunk (optional). |
 | **Originality** | Strong | Clear separation between external LLM extraction and custom deterministic BriefReady Resolve engine (`docs/RESOLVE_INTELLIGENCE.md`). | Include worked math diagram in final submission PDF. |
 | **User experience** | Strong | Editorial olive/cream UI, zero slop, WCAG AA contrast, keyboard list alternative, honest mode/fallback/blocker states. | Final polish check on deployed URLs. |
 | **Improvement across rounds** | Documented & traceable | Slide 6 equations + all 3 Slide 10 improvements verified directly against `docs/BuildWithBold.pdf`. | Reflect final metrics in updated submission PDF. |
-| **Completion and reliability** | Verified locally (Git/deploy next) | **`67 passed, 2 skipped`** backend tests + **`24/24`** Playwright E2E (Chrome & Edge, `axe-core` clean) + `TC-06` Groq Tamil **`9/9` UTF-16 (`3,718 ms`)** + `TC-08` fresh live **`acyclic=True`** (Auth/RBAC retained, `ai_gap` provenance) + `TC-02` `general_software` + `0` secret leaks in `dist/`. Full evidence in [docs/qa/FINAL_QA_REPORT.md](qa/FINAL_QA_REPORT.md). | Push public GitHub repo, deploy Render + Vercel, run live HTTPS smoke tests & cold-start check, and upload updated Round 2 PDF before Jan 2, 2027 10 AM IST. |
+| **Completion and reliability** | Verified live (manual team check pending) | Public HTTPS Vercel + Render + GitHub live; **`68 passed, 2 skipped`** backend tests + clean Python `3.11.7` `pip check` (`httpx==0.28.1`) + `2/2` live smoke + `24/24` Playwright E2E + live **`0` `axe-core` WCAG 2A/2AA violations across 6 routes** + **`0 px` overflow across 5 viewports** + exact-origin CORS + `0` secret/localhost leaks. Full evidence in [PRODUCTION_SMOKE_REPORT.md](qa/PRODUCTION_SMOKE_REPORT.md). | Separate-device/network team check, measure genuine idle cold start if observed, and upload updated Round 2 PDF before Jan 2, 2027 10 AM IST. |
 | **Practical value and future potential** | Strong | 7 conditional project domains + Tamil/English mixed input + 10-case eval regression suite; clear Round-1 future roadmap (collaboration, broader rules, tracker integrations). | Finalize hackathon presentation PDF before Jan 2, 2027 10 AM IST. |
 
 ## 5. Explicit Non-Claims
 
-- Public deployment (Vercel frontend + Render backend) and updated Round 2 submission PDF are **not yet completed** (next stage).
+- Public deployment (Vercel frontend + Render backend + public GitHub repo) is **completed and smoke-tested**; **independent separate-device human verification**, **genuine idle cold-start measurement**, and **updated Round 2 submission PDF** (Stage 7) remain pending.
 - RRPA and Readiness thresholds are transparent engineering heuristics, not scientifically validated predictive models or patented algorithms.

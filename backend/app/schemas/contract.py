@@ -260,6 +260,7 @@ class BriefField(BaseModel):
     label: str
     value: str
     isConfirmed: bool
+    isClarified: bool = False
     isUserEdited: bool = False
     sourceRequirementIds: List[str] = Field(default_factory=list)
     defaultValue: str
@@ -273,6 +274,7 @@ class BriefListItem(BaseModel):
     label: str
     detail: str
     isConfirmed: bool
+    isClarified: bool = False
     isUserEdited: bool = False
     sourceRequirementIds: List[str] = Field(default_factory=list)
 

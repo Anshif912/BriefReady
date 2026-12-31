@@ -188,3 +188,35 @@ def test_exclusions_preserved_across_recalculation_and_outside_prs():
     assert all("R-03" not in item.sourceRequirementIds for item in recalced.brief.confirmedScope)
     assert all("R-03" not in item.sourceRequirementIds for item in recalced.brief.deliverables)
     assert all(c.requirementId != "R-03" for c in recalced.brief.deliverablesChecklist)
+
+
+def test_recalc_preserves_gen_budget_weight_denominator_and_question():
+    import pathlib
+
+    prod_a_path = pathlib.Path(__file__).resolve().parents[2] / "docs" / "qa" / "production" / "prod_scenario_a.json"
+    ar = AnalysisResult.model_validate_json(prod_a_path.read_text(encoding="utf-8"))
+    assert ar.readiness.totalWeight == 59
+    assert ar.readiness.score == 41
+
+    recalced = recalculate_analysis(
+        ar,
+        [
+            ClarificationAnswerUpdate(
+                requirementId="R-13",
+                answerText="Standard freight delivery within 7 business days across India; no pickup slots needed.",
+                humanConfirmed=True,
+            )
+        ],
+    )
+    r16 = next(r for r in recalced.requirements if r.id == "R-16")
+    q16 = next(q for q in recalced.questions if q.requirementId == "R-16")
+    assert r16.importanceWeight == 4, f"R-16 drifted from w=4 to w={r16.importanceWeight}!"
+    assert recalced.readiness.totalWeight == 59
+    assert recalced.readiness.weightedConfirmed == 29
+    assert recalced.readiness.score == 49  # round(100 * 29 / 59) = 49, NOT 50!
+    assert "budget" in q16.question.lower()
+
+    r13_scope = next(i for i in recalced.brief.confirmedScope if "R-13" in i.sourceRequirementIds)
+    assert r13_scope.isClarified is True
+    assert "are missing." not in r13_scope.detail
+

@@ -1,0 +1,1679 @@
+{
+  "schemaVersion": "1.2.0-stage4",
+  "analysisId": "analysis-038c937167f1",
+  "mode": "ai_assisted",
+  "provider": "gemini",
+  "degradedReason": null,
+  "generatedAt": "2026-12-31T12:06:39.073972Z",
+  "warnings": [
+    "Extracted project details for an e-commerce platform.",
+    "Correctly categorized explicit exclusions like the mobile app as confirmed negative scope.",
+    "Marked relative timeframe and subjective design/performance descriptors as unclear."
+  ],
+  "projectRequest": {
+    "id": "req-e836d938bd",
+    "projectName": "Handmade Furniture Online Store",
+    "projectDomain": "ecommerce",
+    "rawText": "We need an online store for our handmade furniture business with around 300 products, category filters, guest checkout and Razorpay payments. Cash on delivery should be available only in selected postal codes, but we haven't finalized the list. The website should look premium and load quickly. Our team will supply product photos and descriptions. We want it completed within six weeks. A mobile app is not required for phase one. Inventory integration depends on whether our existing software provides a suitable API.",
+    "characterCount": 519,
+    "submittedAt": "2026-12-31T12:06:39.073972Z",
+    "isSample": false
+  },
+  "requirements": [
+    {
+      "id": "R-13",
+      "title": "Shipping and Freight Rules",
+      "category": "operations",
+      "status": "missing",
+      "description": "Details regarding shipping fees, delivery zones, and courier partners are missing.",
+      "evidence": [],
+      "clarificationAnswer": null,
+      "explanation": "Essential for e-commerce checkout and shipping setup but not mentioned in the request.",
+      "ambiguityFlags": [],
+      "relatedQuestionId": "Q-R-13",
+      "origin": "ai_gap",
+      "excludedFromScore": false,
+      "importanceWeight": 5,
+      "weightReason": "Critical operational rule required to prevent overbooking and clarify pickup vs. delivery scope.",
+      "priorityRank": 1,
+      "priorityTier": "critical",
+      "rrpaScorePlaceholder": 73.1,
+      "rrpa": {
+        "formulaId": "proposal_rrpa_v1",
+        "rawScore": 0.73125,
+        "score100": 73.1,
+        "tier": "critical",
+        "criticality": 1.0,
+        "dependencyImpact": 0.2857,
+        "reworkRisk": 0.925,
+        "uncertaintyFactor": 1.0,
+        "timeSensitivity": 0.5,
+        "deadlineState": "unknown",
+        "weightedCriticality": 0.4,
+        "weightedDependency": 0.1,
+        "weightedRework": 0.2312,
+        "explanation": "Critical unresolved blocker (precedence enforced). P = 0.4(1.00) + 0.35(0.29) + 0.25(0.92) = 0.731 (73.1/100). Weight 5/5, 4 unique downstream item(s), missing status. No deadline information supplied; neutral default T = 0.5 applied (no urgency fabricated)."
+      },
+      "isCriticalBlocker": true,
+      "directDownstreamCount": 1,
+      "transitiveDownstreamCount": 4,
+      "blockedByIds": [],
+      "missingRuleSource": "Essential for e-commerce checkout and shipping setup but not mentioned in the request."
+    },
+    {
+      "id": "R-08",
+      "title": "Restricted Cash on Delivery (COD)",
+      "category": "operations",
+      "status": "unclear",
+      "description": "Cash on delivery should be restricted to selected postal codes, but the exact list is currently unfinalized.",
+      "evidence": [
+        {
+          "id": "EV-06",
+          "quote": "Cash on delivery should be available only in selected postal codes, but we haven't finalized the list.",
+          "startOffset": 142,
+          "endOffset": 244,
+          "ambiguityTerms": [
+            "selected postal codes",
+            "haven't finalized"
+          ],
+          "note": null,
+          "offsetVerified": true,
+          "supportCheck": "supported"
+        }
+      ],
+      "clarificationAnswer": null,
+      "explanation": "The exact list of eligible postal codes for Cash on Delivery is missing and needs to be provided.",
+      "ambiguityFlags": [
+        "selected postal codes",
+        "haven't finalized"
+      ],
+      "relatedQuestionId": "Q-R-08",
+      "origin": "source",
+      "excludedFromScore": false,
+      "importanceWeight": 5,
+      "weightReason": "Critical project decision (payment) with broad architectural or scope impact.",
+      "priorityRank": 2,
+      "priorityTier": "critical",
+      "rrpaScorePlaceholder": 63.1,
+      "rrpa": {
+        "formulaId": "proposal_rrpa_v1",
+        "rawScore": 0.63125,
+        "score100": 63.1,
+        "tier": "critical",
+        "criticality": 1.0,
+        "dependencyImpact": 0.2143,
+        "reworkRisk": 0.625,
+        "uncertaintyFactor": 0.5,
+        "timeSensitivity": 0.5,
+        "deadlineState": "unknown",
+        "weightedCriticality": 0.4,
+        "weightedDependency": 0.075,
+        "weightedRework": 0.1562,
+        "explanation": "Critical unresolved blocker (precedence enforced). P = 0.4(1.00) + 0.35(0.21) + 0.25(0.62) = 0.631 (63.1/100). Weight 5/5, 3 unique downstream item(s), unclear status. No deadline information supplied; neutral default T = 0.5 applied (no urgency fabricated)."
+      },
+      "isCriticalBlocker": true,
+      "directDownstreamCount": 3,
+      "transitiveDownstreamCount": 3,
+      "blockedByIds": [
+        "R-13"
+      ],
+      "missingRuleSource": null
+    },
+    {
+      "id": "R-14",
+      "title": "Order confirmation and staff notification workflow",
+      "category": "technical",
+      "status": "missing",
+      "description": "Unspecified how staff receive, track, and confirm incoming customer orders.",
+      "evidence": [],
+      "clarificationAnswer": null,
+      "explanation": "Core workflow preventing lost orders and defining backend persistence.",
+      "ambiguityFlags": [],
+      "relatedQuestionId": "Q-R-14",
+      "origin": "domain_rule",
+      "excludedFromScore": false,
+      "importanceWeight": 4,
+      "weightReason": "Core workflow preventing lost orders and defining backend persistence.",
+      "priorityRank": 3,
+      "priorityTier": "high",
+      "rrpaScorePlaceholder": 55.1,
+      "rrpa": {
+        "formulaId": "proposal_rrpa_v1",
+        "rawScore": 0.55125,
+        "score100": 55.1,
+        "tier": "high",
+        "criticality": 0.8,
+        "dependencyImpact": 0.0,
+        "reworkRisk": 0.925,
+        "uncertaintyFactor": 1.0,
+        "timeSensitivity": 0.5,
+        "deadlineState": "unknown",
+        "weightedCriticality": 0.32,
+        "weightedDependency": 0.0,
+        "weightedRework": 0.2312,
+        "explanation": "P = 0.4(0.80) + 0.35(0.00) + 0.25(0.92) = 0.551 (55.1/100). Weight 4/5, 0 unique downstream item(s), missing status. No deadline information supplied; neutral default T = 0.5 applied (no urgency fabricated)."
+      },
+      "isCriticalBlocker": false,
+      "directDownstreamCount": 0,
+      "transitiveDownstreamCount": 0,
+      "blockedByIds": [
+        "R-08",
+        "R-13"
+      ],
+      "missingRuleSource": "E-Commerce & Online Ordering Rule (ECO-NOTIFY)"
+    },
+    {
+      "id": "R-16",
+      "title": "Budget range and ongoing cost expectations",
+      "category": "commercial",
+      "status": "missing",
+      "description": "No build budget ceiling or recurring hosting/tool budget was specified.",
+      "evidence": [],
+      "clarificationAnswer": null,
+      "explanation": "Budget dictates custom development vs. hosted platform trade-offs.",
+      "ambiguityFlags": [],
+      "relatedQuestionId": "Q-R-16",
+      "origin": "domain_rule",
+      "excludedFromScore": false,
+      "importanceWeight": 4,
+      "weightReason": "Budget dictates custom development vs. hosted platform trade-offs.",
+      "priorityRank": 4,
+      "priorityTier": "high",
+      "rrpaScorePlaceholder": 55.1,
+      "rrpa": {
+        "formulaId": "proposal_rrpa_v1",
+        "rawScore": 0.55125,
+        "score100": 55.1,
+        "tier": "high",
+        "criticality": 0.8,
+        "dependencyImpact": 0.0,
+        "reworkRisk": 0.925,
+        "uncertaintyFactor": 1.0,
+        "timeSensitivity": 0.5,
+        "deadlineState": "unknown",
+        "weightedCriticality": 0.32,
+        "weightedDependency": 0.0,
+        "weightedRework": 0.2312,
+        "explanation": "P = 0.4(0.80) + 0.35(0.00) + 0.25(0.92) = 0.551 (55.1/100). Weight 4/5, 0 unique downstream item(s), missing status. No deadline information supplied; neutral default T = 0.5 applied (no urgency fabricated)."
+      },
+      "isCriticalBlocker": false,
+      "directDownstreamCount": 0,
+      "transitiveDownstreamCount": 0,
+      "blockedByIds": [
+        "R-08",
+        "R-13"
+      ],
+      "missingRuleSource": "E-Commerce & Online Ordering Rule (GEN-BUDGET)"
+    },
+    {
+      "id": "R-12",
+      "title": "Inventory Integration",
+      "category": "technical",
+      "status": "unclear",
+      "description": "Inventory integration depends on whether the existing software provides a suitable API.",
+      "evidence": [
+        {
+          "id": "EV-12",
+          "quote": "Inventory integration depends on whether our existing software provides a suitable API.",
+          "startOffset": 432,
+          "endOffset": 519,
+          "ambiguityTerms": [
+            "suitable API"
+          ],
+          "note": null,
+          "offsetVerified": true,
+          "supportCheck": "supported"
+        }
+      ],
+      "clarificationAnswer": null,
+      "explanation": "Unclear whether the existing software has an accessible API and what documentation/capabilities it has.",
+      "ambiguityFlags": [
+        "suitable API"
+      ],
+      "relatedQuestionId": "Q-R-12",
+      "origin": "source",
+      "excludedFromScore": false,
+      "importanceWeight": 4,
+      "weightReason": "Technical decisions shape architecture, storage, and integrations.",
+      "priorityRank": 5,
+      "priorityTier": "high",
+      "rrpaScorePlaceholder": 50.1,
+      "rrpa": {
+        "formulaId": "proposal_rrpa_v1",
+        "rawScore": 0.50125,
+        "score100": 50.1,
+        "tier": "high",
+        "criticality": 0.8,
+        "dependencyImpact": 0.0714,
+        "reworkRisk": 0.625,
+        "uncertaintyFactor": 0.5,
+        "timeSensitivity": 0.5,
+        "deadlineState": "unknown",
+        "weightedCriticality": 0.32,
+        "weightedDependency": 0.025,
+        "weightedRework": 0.1562,
+        "explanation": "P = 0.4(0.80) + 0.35(0.07) + 0.25(0.62) = 0.501 (50.1/100). Weight 4/5, 1 unique downstream item(s), unclear status. No deadline information supplied; neutral default T = 0.5 applied (no urgency fabricated)."
+      },
+      "isCriticalBlocker": false,
+      "directDownstreamCount": 1,
+      "transitiveDownstreamCount": 1,
+      "blockedByIds": [],
+      "missingRuleSource": null
+    },
+    {
+      "id": "R-10",
+      "title": "Performance Expectation",
+      "category": "technical",
+      "status": "unclear",
+      "description": "The website should load quickly.",
+      "evidence": [
+        {
+          "id": "EV-08",
+          "quote": "and load quickly.",
+          "startOffset": 277,
+          "endOffset": 294,
+          "ambiguityTerms": [
+            "quickly"
+          ],
+          "note": null,
+          "offsetVerified": true,
+          "supportCheck": "supported"
+        }
+      ],
+      "clarificationAnswer": null,
+      "explanation": "Quickly is a subjective metric without a defined benchmark or target load time.",
+      "ambiguityFlags": [
+        "quickly"
+      ],
+      "relatedQuestionId": "Q-R-10",
+      "origin": "source",
+      "excludedFromScore": false,
+      "importanceWeight": 4,
+      "weightReason": "Technical decisions shape architecture, storage, and integrations.",
+      "priorityRank": 6,
+      "priorityTier": "medium",
+      "rrpaScorePlaceholder": 47.6,
+      "rrpa": {
+        "formulaId": "proposal_rrpa_v1",
+        "rawScore": 0.47625,
+        "score100": 47.6,
+        "tier": "medium",
+        "criticality": 0.8,
+        "dependencyImpact": 0.0,
+        "reworkRisk": 0.625,
+        "uncertaintyFactor": 0.5,
+        "timeSensitivity": 0.5,
+        "deadlineState": "unknown",
+        "weightedCriticality": 0.32,
+        "weightedDependency": 0.0,
+        "weightedRework": 0.1562,
+        "explanation": "P = 0.4(0.80) + 0.35(0.00) + 0.25(0.62) = 0.476 (47.6/100). Weight 4/5, 0 unique downstream item(s), unclear status. No deadline information supplied; neutral default T = 0.5 applied (no urgency fabricated)."
+      },
+      "isCriticalBlocker": false,
+      "directDownstreamCount": 0,
+      "transitiveDownstreamCount": 0,
+      "blockedByIds": [],
+      "missingRuleSource": null
+    },
+    {
+      "id": "R-15",
+      "title": "Tax, invoicing, and receipt expectations",
+      "category": "commercial",
+      "status": "missing",
+      "description": "Unclear whether displayed prices include tax/GST or require automated tax receipts.",
+      "evidence": [],
+      "clarificationAnswer": null,
+      "explanation": "Affects price display calculations and receipt generation.",
+      "ambiguityFlags": [],
+      "relatedQuestionId": "Q-R-15",
+      "origin": "domain_rule",
+      "excludedFromScore": false,
+      "importanceWeight": 3,
+      "weightReason": "Affects price display calculations and receipt generation.",
+      "priorityRank": 7,
+      "priorityTier": "medium",
+      "rrpaScorePlaceholder": 47.1,
+      "rrpa": {
+        "formulaId": "proposal_rrpa_v1",
+        "rawScore": 0.47125,
+        "score100": 47.1,
+        "tier": "medium",
+        "criticality": 0.6,
+        "dependencyImpact": 0.0,
+        "reworkRisk": 0.925,
+        "uncertaintyFactor": 1.0,
+        "timeSensitivity": 0.5,
+        "deadlineState": "unknown",
+        "weightedCriticality": 0.24,
+        "weightedDependency": 0.0,
+        "weightedRework": 0.2312,
+        "explanation": "P = 0.4(0.60) + 0.35(0.00) + 0.25(0.92) = 0.471 (47.1/100). Weight 3/5, 0 unique downstream item(s), missing status. No deadline information supplied; neutral default T = 0.5 applied (no urgency fabricated)."
+      },
+      "isCriticalBlocker": false,
+      "directDownstreamCount": 0,
+      "transitiveDownstreamCount": 0,
+      "blockedByIds": [],
+      "missingRuleSource": "E-Commerce & Online Ordering Rule (ECO-TAX)"
+    },
+    {
+      "id": "R-11",
+      "title": "Target Launch Timeline",
+      "category": "timeline",
+      "status": "unclear",
+      "description": "The project should be completed within six weeks, though the start date is unanchored.",
+      "evidence": [
+        {
+          "id": "EV-10",
+          "quote": "We want it completed within six weeks.",
+          "startOffset": 349,
+          "endOffset": 387,
+          "ambiguityTerms": [
+            "within six weeks"
+          ],
+          "note": null,
+          "offsetVerified": true,
+          "supportCheck": "supported"
+        }
+      ],
+      "clarificationAnswer": null,
+      "explanation": "Relative duration without a specified start date.",
+      "ambiguityFlags": [
+        "within six weeks"
+      ],
+      "relatedQuestionId": "Q-R-11",
+      "origin": "source",
+      "excludedFromScore": false,
+      "importanceWeight": 4,
+      "weightReason": "Schedule bounds MVP scope, phasing, and sprint capacity.",
+      "priorityRank": 8,
+      "priorityTier": "medium",
+      "rrpaScorePlaceholder": 47.0,
+      "rrpa": {
+        "formulaId": "proposal_rrpa_v1",
+        "rawScore": 0.47,
+        "score100": 47.0,
+        "tier": "medium",
+        "criticality": 0.8,
+        "dependencyImpact": 0.0,
+        "reworkRisk": 0.6,
+        "uncertaintyFactor": 0.5,
+        "timeSensitivity": 0.5,
+        "deadlineState": "unknown",
+        "weightedCriticality": 0.32,
+        "weightedDependency": 0.0,
+        "weightedRework": 0.15,
+        "explanation": "P = 0.4(0.80) + 0.35(0.00) + 0.25(0.60) = 0.470 (47.0/100). Weight 4/5, 0 unique downstream item(s), unclear status. No deadline information supplied; neutral default T = 0.5 applied (no urgency fabricated)."
+      },
+      "isCriticalBlocker": false,
+      "directDownstreamCount": 0,
+      "transitiveDownstreamCount": 0,
+      "blockedByIds": [],
+      "missingRuleSource": null
+    },
+    {
+      "id": "R-09",
+      "title": "Visual Design Style",
+      "category": "design",
+      "status": "unclear",
+      "description": "The website should look premium.",
+      "evidence": [
+        {
+          "id": "EV-07",
+          "quote": "The website should look premium",
+          "startOffset": 245,
+          "endOffset": 276,
+          "ambiguityTerms": [
+            "premium"
+          ],
+          "note": null,
+          "offsetVerified": true,
+          "supportCheck": "supported"
+        }
+      ],
+      "clarificationAnswer": null,
+      "explanation": "The term 'premium' is subjective and open to interpretation regarding visual aesthetics, color palettes, and typography.",
+      "ambiguityFlags": [
+        "premium"
+      ],
+      "relatedQuestionId": "Q-R-09",
+      "origin": "source",
+      "excludedFromScore": false,
+      "importanceWeight": 2,
+      "weightReason": "Supporting visual preference with lower architectural blast radius.",
+      "priorityRank": 9,
+      "priorityTier": "medium",
+      "rrpaScorePlaceholder": 29.4,
+      "rrpa": {
+        "formulaId": "proposal_rrpa_v1",
+        "rawScore": 0.294375,
+        "score100": 29.4,
+        "tier": "medium",
+        "criticality": 0.4,
+        "dependencyImpact": 0.0,
+        "reworkRisk": 0.5375,
+        "uncertaintyFactor": 0.5,
+        "timeSensitivity": 0.5,
+        "deadlineState": "unknown",
+        "weightedCriticality": 0.16,
+        "weightedDependency": 0.0,
+        "weightedRework": 0.1344,
+        "explanation": "P = 0.4(0.40) + 0.35(0.00) + 0.25(0.54) = 0.294 (29.4/100). Weight 2/5, 0 unique downstream item(s), unclear status. No deadline information supplied; neutral default T = 0.5 applied (no urgency fabricated)."
+      },
+      "isCriticalBlocker": false,
+      "directDownstreamCount": 0,
+      "transitiveDownstreamCount": 0,
+      "blockedByIds": [],
+      "missingRuleSource": null
+    },
+    {
+      "id": "R-01",
+      "title": "Online Store for Handmade Furniture",
+      "category": "deliverable",
+      "status": "confirmed",
+      "description": "Develop an e-commerce website specifically tailored for a handmade furniture business.",
+      "evidence": [
+        {
+          "id": "EV-01",
+          "quote": "We need an online store for our handmade furniture business",
+          "startOffset": 0,
+          "endOffset": 59,
+          "ambiguityTerms": [],
+          "note": null,
+          "offsetVerified": true,
+          "supportCheck": "supported"
+        }
+      ],
+      "clarificationAnswer": null,
+      "explanation": "Grounded verbatim in the original client request.",
+      "ambiguityFlags": [],
+      "relatedQuestionId": null,
+      "origin": "source",
+      "excludedFromScore": false,
+      "importanceWeight": 4,
+      "weightReason": "Major user-facing deliverable defining core project scope.",
+      "priorityRank": 10,
+      "priorityTier": "low",
+      "rrpaScorePlaceholder": 0.0,
+      "rrpa": {
+        "formulaId": "proposal_rrpa_v1",
+        "rawScore": 0.0,
+        "score100": 0.0,
+        "tier": "low",
+        "criticality": 0.8,
+        "dependencyImpact": 0.0,
+        "reworkRisk": 0.0,
+        "uncertaintyFactor": 0.0,
+        "timeSensitivity": 0.5,
+        "deadlineState": "unknown",
+        "weightedCriticality": 0.32,
+        "weightedDependency": 0.0,
+        "weightedRework": 0.0,
+        "explanation": "Confirmed requirement (weight 4/5); no clarification priority needed (P = 0.000). Downstream items: 0."
+      },
+      "isCriticalBlocker": false,
+      "directDownstreamCount": 0,
+      "transitiveDownstreamCount": 0,
+      "blockedByIds": [
+        "R-12"
+      ],
+      "missingRuleSource": null
+    },
+    {
+      "id": "R-02",
+      "title": "Product Catalog Size",
+      "category": "deliverable",
+      "status": "confirmed",
+      "description": "The store will manage approximately 300 products.",
+      "evidence": [
+        {
+          "id": "EV-02",
+          "quote": "with around 300 products",
+          "startOffset": 60,
+          "endOffset": 84,
+          "ambiguityTerms": [],
+          "note": null,
+          "offsetVerified": true,
+          "supportCheck": "supported"
+        }
+      ],
+      "clarificationAnswer": null,
+      "explanation": "Grounded verbatim in the original client request.",
+      "ambiguityFlags": [],
+      "relatedQuestionId": null,
+      "origin": "source",
+      "excludedFromScore": false,
+      "importanceWeight": 4,
+      "weightReason": "Major user-facing deliverable defining core project scope.",
+      "priorityRank": 11,
+      "priorityTier": "low",
+      "rrpaScorePlaceholder": 0.0,
+      "rrpa": {
+        "formulaId": "proposal_rrpa_v1",
+        "rawScore": 0.0,
+        "score100": 0.0,
+        "tier": "low",
+        "criticality": 0.8,
+        "dependencyImpact": 0.0,
+        "reworkRisk": 0.0,
+        "uncertaintyFactor": 0.0,
+        "timeSensitivity": 0.5,
+        "deadlineState": "unknown",
+        "weightedCriticality": 0.32,
+        "weightedDependency": 0.0,
+        "weightedRework": 0.0,
+        "explanation": "Confirmed requirement (weight 4/5); no clarification priority needed (P = 0.000). Downstream items: 0."
+      },
+      "isCriticalBlocker": false,
+      "directDownstreamCount": 0,
+      "transitiveDownstreamCount": 0,
+      "blockedByIds": [],
+      "missingRuleSource": null
+    },
+    {
+      "id": "R-03",
+      "title": "Category Filters",
+      "category": "feature",
+      "status": "confirmed",
+      "description": "Provide category filters to help users sort and find furniture items easily.",
+      "evidence": [
+        {
+          "id": "EV-03",
+          "quote": "category filters",
+          "startOffset": 86,
+          "endOffset": 102,
+          "ambiguityTerms": [],
+          "note": null,
+          "offsetVerified": true,
+          "supportCheck": "supported"
+        }
+      ],
+      "clarificationAnswer": null,
+      "explanation": "Grounded verbatim in the original client request.",
+      "ambiguityFlags": [],
+      "relatedQuestionId": null,
+      "origin": "source",
+      "excludedFromScore": false,
+      "importanceWeight": 3,
+      "weightReason": "Standard functional requirement affecting product capability.",
+      "priorityRank": 12,
+      "priorityTier": "low",
+      "rrpaScorePlaceholder": 0.0,
+      "rrpa": {
+        "formulaId": "proposal_rrpa_v1",
+        "rawScore": 0.0,
+        "score100": 0.0,
+        "tier": "low",
+        "criticality": 0.6,
+        "dependencyImpact": 0.0,
+        "reworkRisk": 0.0,
+        "uncertaintyFactor": 0.0,
+        "timeSensitivity": 0.5,
+        "deadlineState": "unknown",
+        "weightedCriticality": 0.24,
+        "weightedDependency": 0.0,
+        "weightedRework": 0.0,
+        "explanation": "Confirmed requirement (weight 3/5); no clarification priority needed (P = 0.000). Downstream items: 0."
+      },
+      "isCriticalBlocker": false,
+      "directDownstreamCount": 0,
+      "transitiveDownstreamCount": 0,
+      "blockedByIds": [],
+      "missingRuleSource": null
+    },
+    {
+      "id": "R-04",
+      "title": "Guest Checkout",
+      "category": "feature",
+      "status": "confirmed",
+      "description": "Allow users to complete purchases without creating a mandatory account.",
+      "evidence": [
+        {
+          "id": "EV-04",
+          "quote": "guest checkout",
+          "startOffset": 104,
+          "endOffset": 118,
+          "ambiguityTerms": [],
+          "note": null,
+          "offsetVerified": true,
+          "supportCheck": "supported"
+        }
+      ],
+      "clarificationAnswer": null,
+      "explanation": "Grounded verbatim in the original client request.",
+      "ambiguityFlags": [],
+      "relatedQuestionId": null,
+      "origin": "source",
+      "excludedFromScore": false,
+      "importanceWeight": 5,
+      "weightReason": "Critical commercial prerequisite shaping checkout flow, compliance, refunds, and fees.",
+      "priorityRank": 13,
+      "priorityTier": "low",
+      "rrpaScorePlaceholder": 0.0,
+      "rrpa": {
+        "formulaId": "proposal_rrpa_v1",
+        "rawScore": 0.0,
+        "score100": 0.0,
+        "tier": "low",
+        "criticality": 1.0,
+        "dependencyImpact": 0.0,
+        "reworkRisk": 0.0,
+        "uncertaintyFactor": 0.0,
+        "timeSensitivity": 0.5,
+        "deadlineState": "unknown",
+        "weightedCriticality": 0.4,
+        "weightedDependency": 0.0,
+        "weightedRework": 0.0,
+        "explanation": "Confirmed requirement (weight 5/5); no clarification priority needed (P = 0.000). Downstream items: 0."
+      },
+      "isCriticalBlocker": false,
+      "directDownstreamCount": 0,
+      "transitiveDownstreamCount": 0,
+      "blockedByIds": [
+        "R-08",
+        "R-13"
+      ],
+      "missingRuleSource": null
+    },
+    {
+      "id": "R-05",
+      "title": "Razorpay Payment Integration",
+      "category": "technical",
+      "status": "confirmed",
+      "description": "Integrate Razorpay as the online payment gateway.",
+      "evidence": [
+        {
+          "id": "EV-05",
+          "quote": "and Razorpay payments.",
+          "startOffset": 119,
+          "endOffset": 141,
+          "ambiguityTerms": [],
+          "note": null,
+          "offsetVerified": true,
+          "supportCheck": "supported"
+        }
+      ],
+      "clarificationAnswer": null,
+      "explanation": "Grounded verbatim in the original client request.",
+      "ambiguityFlags": [],
+      "relatedQuestionId": null,
+      "origin": "source",
+      "excludedFromScore": false,
+      "importanceWeight": 5,
+      "weightReason": "Critical project decision (payment) with broad architectural or scope impact.",
+      "priorityRank": 14,
+      "priorityTier": "low",
+      "rrpaScorePlaceholder": 0.0,
+      "rrpa": {
+        "formulaId": "proposal_rrpa_v1",
+        "rawScore": 0.0,
+        "score100": 0.0,
+        "tier": "low",
+        "criticality": 1.0,
+        "dependencyImpact": 0.0,
+        "reworkRisk": 0.0,
+        "uncertaintyFactor": 0.0,
+        "timeSensitivity": 0.5,
+        "deadlineState": "unknown",
+        "weightedCriticality": 0.4,
+        "weightedDependency": 0.0,
+        "weightedRework": 0.0,
+        "explanation": "Confirmed requirement (weight 5/5); no clarification priority needed (P = 0.000). Downstream items: 0."
+      },
+      "isCriticalBlocker": false,
+      "directDownstreamCount": 0,
+      "transitiveDownstreamCount": 0,
+      "blockedByIds": [],
+      "missingRuleSource": null
+    },
+    {
+      "id": "R-06",
+      "title": "Product Content Asset Responsibility",
+      "category": "responsibility",
+      "status": "confirmed",
+      "description": "The client team will supply all product photos and descriptions.",
+      "evidence": [
+        {
+          "id": "EV-09",
+          "quote": "Our team will supply product photos and descriptions.",
+          "startOffset": 295,
+          "endOffset": 348,
+          "ambiguityTerms": [],
+          "note": null,
+          "offsetVerified": true,
+          "supportCheck": "supported"
+        }
+      ],
+      "clarificationAnswer": null,
+      "explanation": "Grounded verbatim in the original client request.",
+      "ambiguityFlags": [],
+      "relatedQuestionId": null,
+      "origin": "source",
+      "excludedFromScore": false,
+      "importanceWeight": 3,
+      "weightReason": "Ownership clarifies client vs. developer handover duties.",
+      "priorityRank": 15,
+      "priorityTier": "low",
+      "rrpaScorePlaceholder": 0.0,
+      "rrpa": {
+        "formulaId": "proposal_rrpa_v1",
+        "rawScore": 0.0,
+        "score100": 0.0,
+        "tier": "low",
+        "criticality": 0.6,
+        "dependencyImpact": 0.0714,
+        "reworkRisk": 0.0,
+        "uncertaintyFactor": 0.0,
+        "timeSensitivity": 0.5,
+        "deadlineState": "unknown",
+        "weightedCriticality": 0.24,
+        "weightedDependency": 0.025,
+        "weightedRework": 0.0,
+        "explanation": "Confirmed requirement (weight 3/5); no clarification priority needed (P = 0.000). Downstream items: 1."
+      },
+      "isCriticalBlocker": false,
+      "directDownstreamCount": 1,
+      "transitiveDownstreamCount": 1,
+      "blockedByIds": [],
+      "missingRuleSource": null
+    },
+    {
+      "id": "R-07",
+      "title": "Mobile App Exclusion (Phase One)",
+      "category": "deliverable",
+      "status": "confirmed",
+      "description": "A mobile app is explicitly excluded from the current phase one scope.",
+      "evidence": [
+        {
+          "id": "EV-11",
+          "quote": "A mobile app is not required for phase one.",
+          "startOffset": 388,
+          "endOffset": 431,
+          "ambiguityTerms": [],
+          "note": null,
+          "offsetVerified": true,
+          "supportCheck": "supported"
+        }
+      ],
+      "clarificationAnswer": null,
+      "explanation": "Grounded verbatim in the original client request.",
+      "ambiguityFlags": [],
+      "relatedQuestionId": null,
+      "origin": "source",
+      "excludedFromScore": true,
+      "importanceWeight": 4,
+      "weightReason": "Excluded from readiness score as optional or future scope.",
+      "priorityRank": 16,
+      "priorityTier": "low",
+      "rrpaScorePlaceholder": null,
+      "rrpa": null,
+      "isCriticalBlocker": false,
+      "directDownstreamCount": 0,
+      "transitiveDownstreamCount": 0,
+      "blockedByIds": [],
+      "missingRuleSource": null
+    }
+  ],
+  "dependencies": [
+    {
+      "id": "DEP-01",
+      "sourceId": "R-06",
+      "targetId": "R-02",
+      "type": "depends_on",
+      "label": "Product catalog creation depends on the client supplying photos and descriptions.",
+      "reason": "Extracted relationship candidate (depends_on).",
+      "provenance": "inferred_candidate",
+      "isCritical": false,
+      "isAuthoritative": false
+    },
+    {
+      "id": "DEP-02",
+      "sourceId": "R-08",
+      "targetId": "R-04",
+      "type": "blocks",
+      "label": "Finalized COD postal codes are required to implement location-based checkout restrictions.",
+      "reason": "Extracted relationship candidate (blocks).",
+      "provenance": "inferred_candidate",
+      "isCritical": false,
+      "isAuthoritative": false
+    },
+    {
+      "id": "DEP-03",
+      "sourceId": "R-08",
+      "targetId": "R-14",
+      "type": "blocks",
+      "label": "Defines checkout flow",
+      "reason": "Payment choice determines whether online checkout, deposit, or pay-on-pickup is built.",
+      "provenance": "domain_rule",
+      "isCritical": true,
+      "isAuthoritative": true
+    },
+    {
+      "id": "DEP-04",
+      "sourceId": "R-08",
+      "targetId": "R-16",
+      "type": "impacts",
+      "label": "Gateway fees & build effort",
+      "reason": "Online payment integration adds gateway fees and engineering effort.",
+      "provenance": "domain_rule",
+      "isCritical": true,
+      "isAuthoritative": true
+    },
+    {
+      "id": "DEP-05",
+      "sourceId": "R-12",
+      "targetId": "R-01",
+      "type": "impacts",
+      "label": "Inventory API feasibility assessment impacts store architecture and inventory feature scope.",
+      "reason": "Extracted relationship candidate (impacts).",
+      "provenance": "inferred_candidate",
+      "isCritical": false,
+      "isAuthoritative": false
+    },
+    {
+      "id": "DEP-06",
+      "sourceId": "R-13",
+      "targetId": "R-08",
+      "type": "blocks",
+      "label": "Sets valid fulfilment slots",
+      "reason": "Capacity, lead time, and pickup/delivery rules control booking validation.",
+      "provenance": "domain_rule",
+      "isCritical": true,
+      "isAuthoritative": true
+    }
+  ],
+  "dependencyAnalysis": {
+    "nodeCount": 15,
+    "edgeCount": 6,
+    "isAcyclic": true,
+    "cycles": [],
+    "stronglyConnectedGroups": [],
+    "topologicalOrder": [
+      "R-03",
+      "R-05",
+      "R-06",
+      "R-09",
+      "R-10",
+      "R-11",
+      "R-12",
+      "R-13",
+      "R-15",
+      "R-02",
+      "R-01",
+      "R-08",
+      "R-04",
+      "R-14",
+      "R-16"
+    ],
+    "criticalBlockerIds": [
+      "R-08",
+      "R-13"
+    ]
+  },
+  "questions": [
+    {
+      "id": "Q-R-13",
+      "priorityRank": 1,
+      "priorityTier": "critical",
+      "requirementId": "R-13",
+      "question": "What are your fulfilment rules (pickup vs. delivery), minimum advance notice, slot capacity limits, and cancellation policy?",
+      "whyItMatters": "Controls form validation, scheduling rules, and prevents accepting orders you cannot fulfil.",
+      "affectedRequirementIds": [
+        "R-04",
+        "R-08",
+        "R-14",
+        "R-16"
+      ],
+      "resolutionStatus": "unanswered",
+      "clientAnswer": "",
+      "updatedAt": null,
+      "suggestedResolutionNote": "Critical unresolved blocker (precedence enforced). P = 0.4(1.00) + 0.35(0.29) + 0.25(0.92) = 0.731 (73.1/100). Weight 5/5, 4 unique downstream item(s), missing status. No deadline information supplied; neutral default T = 0.5 applied (no urgency fabricated).",
+      "answerType": "text",
+      "suggestedOptions": [],
+      "rrpaScore100": 73.1,
+      "rrpaExplanation": "Critical unresolved blocker (precedence enforced). P = 0.4(1.00) + 0.35(0.29) + 0.25(0.92) = 0.731 (73.1/100). Weight 5/5, 4 unique downstream item(s), missing status. No deadline information supplied; neutral default T = 0.5 applied (no urgency fabricated)."
+    },
+    {
+      "id": "Q-R-08",
+      "priorityRank": 2,
+      "priorityTier": "critical",
+      "requirementId": "R-08",
+      "question": "What is the final list of postal codes where Cash on Delivery will be supported?",
+      "whyItMatters": "Pincode validation logic for checkout cannot be implemented without the final list.",
+      "affectedRequirementIds": [
+        "R-04",
+        "R-14",
+        "R-16"
+      ],
+      "resolutionStatus": "unanswered",
+      "clientAnswer": "",
+      "updatedAt": null,
+      "suggestedResolutionNote": "Critical unresolved blocker (precedence enforced). P = 0.4(1.00) + 0.35(0.21) + 0.25(0.62) = 0.631 (63.1/100). Weight 5/5, 3 unique downstream item(s), unclear status. No deadline information supplied; neutral default T = 0.5 applied (no urgency fabricated).",
+      "answerType": "text",
+      "suggestedOptions": [],
+      "rrpaScore100": 63.1,
+      "rrpaExplanation": "Critical unresolved blocker (precedence enforced). P = 0.4(1.00) + 0.35(0.21) + 0.25(0.62) = 0.631 (63.1/100). Weight 5/5, 3 unique downstream item(s), unclear status. No deadline information supplied; neutral default T = 0.5 applied (no urgency fabricated)."
+    },
+    {
+      "id": "Q-R-14",
+      "priorityRank": 3,
+      "priorityTier": "high",
+      "requirementId": "R-14",
+      "question": "How should staff receive and track incoming orders (email inbox, admin dashboard, printable prep list, or WhatsApp/SMS)?",
+      "whyItMatters": "Determines storage, notification integrations, and daily staff workflow.",
+      "affectedRequirementIds": [],
+      "resolutionStatus": "unanswered",
+      "clientAnswer": "",
+      "updatedAt": null,
+      "suggestedResolutionNote": "P = 0.4(0.80) + 0.35(0.00) + 0.25(0.92) = 0.551 (55.1/100). Weight 4/5, 0 unique downstream item(s), missing status. No deadline information supplied; neutral default T = 0.5 applied (no urgency fabricated).",
+      "answerType": "single_choice_or_text",
+      "suggestedOptions": [
+        "Email notifications",
+        "Simple admin dashboard",
+        "Both email and dashboard"
+      ],
+      "rrpaScore100": 55.1,
+      "rrpaExplanation": "P = 0.4(0.80) + 0.35(0.00) + 0.25(0.92) = 0.551 (55.1/100). Weight 4/5, 0 unique downstream item(s), missing status. No deadline information supplied; neutral default T = 0.5 applied (no urgency fabricated)."
+    },
+    {
+      "id": "Q-R-16",
+      "priorityRank": 4,
+      "priorityTier": "high",
+      "requirementId": "R-16",
+      "question": "What is your comfortable build budget range and expected monthly limit for hosting or third-party services?",
+      "whyItMatters": "Prevents proposing architecture or integrations outside financial constraints.",
+      "affectedRequirementIds": [],
+      "resolutionStatus": "unanswered",
+      "clientAnswer": "",
+      "updatedAt": null,
+      "suggestedResolutionNote": "P = 0.4(0.80) + 0.35(0.00) + 0.25(0.92) = 0.551 (55.1/100). Weight 4/5, 0 unique downstream item(s), missing status. No deadline information supplied; neutral default T = 0.5 applied (no urgency fabricated).",
+      "answerType": "numeric_or_range",
+      "suggestedOptions": [],
+      "rrpaScore100": 55.1,
+      "rrpaExplanation": "P = 0.4(0.80) + 0.35(0.00) + 0.25(0.92) = 0.551 (55.1/100). Weight 4/5, 0 unique downstream item(s), missing status. No deadline information supplied; neutral default T = 0.5 applied (no urgency fabricated)."
+    },
+    {
+      "id": "Q-R-12",
+      "priorityRank": 5,
+      "priorityTier": "high",
+      "requirementId": "R-12",
+      "question": "Can you provide the technical documentation or API details of your existing software to confirm integration feasibility?",
+      "whyItMatters": "Determines whether automated inventory syncing can be built into phase one.",
+      "affectedRequirementIds": [
+        "R-01"
+      ],
+      "resolutionStatus": "unanswered",
+      "clientAnswer": "",
+      "updatedAt": null,
+      "suggestedResolutionNote": "P = 0.4(0.80) + 0.35(0.07) + 0.25(0.62) = 0.501 (50.1/100). Weight 4/5, 1 unique downstream item(s), unclear status. No deadline information supplied; neutral default T = 0.5 applied (no urgency fabricated).",
+      "answerType": "text",
+      "suggestedOptions": [],
+      "rrpaScore100": 50.1,
+      "rrpaExplanation": "P = 0.4(0.80) + 0.35(0.07) + 0.25(0.62) = 0.501 (50.1/100). Weight 4/5, 1 unique downstream item(s), unclear status. No deadline information supplied; neutral default T = 0.5 applied (no urgency fabricated)."
+    },
+    {
+      "id": "Q-R-10",
+      "priorityRank": 6,
+      "priorityTier": "medium",
+      "requirementId": "R-10",
+      "question": "What is the target page load time or performance score (e.g., Google Lighthouse score) you expect?",
+      "whyItMatters": "Defines performance optimization thresholds and testing benchmarks.",
+      "affectedRequirementIds": [],
+      "resolutionStatus": "unanswered",
+      "clientAnswer": "",
+      "updatedAt": null,
+      "suggestedResolutionNote": "P = 0.4(0.80) + 0.35(0.00) + 0.25(0.62) = 0.476 (47.6/100). Weight 4/5, 0 unique downstream item(s), unclear status. No deadline information supplied; neutral default T = 0.5 applied (no urgency fabricated).",
+      "answerType": "text",
+      "suggestedOptions": [],
+      "rrpaScore100": 47.6,
+      "rrpaExplanation": "P = 0.4(0.80) + 0.35(0.00) + 0.25(0.62) = 0.476 (47.6/100). Weight 4/5, 0 unique downstream item(s), unclear status. No deadline information supplied; neutral default T = 0.5 applied (no urgency fabricated)."
+    },
+    {
+      "id": "Q-R-15",
+      "priorityRank": 7,
+      "priorityTier": "medium",
+      "requirementId": "R-15",
+      "question": "Should prices include tax/GST, and do customers need downloadable invoices or email receipts?",
+      "whyItMatters": "Impacts checkout totals and accounting exports.",
+      "affectedRequirementIds": [],
+      "resolutionStatus": "unanswered",
+      "clientAnswer": "",
+      "updatedAt": null,
+      "suggestedResolutionNote": "P = 0.4(0.60) + 0.35(0.00) + 0.25(0.92) = 0.471 (47.1/100). Weight 3/5, 0 unique downstream item(s), missing status. No deadline information supplied; neutral default T = 0.5 applied (no urgency fabricated).",
+      "answerType": "single_choice_or_text",
+      "suggestedOptions": [],
+      "rrpaScore100": 47.1,
+      "rrpaExplanation": "P = 0.4(0.60) + 0.35(0.00) + 0.25(0.92) = 0.471 (47.1/100). Weight 3/5, 0 unique downstream item(s), missing status. No deadline information supplied; neutral default T = 0.5 applied (no urgency fabricated)."
+    },
+    {
+      "id": "Q-R-11",
+      "priorityRank": 8,
+      "priorityTier": "medium",
+      "requirementId": "R-11",
+      "question": "What is the confirmed project start date to calculate the exact six-week deadline?",
+      "whyItMatters": "Establishes project scheduling and milestone tracking.",
+      "affectedRequirementIds": [],
+      "resolutionStatus": "unanswered",
+      "clientAnswer": "",
+      "updatedAt": null,
+      "suggestedResolutionNote": "P = 0.4(0.80) + 0.35(0.00) + 0.25(0.60) = 0.470 (47.0/100). Weight 4/5, 0 unique downstream item(s), unclear status. No deadline information supplied; neutral default T = 0.5 applied (no urgency fabricated).",
+      "answerType": "text",
+      "suggestedOptions": [],
+      "rrpaScore100": 47.0,
+      "rrpaExplanation": "P = 0.4(0.80) + 0.35(0.00) + 0.25(0.60) = 0.470 (47.0/100). Weight 4/5, 0 unique downstream item(s), unclear status. No deadline information supplied; neutral default T = 0.5 applied (no urgency fabricated)."
+    },
+    {
+      "id": "Q-R-09",
+      "priorityRank": 9,
+      "priorityTier": "medium",
+      "requirementId": "R-09",
+      "question": "Could you provide reference websites or specific branding guidelines that exemplify your definition of a premium look?",
+      "whyItMatters": "Prevents mismatched design expectations during UI/UX creation.",
+      "affectedRequirementIds": [],
+      "resolutionStatus": "unanswered",
+      "clientAnswer": "",
+      "updatedAt": null,
+      "suggestedResolutionNote": "P = 0.4(0.40) + 0.35(0.00) + 0.25(0.54) = 0.294 (29.4/100). Weight 2/5, 0 unique downstream item(s), unclear status. No deadline information supplied; neutral default T = 0.5 applied (no urgency fabricated).",
+      "answerType": "text",
+      "suggestedOptions": [],
+      "rrpaScore100": 29.4,
+      "rrpaExplanation": "P = 0.4(0.40) + 0.35(0.00) + 0.25(0.54) = 0.294 (29.4/100). Weight 2/5, 0 unique downstream item(s), unclear status. No deadline information supplied; neutral default T = 0.5 applied (no urgency fabricated)."
+    }
+  ],
+  "readiness": {
+    "score": 41,
+    "maxScore": 100,
+    "status": "ready",
+    "isProvisional": false,
+    "assessment": "Blocked by critical requirement(s)",
+    "assessmentNote": "Numeric score is 41% (band: Needs clarification), but 2 critical unresolved blocker(s) (R-08, R-13) prevent labelling this project Ready for review.",
+    "readyAllowed": false,
+    "formulaId": "proposal_prs_v1",
+    "formulaNote": "Proposal formula (BuildWithBold.pdf Slide 6): Readiness (%) = 100 × SUM(w_i × s_i) / SUM(w_i), with w_i ∈ [1..5] and s_i = 1.0 for Confirmed, 0.0 for Unclear or Missing. Optional, irrelevant, and duplicate items are excluded. Excluded 1 optional/duplicate item(s) from denominator.",
+    "totalWeight": 59,
+    "weightedConfirmed": 24,
+    "weightedUnclear": 19,
+    "weightedMissing": 16,
+    "criticalBlockerCount": 2,
+    "counts": {
+      "confirmed": 6,
+      "unclear": 5,
+      "missing": 4,
+      "total": 15
+    },
+    "criticalBlockerIds": [
+      "R-08",
+      "R-13"
+    ],
+    "categoryBreakdown": [
+      {
+        "category": "deliverable",
+        "confirmed": 2,
+        "unclear": 0,
+        "missing": 0
+      },
+      {
+        "category": "feature",
+        "confirmed": 2,
+        "unclear": 0,
+        "missing": 0
+      },
+      {
+        "category": "technical",
+        "confirmed": 1,
+        "unclear": 2,
+        "missing": 1
+      },
+      {
+        "category": "responsibility",
+        "confirmed": 1,
+        "unclear": 0,
+        "missing": 0
+      },
+      {
+        "category": "operations",
+        "confirmed": 0,
+        "unclear": 1,
+        "missing": 1
+      },
+      {
+        "category": "design",
+        "confirmed": 0,
+        "unclear": 1,
+        "missing": 0
+      },
+      {
+        "category": "timeline",
+        "confirmed": 0,
+        "unclear": 1,
+        "missing": 0
+      },
+      {
+        "category": "commercial",
+        "confirmed": 0,
+        "unclear": 0,
+        "missing": 2
+      }
+    ],
+    "categoryScores": [
+      {
+        "category": "commercial",
+        "score": 0.0,
+        "weightedConfirmed": 0,
+        "totalWeight": 7,
+        "confirmed": 0,
+        "unclear": 0,
+        "missing": 2
+      },
+      {
+        "category": "deliverable",
+        "score": 100.0,
+        "weightedConfirmed": 8,
+        "totalWeight": 8,
+        "confirmed": 2,
+        "unclear": 0,
+        "missing": 0
+      },
+      {
+        "category": "design",
+        "score": 0.0,
+        "weightedConfirmed": 0,
+        "totalWeight": 2,
+        "confirmed": 0,
+        "unclear": 1,
+        "missing": 0
+      },
+      {
+        "category": "feature",
+        "score": 100.0,
+        "weightedConfirmed": 8,
+        "totalWeight": 8,
+        "confirmed": 2,
+        "unclear": 0,
+        "missing": 0
+      },
+      {
+        "category": "operations",
+        "score": 0.0,
+        "weightedConfirmed": 0,
+        "totalWeight": 10,
+        "confirmed": 0,
+        "unclear": 1,
+        "missing": 1
+      },
+      {
+        "category": "responsibility",
+        "score": 100.0,
+        "weightedConfirmed": 3,
+        "totalWeight": 3,
+        "confirmed": 1,
+        "unclear": 0,
+        "missing": 0
+      },
+      {
+        "category": "technical",
+        "score": 29.4,
+        "weightedConfirmed": 5,
+        "totalWeight": 17,
+        "confirmed": 1,
+        "unclear": 2,
+        "missing": 1
+      },
+      {
+        "category": "timeline",
+        "score": 0.0,
+        "weightedConfirmed": 0,
+        "totalWeight": 4,
+        "confirmed": 0,
+        "unclear": 1,
+        "missing": 0
+      }
+    ],
+    "disclaimer": "Readiness reflects weighted requirement clarity inside the submitted scope only. It is not AI confidence, a probability of delivery success, or an industry benchmark."
+  },
+  "brief": {
+    "projectTitle": "Handmade Furniture Online Store",
+    "generatedAt": "2026-12-31T12:06:39.073972Z",
+    "analysisMode": "ai_assisted",
+    "overview": {
+      "id": "brief-overview",
+      "label": "Project overview",
+      "value": "The project is an online store for handmade furniture featuring approximately 300 products, category filters, guest checkout, and Razorpay integration. The client will supply all product photos and descriptions.",
+      "isConfirmed": true,
+      "isUserEdited": false,
+      "sourceRequirementIds": [
+        "R-01",
+        "R-02",
+        "R-03",
+        "R-04"
+      ],
+      "defaultValue": "The project is an online store for handmade furniture featuring approximately 300 products, category filters, guest checkout, and Razorpay integration. The client will supply all product photos and descriptions.",
+      "provenanceNote": null
+    },
+    "objectives": [
+      {
+        "id": "obj-1",
+        "label": "Online Store for Handmade Furniture",
+        "detail": "Develop an e-commerce website specifically tailored for a handmade furniture business.",
+        "isConfirmed": true,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-01"
+        ]
+      },
+      {
+        "id": "obj-2",
+        "label": "Product Catalog Size",
+        "detail": "The store will manage approximately 300 products.",
+        "isConfirmed": true,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-02"
+        ]
+      },
+      {
+        "id": "obj-3",
+        "label": "Category Filters",
+        "detail": "Provide category filters to help users sort and find furniture items easily.",
+        "isConfirmed": true,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-03"
+        ]
+      }
+    ],
+    "timeline": {
+      "id": "brief-timeline",
+      "label": "Target launch timeline",
+      "value": "To be confirmed",
+      "isConfirmed": false,
+      "isUserEdited": false,
+      "sourceRequirementIds": [
+        "R-11"
+      ],
+      "defaultValue": "To be confirmed",
+      "provenanceNote": null
+    },
+    "confirmedScope": [
+      {
+        "id": "scope-1",
+        "label": "Online Store for Handmade Furniture",
+        "detail": "Develop an e-commerce website specifically tailored for a handmade furniture business.",
+        "isConfirmed": true,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-01"
+        ]
+      },
+      {
+        "id": "scope-2",
+        "label": "Product Catalog Size",
+        "detail": "The store will manage approximately 300 products.",
+        "isConfirmed": true,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-02"
+        ]
+      },
+      {
+        "id": "scope-3",
+        "label": "Category Filters",
+        "detail": "Provide category filters to help users sort and find furniture items easily.",
+        "isConfirmed": true,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-03"
+        ]
+      },
+      {
+        "id": "scope-4",
+        "label": "Guest Checkout",
+        "detail": "Allow users to complete purchases without creating a mandatory account.",
+        "isConfirmed": true,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-04"
+        ]
+      },
+      {
+        "id": "scope-5",
+        "label": "Razorpay Payment Integration",
+        "detail": "Integrate Razorpay as the online payment gateway.",
+        "isConfirmed": true,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-05"
+        ]
+      },
+      {
+        "id": "scope-6",
+        "label": "Product Content Asset Responsibility",
+        "detail": "The client team will supply all product photos and descriptions.",
+        "isConfirmed": true,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-06"
+        ]
+      }
+    ],
+    "deliverables": [
+      {
+        "id": "del-1",
+        "label": "Online Store for Handmade Furniture",
+        "detail": "Develop an e-commerce website specifically tailored for a handmade furniture business.",
+        "isConfirmed": true,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-01"
+        ]
+      },
+      {
+        "id": "del-2",
+        "label": "Product Catalog Size",
+        "detail": "The store will manage approximately 300 products.",
+        "isConfirmed": true,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-02"
+        ]
+      }
+    ],
+    "functionalRequirements": [
+      {
+        "id": "func-1",
+        "label": "Order confirmation and staff notification workflow",
+        "detail": "To be confirmed (Unspecified how staff receive, track, and confirm incoming customer orders.)",
+        "isConfirmed": false,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-14"
+        ]
+      },
+      {
+        "id": "func-2",
+        "label": "Inventory Integration",
+        "detail": "To be confirmed (Inventory integration depends on whether the existing software provides a suitable API.)",
+        "isConfirmed": false,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-12"
+        ]
+      },
+      {
+        "id": "func-3",
+        "label": "Performance Expectation",
+        "detail": "To be confirmed (The website should load quickly.)",
+        "isConfirmed": false,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-10"
+        ]
+      },
+      {
+        "id": "func-4",
+        "label": "Visual Design Style",
+        "detail": "To be confirmed (The website should look premium.)",
+        "isConfirmed": false,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-09"
+        ]
+      },
+      {
+        "id": "func-5",
+        "label": "Category Filters",
+        "detail": "Provide category filters to help users sort and find furniture items easily.",
+        "isConfirmed": true,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-03"
+        ]
+      },
+      {
+        "id": "func-6",
+        "label": "Guest Checkout",
+        "detail": "Allow users to complete purchases without creating a mandatory account.",
+        "isConfirmed": true,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-04"
+        ]
+      },
+      {
+        "id": "func-7",
+        "label": "Razorpay Payment Integration",
+        "detail": "Integrate Razorpay as the online payment gateway.",
+        "isConfirmed": true,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-05"
+        ]
+      }
+    ],
+    "constraints": [
+      {
+        "id": "con-1",
+        "label": "Shipping and Freight Rules",
+        "detail": "To be confirmed (Details regarding shipping fees, delivery zones, and courier partners are missing.)",
+        "isConfirmed": false,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-13"
+        ]
+      },
+      {
+        "id": "con-2",
+        "label": "Restricted Cash on Delivery (COD)",
+        "detail": "To be confirmed (Cash on delivery should be restricted to selected postal codes, but the exact list is currently unfinalized.)",
+        "isConfirmed": false,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-08"
+        ]
+      },
+      {
+        "id": "con-3",
+        "label": "Budget range and ongoing cost expectations",
+        "detail": "To be confirmed (No build budget ceiling or recurring hosting/tool budget was specified.)",
+        "isConfirmed": false,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-16"
+        ]
+      },
+      {
+        "id": "con-4",
+        "label": "Tax, invoicing, and receipt expectations",
+        "detail": "To be confirmed (Unclear whether displayed prices include tax/GST or require automated tax receipts.)",
+        "isConfirmed": false,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-15"
+        ]
+      }
+    ],
+    "responsibilities": [
+      {
+        "id": "resp-1",
+        "label": "Product Content Asset Responsibility",
+        "detail": "The client team will supply all product photos and descriptions.",
+        "isConfirmed": true,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-06"
+        ]
+      }
+    ],
+    "unresolvedDetails": [
+      {
+        "id": "unres-1",
+        "label": "Shipping and Freight Rules",
+        "detail": "To be confirmed (Details regarding shipping fees, delivery zones, and courier partners are missing.)",
+        "isConfirmed": false,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-13"
+        ]
+      },
+      {
+        "id": "unres-2",
+        "label": "Restricted Cash on Delivery (COD)",
+        "detail": "To be confirmed (Cash on delivery should be restricted to selected postal codes, but the exact list is currently unfinalized.)",
+        "isConfirmed": false,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-08"
+        ]
+      },
+      {
+        "id": "unres-3",
+        "label": "Order confirmation and staff notification workflow",
+        "detail": "To be confirmed (Unspecified how staff receive, track, and confirm incoming customer orders.)",
+        "isConfirmed": false,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-14"
+        ]
+      },
+      {
+        "id": "unres-4",
+        "label": "Budget range and ongoing cost expectations",
+        "detail": "To be confirmed (No build budget ceiling or recurring hosting/tool budget was specified.)",
+        "isConfirmed": false,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-16"
+        ]
+      },
+      {
+        "id": "unres-5",
+        "label": "Inventory Integration",
+        "detail": "To be confirmed (Inventory integration depends on whether the existing software provides a suitable API.)",
+        "isConfirmed": false,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-12"
+        ]
+      },
+      {
+        "id": "unres-6",
+        "label": "Performance Expectation",
+        "detail": "To be confirmed (The website should load quickly.)",
+        "isConfirmed": false,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-10"
+        ]
+      },
+      {
+        "id": "unres-7",
+        "label": "Tax, invoicing, and receipt expectations",
+        "detail": "To be confirmed (Unclear whether displayed prices include tax/GST or require automated tax receipts.)",
+        "isConfirmed": false,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-15"
+        ]
+      },
+      {
+        "id": "unres-8",
+        "label": "Target Launch Timeline",
+        "detail": "To be confirmed (The project should be completed within six weeks, though the start date is unanchored.)",
+        "isConfirmed": false,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-11"
+        ]
+      },
+      {
+        "id": "unres-9",
+        "label": "Visual Design Style",
+        "detail": "To be confirmed (The website should look premium.)",
+        "isConfirmed": false,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-09"
+        ]
+      }
+    ],
+    "excludedScope": [
+      {
+        "id": "excl-1",
+        "label": "Mobile App Exclusion (Phase One)",
+        "detail": "A mobile app is explicitly excluded from the current phase one scope.",
+        "isConfirmed": false,
+        "isUserEdited": false,
+        "sourceRequirementIds": [
+          "R-07"
+        ]
+      }
+    ],
+    "deliverablesChecklist": [
+      {
+        "id": "CHK-01",
+        "label": "Online Store for Handmade Furniture",
+        "requirementId": "R-01",
+        "status": "confirmed",
+        "completed": false
+      },
+      {
+        "id": "CHK-02",
+        "label": "Product Catalog Size",
+        "requirementId": "R-02",
+        "status": "confirmed",
+        "completed": false
+      },
+      {
+        "id": "CHK-03",
+        "label": "Category Filters",
+        "requirementId": "R-03",
+        "status": "confirmed",
+        "completed": false
+      },
+      {
+        "id": "CHK-04",
+        "label": "Guest Checkout",
+        "requirementId": "R-04",
+        "status": "confirmed",
+        "completed": false
+      },
+      {
+        "id": "CHK-05",
+        "label": "Product Content Asset Responsibility",
+        "requirementId": "R-06",
+        "status": "confirmed",
+        "completed": false
+      }
+    ]
+  },
+  "metadata": {
+    "fallbackUsed": false,
+    "fallbackReason": null,
+    "attemptedProviders": [
+      {
+        "provider": "gemini",
+        "outcome": "succeeded",
+        "durationMs": 5840,
+        "errorCode": null,
+        "note": "Model: gemini-3.5-flash-lite"
+      }
+    ],
+    "processingDurationMs": 5840,
+    "promptVersion": "extraction-v1.0.0",
+    "modelUsed": "gemini-3.5-flash-lite",
+    "injectionSignalsDetected": 0,
+    "evidenceRejectedCount": 0,
+    "evidenceDowngradedCount": 0,
+    "capabilities": {
+      "extraction": "live_ai",
+      "evidenceVerification": "verified_utf16",
+      "readinessScoring": "deterministic_prs_v1",
+      "dependencyIntelligence": "deterministic_networkx_v1",
+      "rrpaRanking": "deterministic_rrpa_v1",
+      "clarificationQuestions": "prioritised_deterministic"
+    },
+    "limitations": [
+      "Readiness Score and RRPA follow the Round 1 proposal heuristics (BuildWithBold.pdf Slide 6) and are project-specific indicators, not scientifically validated predictive models.",
+      "AI-assisted extraction can miss implied constraints or misclassify ambiguous wording; verify every highlighted quote against the unchanged client request."
+    ]
+  }
+}

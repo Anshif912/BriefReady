@@ -213,6 +213,7 @@ export interface BriefListItem {
   label: string
   detail: string
   isConfirmed: boolean
+  isClarified?: boolean
   isUserEdited: boolean
   sourceRequirementIds: string[]
 }

@@ -2,18 +2,23 @@
 
 **Team:** Supreme Quads  
 **Updated:** December 31, 2026  
-**Status:** **Deployment configs ready — awaiting external account sign-in & publishing**
+**Status:** **Deployed and production-verified (Stage 6B — December 31, 2026)**
 
-> **Honesty note:** No public URLs are recorded here yet because GitHub, Render, and Vercel accounts require the team's authentication and explicit publishing approval. Replace the `<PENDING>` placeholders below only after verifying each live HTTPS URL.
+> **Verified Live:** All three services are publicly accessible without authentication on commit `300e250`. Independent multi-device / separate-network human team verification remains pending.
 
-## 1. Public Endpoints (Update After Deployment)
+## 1. Public Endpoints (Verified Live)
 
-| Service | Target Platform | Public URL |
-|---|---|---|
-| **Source Repository** | GitHub (public) | `<PENDING: https://github.com/<owner>/BriefReady>` |
-| **Frontend Web App** | Vercel (Hobby / Free) | `<PENDING: https://<project>.vercel.app>` |
-| **Backend API** | Render (Free Web Service) | `<PENDING: https://<service>.onrender.com>` |
-| **Health Check** | Render | `<PENDING: https://<service>.onrender.com/api/v1/health>` |
+| Service | Target Platform | Public URL | Verified Status |
+|---|---|---|---|
+| **Source Repository** | GitHub (public) | https://github.com/Anshif912/BriefReady | Public (`private: false`), `main` at **`300e250`** |
+| **Frontend Web App** | Vercel (Free) | https://brief-ready-sepia-six.vercel.app/ | `HTTP 200` (`450 ms`), SPA rewrites `200`, security headers active |
+| **Backend API** | Render (Free Web Service) | https://briefready-backend-o47a.onrender.com | `HTTP 200`, CORS locked to exact Vercel origin |
+| **Health Check** | Render | https://briefready-backend-o47a.onrender.com/api/v1/health | `HTTP 200` (`689 ms` first / `228 ms` warm), all 3 providers configured |
+
+## 1b. Production Dependency Fix History (`httpx`)
+- **Initial Render build error:** `Cannot install requirements.txt and httpx==0.27.2 because google-genai==1.56.0 requires httpx>=0.28.1,<1.0.0. ERROR: ResolutionImpossible.`
+- **Resolution (commit `300e250`):** Pinned `httpx==0.28.1` in `backend/requirements.txt` (updated matching note in `docs/BACKEND_ARCHITECTURE.md`). No other pins loosened; no `--no-deps` used.
+- **Reproducibility check:** Clean Python `3.11.7` venv install passed, `python -m pip check` reported `No broken requirements found.`, `67 passed, 2 skipped` backend tests, `2/2` live provider smoke tests passed, and Render deployed cleanly.
 
 ## 2. Deployment Architecture
 
