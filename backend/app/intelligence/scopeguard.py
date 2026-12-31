@@ -424,26 +424,30 @@ def compute_dbr(
     baseline_deps: Sequence[Dependency],
     proposed_deps: Sequence[Dependency],
 ) -> Tuple[int, Optional[float], List[str], List[ImpactPath], List[ImpactPath]]:
-    """Exact Dependency Blast Radius (DBR) across authoritative baseline U proposed graphs."""
+    """Exact Dependency Blast Radius (DBR) across baseline and proposed authoritative graphs.
+
+    Evaluates descendants independently on baseline_g and proposed_g and unions the
+    resulting sets so cross-version edge combinations never invent phantom paths
+    that exist in neither version.
+    """
     all_reqs = {r.id: r for r in baseline_reqs}
     active_ids = {r.id for r in baseline_reqs if not r.excludedFromScore}
 
-    auth_g = nx.DiGraph()
-    inf_g = nx.DiGraph()
+    base_auth_g = nx.DiGraph()
+    prop_auth_g = nx.DiGraph()
     for rid in all_reqs:
-        auth_g.add_node(rid)
-        inf_g.add_node(rid)
+        base_auth_g.add_node(rid)
+        prop_auth_g.add_node(rid)
 
     auth_paths: List[ImpactPath] = []
     inf_paths: List[ImpactPath] = []
     seen_auth: Set[Tuple[str, str]] = set()
     seen_inf: Set[Tuple[str, str]] = set()
 
-    for dep in list(baseline_deps) + list(proposed_deps):
+    for dep in baseline_deps:
         if dep.sourceId == dep.targetId:
             continue
         if dep.provenance == "inferred_candidate":
-            inf_g.add_edge(dep.sourceId, dep.targetId)
             if dep.sourceId in direct_changed_ids and (dep.sourceId, dep.targetId) not in seen_inf:
                 seen_inf.add((dep.sourceId, dep.targetId))
                 inf_paths.append(
@@ -455,7 +459,34 @@ def compute_dbr(
                     )
                 )
         else:
-            auth_g.add_edge(dep.sourceId, dep.targetId)
+            base_auth_g.add_edge(dep.sourceId, dep.targetId)
+            if dep.sourceId in direct_changed_ids and (dep.sourceId, dep.targetId) not in seen_auth:
+                seen_auth.add((dep.sourceId, dep.targetId))
+                auth_paths.append(
+                    ImpactPath(
+                        sourceId=dep.sourceId,
+                        targetId=dep.targetId,
+                        label=dep.label,
+                        provenance=dep.provenance,  # type: ignore[arg-type]
+                    )
+                )
+
+    for dep in proposed_deps:
+        if dep.sourceId == dep.targetId:
+            continue
+        if dep.provenance == "inferred_candidate":
+            if dep.sourceId in direct_changed_ids and (dep.sourceId, dep.targetId) not in seen_inf:
+                seen_inf.add((dep.sourceId, dep.targetId))
+                inf_paths.append(
+                    ImpactPath(
+                        sourceId=dep.sourceId,
+                        targetId=dep.targetId,
+                        label=dep.label,
+                        provenance="inferred_candidate",
+                    )
+                )
+        else:
+            prop_auth_g.add_edge(dep.sourceId, dep.targetId)
             if dep.sourceId in direct_changed_ids and (dep.sourceId, dep.targetId) not in seen_auth:
                 seen_auth.add((dep.sourceId, dep.targetId))
                 auth_paths.append(
@@ -469,8 +500,10 @@ def compute_dbr(
 
     indirect: Set[str] = set()
     for cid in direct_changed_ids:
-        if cid in auth_g:
-            indirect.update(nx.descendants(auth_g, cid))
+        if cid in base_auth_g:
+            indirect.update(nx.descendants(base_auth_g, cid))
+        if cid in prop_auth_g:
+            indirect.update(nx.descendants(prop_auth_g, cid))
     # Remove directly changed IDs so DBR NEVER double-counts!
     indirect.difference_update(direct_changed_ids)
     # Only include active/known IDs in canonical sorted output
@@ -950,6 +983,33 @@ def compute_scope_diff(
                 )
             )
 
+    # Detect multiple substantive update clauses colliding on the same baseline requirement
+    # so one clause can never silently overwrite another.
+    match_buckets: Dict[str, List[int]] = {}
+    for idx_ch, ch in enumerate(changes):
+        if ch.oldRequirementId and ch.isSubstantive and ch.primaryChangeType != "unchanged":
+            match_buckets.setdefault(ch.oldRequirementId, []).append(idx_ch)
+    for rid, idxs in match_buckets.items():
+        if len(idxs) > 1:
+            warnings.append(
+                f"Multiple client update clauses ({len(idxs)}) matched '{rid}'. Review and reject duplicates before committing."
+            )
+            for idx_ch in idxs:
+                ch = changes[idx_ch]
+                ct_list = list(ch.changeTypes)
+                if "uncertain_match" not in ct_list:
+                    ct_list.append("uncertain_match")
+                changes[idx_ch] = ch.model_copy(
+                    update={
+                        "changeTypes": ct_list,
+                        "conflictKind": "ambiguous_replacement",
+                        "validationWarnings": [
+                            *ch.validationWarnings,
+                            f"Duplicate match target '{rid}': choose only one change to approve.",
+                        ],
+                    }
+                )
+
     impact = _compute_impact_for_changes(
         analysis=analysis,
         changes=changes,
@@ -1068,6 +1128,18 @@ def apply_scope_changes(
             f"{len(conflicts_blocking)} simultaneous contradiction(s) must be resolved or explicitly retained before applying."
         )
 
+    # Guard against two approved substantive changes overwriting the exact same baseline requirement.
+    approved_target_counts: Dict[str, List[str]] = {}
+    for c in approved:
+        if c.oldRequirementId:
+            approved_target_counts.setdefault(c.oldRequirementId, []).append(c.changeId)
+    dups = {rid: cids for rid, cids in approved_target_counts.items() if len(cids) > 1}
+    if dups:
+        detail = "; ".join(f"{rid} ({', '.join(cids)})" for rid, cids in sorted(dups.items()))
+        raise ValueError(
+            f"Multiple approved changes target the same baseline requirement: {detail}. Reject or defer duplicates before committing."
+        )
+
     impact = _compute_impact_for_changes(
         analysis=analysis,
         changes=changes,
@@ -1101,19 +1173,31 @@ def apply_scope_changes(
             new_clar = old_r.clarificationAnswer
             if ch.historicalAnswerInvalidated and new_clar is not None:
                 new_clar = new_clar.model_copy(update={"humanConfirmed": False})
+            is_retained_conflict = (
+                ch.conflictKind == "simultaneous_contradiction" and retain_unresolved_conflicts
+            )
+            # Retained unresolved contradictions MUST NEVER enter confirmed implementation scope!
+            effective_status = (
+                "unclear" if is_retained_conflict else (ch.proposedStatus or old_r.status)
+            )
+            conflict_note = (
+                " Unresolved contradiction retained as Unclear pending client confirmation."
+                if is_retained_conflict
+                else ""
+            )
             req_map[ch.oldRequirementId] = old_r.model_copy(
                 update={
                     "title": ch.proposedTitle or old_r.title,
                     "description": ch.proposedDescription or old_r.description,
-                    "status": ch.proposedStatus or old_r.status,
+                    "status": effective_status,
                     "scopeMembership": new_mem,
                     "excludedFromScore": is_excluded_membership(new_mem),
                     "importanceWeight": ch.proposedWeight or old_r.importanceWeight,
                     "clarificationAnswer": new_clar,
-                    "explanation": f"{old_r.explanation} Updated via ScopeGuard {ch.changeId}.".strip(),
+                    "explanation": f"{old_r.explanation} Updated via ScopeGuard {ch.changeId}.{conflict_note}".strip(),
                 }
             )
-            if ch.clarificationQuestion and not is_excluded_membership(new_mem):
+            if (ch.clarificationQuestion or is_retained_conflict) and not is_excluded_membership(new_mem):
                 qid = f"Q-{ch.oldRequirementId}"
                 if not any(q.id == qid for q in new_qs):
                     new_qs.append(
@@ -1122,7 +1206,8 @@ def apply_scope_changes(
                             priorityRank=len(new_qs) + 1,
                             priorityTier="high",
                             requirementId=ch.oldRequirementId,
-                            question=ch.clarificationQuestion,
+                            question=ch.clarificationQuestion
+                            or f"Resolve the contradictory client update for '{old_r.title}' ({old_r.id}) before confirming implementation scope.",
                             whyItMatters="Raised by approved ScopeGuard change.",
                         )
                     )

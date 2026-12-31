@@ -6,7 +6,7 @@ Decouples capability-specific routing across:
 - content_translation (Gemini Translation/Primary -> Groq -> passthrough)
 - semantic_evidence_verification (Gemini Verification/Primary -> conservative unclear)
 - requirement_recommendation (Groq dedicated credential -> configured fallback)
-- scope_change_interpretation (future ScopeGuard placeholder metadata only)
+- scope_change_interpretation (Gemini -> Groq -> deterministic parser; explicit trigger only)
 
 Key guarantees:
 - NEVER forces audio into a text-generation interface.

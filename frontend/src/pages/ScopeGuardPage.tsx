@@ -258,8 +258,19 @@ export function ScopeGuardPage() {
     setErrorMsg(null)
     setSuccessMsg(null)
     try {
+      // Collect audio-bearing requirement IDs from BOTH the target historical snapshot
+      // and current active analysis so deleted audio can NEVER be resurrected on restore.
       const deletedIds = voiceSession?.audioDeleted
-        ? analysis.requirements.filter((r) => (r.audioEvidence ?? []).length > 0).map((r) => r.id)
+        ? Array.from(
+            new Set([
+              ...snap.analysis.requirements
+                .filter((r) => (r.audioEvidence ?? []).length > 0)
+                .map((r) => r.id),
+              ...analysis.requirements
+                .filter((r) => (r.audioEvidence ?? []).length > 0)
+                .map((r) => r.id),
+            ]),
+          )
         : []
       const restoredSnap = await restoreVersionSnapshot({
         currentAnalysis: analysis,
@@ -698,6 +709,14 @@ export function ScopeGuardPage() {
               </div>
               <span className="tabular-nums text-[11.5px] text-ink-muted">{activeSnapshots.length} / 10</span>
             </div>
+            <p className="mt-1.5 text-[11.5px] leading-snug text-ink-muted">
+              Snapshots capture explicit ScopeGuard commits only (not signed server records). Clarifications and approved additions update the active revision directly.
+            </p>
+            {latestSnap.scopeRevisionId !== curRev ? (
+              <p className="mt-2 rounded-[7px] border border-unclear-border bg-unclear-bg px-2.5 py-1.5 text-[11.5px] text-unclear-ink">
+                Active revision ({curRev}) is ahead of V{latestSnap.versionNumber} ({latestSnap.scopeRevisionId}); new ScopeGuard diffs compare against your active revision.
+              </p>
+            ) : null}
 
             <ul className="mt-3 space-y-2.5">
               {activeSnapshots.map((snap, idx) => (

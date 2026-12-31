@@ -8,7 +8,7 @@ Built by **Supreme Quads** (`Anshif H`, `Dhanuja V`, `Jeevanraj S S`, `Gayathri 
 - **Web App (Vercel):** https://brief-ready-sepia-six.vercel.app/
 - **Backend API (Render):** https://briefready-backend-o47a.onrender.com
 - **Health Check:** https://briefready-backend-o47a.onrender.com/api/v1/health
-- **GitHub Repository:** https://github.com/Anshif912/BriefReady *(branch `main`, commit `300e250`)*
+- **GitHub Repository:** https://github.com/Anshif912/BriefReady *(stable `v1.0.0` on `main` at `ae1b082`; v2.0 release candidate isolated on `develop/v2`)*
 
 BriefReady helps freelancers, small software development teams, and project managers review incomplete or ambiguous client requests **before** committing to scope, deadlines, or deliverables. The original client request always remains visible and unchanged; every confirmed or unclear requirement links directly back to verbatim supporting phrases with UTF-16 verified character offsets.
 
@@ -24,7 +24,7 @@ BriefReady helps freelancers, small software development teams, and project mana
 6. **Final editable project brief & export** — Confirmed-only scope folio, explicit `"To be confirmed"` fields, derived-date disclosure (`Calculated / inferred`), preserved **Out of scope & excluded items**, deliverables checklist, copy actions, and multilingual **A4 print-to-PDF** export.
 7. **BriefReady v2.0 additions (`develop/v2` branch only — protected `v1.0.0` remains live on `main`):**
    - **EN / HI / TA multilingual UI & brief translation** (`POST /api/v1/translate`, static zero-dep dictionaries, cross-script evidence verification).
-   - **VoiceTrace** (English-only speech input via Groq Whisper, mandatory transcript review, timestamped audio evidence alignment; human voice eval `BLK-01` pending).
+   - **VoiceTrace** (English-only speech input via Groq Whisper, mandatory transcript review, timestamped audio evidence alignment; **real human accent evaluation `BLK-01` pending**).
    - **BriefReady Recommend** (optional context-aware additions ranked with `ReRPA`, hard exclusion/duplicate validation, zero-AI preview/apply/withdraw with explicit human approval — see [docs/RECOMMEND_ARCHITECTURE.md](docs/RECOMMEND_ARCHITECTURE.md)).
    - **BriefReady What-If Lab** (zero-AI deterministic simulation, `MRG`, `DUC`, exact/bounded-heuristic Smart Clarification Planner, recommendation scope-expansion preview, session-only scenario comparison with stale detection — see [docs/WHAT_IF_LAB_ARCHITECTURE.md](docs/WHAT_IF_LAB_ARCHITECTURE.md)).
    - **BriefReady ScopeGuard** (versioned snapshots, partial vs complete revision modes, 6-stage matching, `SCE`, `DBR`, `ΔPRS`, non-destructive restore, human-gated version commits — see [docs/SCOPEGUARD_ARCHITECTURE.md](docs/SCOPEGUARD_ARCHITECTURE.md)).
@@ -132,7 +132,7 @@ Open `http://localhost:5173`.
 ## Environment Variables (Names Only — Never Commit Values)
 
 **Backend (`backend/.env` / Render dashboard):**
-`HOST`, `PORT`, `ALLOWED_ORIGINS`, `GEMINI_API_KEY`, `GEMINI_MODEL`, `GROQ_API_KEY`, `GROQ_MODEL`, `AI_REQUEST_TIMEOUT_SECONDS`, `AI_TOTAL_TIMEOUT_SECONDS`, `AI_MAX_RETRIES`, `AI_PROVIDER_COOLDOWN_SECONDS`, `AI_MAX_CONCURRENT_REQUESTS`, `AI_MAX_OUTPUT_TOKENS`, `AI_FALLBACK_ENABLED`, `MAX_REQUEST_CHARS`, `MIN_REQUEST_CHARS`, `RATE_LIMIT_REQUESTS_PER_MINUTE`, `TRUST_PROXY_HEADERS`.
+`HOST`, `PORT`, `ALLOWED_ORIGINS`, `GEMINI_API_KEY`, `GEMINI_MODEL`, `GROQ_API_KEY`, `GROQ_MODEL`, `GEMINI_TRANSLATION_API_KEY`, `GEMINI_TRANSLATION_MODEL`, `GEMINI_VERIFICATION_API_KEY`, `GEMINI_VERIFICATION_MODEL`, `VOICETRACE_ENABLED`, `GROQ_STT_API_KEY`, `GROQ_STT_MODEL`, `STT_ALLOW_KEY_INHERITANCE`, `STT_LANGUAGE`, `STT_MAX_AUDIO_DURATION_SECONDS`, `STT_MAX_UPLOAD_BYTES`, `STT_REQUEST_TIMEOUT_SECONDS`, `STT_MAX_RETRIES`, `STT_MAX_CONCURRENT_REQUESTS`, `RECOMMEND_ENABLED`, `GROQ_RECOMMENDATION_API_KEY`, `GROQ_RECOMMENDATION_MODEL`, `RECOMMEND_ALLOW_KEY_INHERITANCE`, `RECOMMEND_MAX_CANDIDATES`, `RECOMMEND_MAX_RESULTS`, `RECOMMEND_REQUEST_TIMEOUT_SECONDS`, `RECOMMEND_TOTAL_TIMEOUT_SECONDS`, `RECOMMEND_MAX_RETRIES`, `RECOMMEND_MAX_CONCURRENT_REQUESTS`, `AI_REQUEST_TIMEOUT_SECONDS`, `AI_TOTAL_TIMEOUT_SECONDS`, `AI_MAX_RETRIES`, `AI_PROVIDER_COOLDOWN_SECONDS`, `AI_MAX_CONCURRENT_REQUESTS`, `AI_MAX_OUTPUT_TOKENS`, `AI_FALLBACK_ENABLED`, `MAX_REQUEST_CHARS`, `MIN_REQUEST_CHARS`, `RATE_LIMIT_REQUESTS_PER_MINUTE`, `TRUST_PROXY_HEADERS`.
 
 **Frontend (`frontend/.env` / Vercel dashboard):**
 `VITE_API_BASE_URL` — set to the deployed Render HTTPS backend URL (no trailing slash). **Never** place AI API keys in any `VITE_*` variable.
@@ -180,7 +180,7 @@ npx playwright test --workers=2
 
 - **Single-instance in-memory state:** Provider cooldowns, concurrency limits, and sliding-window IP rate limits reset on restart (`--workers 1`).
 - **Free-tier hosting cold starts:** Render Free Tier sleeps after idle periods; the first request can take 30–60 seconds.
-- **Stateless recalculation trust:** `humanConfirmed` is an unauthenticated reviewer checkbox, not cryptographically authenticated client approval.
+- **Stateless recalculation & snapshots:** `humanConfirmed` and session snapshots are unauthenticated local browser state — not cryptographically signed server records or legal client sign-off.
 - **Provider retention:** Google states Gemini API Free Tier inputs may be used to improve products; Groq states standard inference inputs are transient by default unless retention features are enabled. Do not submit passwords, API keys, or confidential contracts.
 - **Heuristic scope & secondary model variance:** Domain checklists cover 7 core software categories plus generic fallback; Groq `gpt-oss-20b` occasionally emits fewer dependency candidates than Gemini.
 

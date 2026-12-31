@@ -21,18 +21,23 @@ Example (`W = 59`, `C = 24`, `targetPrs = 80`):
 1. **`minimum_questions`** — Minimizes the count of distinct clarification questions needed to cover at least `G` additional weight. Deterministic tie-breaking tuple: `(question_count, -blockers_cleared, -sum_rrpa, -sum_duc, sorted_qids)`.
 2. **`blocker_first`** — Selects all eligible questions covering critical blockers first, then solves the remaining weight gap `max(0, G − forced_weight)` with the same tie-breaking.
 
-## 3. Exact vs Bounded Heuristic Strategy
+## 3. Exact vs Bounded vs Heuristic Strategy
 
-| Condition | Reported `strategy` | `isOptimalGuaranteed` | UI Label |
+The planner matches actual completed search behavior and **never** claims global optimality for bounded or heuristic runs:
+
+| Condition | Reported `strategy` | `isOptimalGuaranteed` | UI / Explanation Label |
 |---|---|---|---|
 | `W = 0` | `insufficient_data` | `false` | Insufficient data |
 | `max_add_w < G` | `unreachable` | `true` | Unreachable |
 | `G = 0` | `exact` | `true` | Already achieved |
-| `pool ≤ 18` & `G ≤ 250` & within bounds (`25,000` states / `0.50 s`) | `exact` | `true` | Exact minimum / Exact blocker-first |
-| `pool > 18` or state/time cap reached | `greedy_heuristic` | `false` | Suggested heuristic (non-optimal) |
+| `pool ≤ 12`, `mode = minimum_questions`, completes within `25,000` states / `0.50 s` | `exact` | `true` | Exact minimum-question plan (bitmask branch-and-bound evaluating true union `DUC(S)`) |
+| `pool ≤ 12`, `mode = blocker_first`, completes within bounds | `bounded_exact` | `false` | Policy-guided blocker-first plan (no global optimality guarantee) |
+| `12 < pool ≤ 18` & `G ≤ 250` & completes within `25,000` states / `0.50 s` | `bounded_exact` | `true` for `minimum_questions` count only (`false` for `blocker_first`) | Bounded DP (minimum question count on disjoint single-req items; `DUC` tie-break approximate on multi-prerequisite graphs) |
+| `pool > 18` or state/time cap exceeded | `greedy_heuristic` | `false` | Suggested heuristic plan (optimality not guaranteed) |
 
 **Worst-case complexity:**
-- Exact DP (`pool ≤ 18`, `G ≤ 250`): `O(n · G)` bounded by `MAX_SEARCH_STATES = 25,000` and `MAX_PLANNER_SECONDS = 0.50 s`.
+- Exact branch-and-bound (`pool ≤ 12`): bounded by `MAX_SEARCH_STATES = 25,000` and `MAX_PLANNER_SECONDS = 0.50 s`; evaluates true union `DUC(S)` and deduplicates per requirement so redundant blocker questions are never double-counted.
+- Bounded DP (`12 < pool ≤ 18`, `G ≤ 250`): `O(n · G)` bounded by the same state/time caps.
 - Deterministic greedy fallback: `O(n log n)`.
 
 ## 4. Honesty Guarantees

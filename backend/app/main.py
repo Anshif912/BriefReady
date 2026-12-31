@@ -23,8 +23,8 @@ def create_app(settings_override: Settings | None = None) -> FastAPI:
     settings = settings_override or get_settings()
     app = FastAPI(
         title="BriefReady API",
-        version="0.3.0",
-        description="Provider-independent project requirement extraction engine (Stage 2 + Stage 3).",
+        version="2.0.0",
+        description="BriefReady v2.0 — Explainable Project Requirement Intelligence API (Resolve, VoiceTrace, Recommend, What-If Lab, ScopeGuard).",
     )
 
     registry = ProviderRegistry(settings)

@@ -48,3 +48,54 @@ services:
         value: "20"
       - key: MAX_REQUEST_CHARS
         value: "12000"
+      # Task-specific optional overrides (do NOT rotate accounts to bypass quotas)
+      - key: GEMINI_TRANSLATION_API_KEY
+        sync: false
+      - key: GEMINI_TRANSLATION_MODEL
+        value: ""
+      - key: GEMINI_VERIFICATION_API_KEY
+        sync: false
+      - key: GEMINI_VERIFICATION_MODEL
+        value: ""
+      # VoiceTrace English Speech-to-Text (human voice validation BLK-01 pending)
+      - key: VOICETRACE_ENABLED
+        value: "true"
+      - key: GROQ_STT_API_KEY
+        sync: false
+      - key: GROQ_STT_MODEL
+        value: whisper-large-v3-turbo
+      - key: STT_ALLOW_KEY_INHERITANCE
+        value: "true"
+      - key: STT_LANGUAGE
+        value: en
+      - key: STT_MAX_AUDIO_DURATION_SECONDS
+        value: "120"
+      - key: STT_MAX_UPLOAD_BYTES
+        value: "10485760"
+      - key: STT_REQUEST_TIMEOUT_SECONDS
+        value: "30"
+      - key: STT_MAX_RETRIES
+        value: "1"
+      - key: STT_MAX_CONCURRENT_REQUESTS
+        value: "2"
+      # BriefReady Recommend
+      - key: RECOMMEND_ENABLED
+        value: "true"
+      - key: GROQ_RECOMMENDATION_API_KEY
+        sync: false
+      - key: GROQ_RECOMMENDATION_MODEL
+        value: openai/gpt-oss-20b
+      - key: RECOMMEND_ALLOW_KEY_INHERITANCE
+        value: "true"
+      - key: RECOMMEND_MAX_CANDIDATES
+        value: "10"
+      - key: RECOMMEND_MAX_RESULTS
+        value: "6"
+      - key: RECOMMEND_REQUEST_TIMEOUT_SECONDS
+        value: "25"
+      - key: RECOMMEND_TOTAL_TIMEOUT_SECONDS
+        value: "40"
+      - key: RECOMMEND_MAX_RETRIES
+        value: "1"
+      - key: RECOMMEND_MAX_CONCURRENT_REQUESTS
+        value: "2"

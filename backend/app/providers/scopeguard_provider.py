@@ -8,8 +8,11 @@ Treats all client text strictly as untrusted data (prompt-injection resistant).
 
 import asyncio
 import json
+import logging
 import time
 from typing import List
+
+logger = logging.getLogger("briefready.scopeguard")
 
 from google import genai
 from google.genai import types
@@ -120,8 +123,10 @@ async def interpret_scope_update(
                 sourceDocument=src_doc,
                 clauses=batch.clauses,
             )
-        except Exception:
-            fallback_reason = "Primary Gemini interpreter unavailable; trying secondary Groq provider."
+        except Exception as exc:
+            err_kind = type(exc).__name__
+            logger.warning("ScopeGuard Gemini interpreter failed err_type=%s", err_kind)
+            fallback_reason = f"Primary Gemini interpreter unavailable ({err_kind}); trying secondary Groq provider."
         finally:
             if client is not None:
                 aclose = getattr(client.aio, "aclose", None)
@@ -161,8 +166,10 @@ async def interpret_scope_update(
                 sourceDocument=src_doc,
                 clauses=batch.clauses,
             )
-        except Exception:
-            fallback_reason = "External AI interpreters unavailable; using deterministic change parser."
+        except Exception as exc:
+            err_kind = type(exc).__name__
+            logger.warning("ScopeGuard Groq interpreter failed err_type=%s", err_kind)
+            fallback_reason = f"External AI interpreters unavailable ({err_kind}); using deterministic change parser."
 
     # 3. Deterministic fallback parser (ZERO external APIs)
     clauses = extract_update_clauses_deterministic(clean_update, analysis.requirements)

@@ -304,7 +304,9 @@ def _parse_webm_duration(data: bytes) -> Optional[float]:
                 if p + elen > info_end:
                     break
                 if eid == 0x2AD7B1 and 1 <= elen <= 8:
-                    ts_scale_ns = int.from_bytes(data[p : p + elen], "big")
+                    parsed_scale = int.from_bytes(data[p : p + elen], "big")
+                    if parsed_scale > 0:
+                        ts_scale_ns = parsed_scale
                 elif eid == 0x4489:
                     if elen == 4:
                         val = struct.unpack_from(">f", data, p)[0]
@@ -427,7 +429,20 @@ def validate_audio_bytes(
                 f"Could not verify duration from the uploaded {detected.upper()} container header. Re-export or use WAV/MP3/WebM.",
                 400,
             )
-        # Allow streaming WebM without Info.Duration ONLY if real Matroska Segment + Cluster exist.
+        # Allow streaming WebM without Info.Duration ONLY if genuine EBML DocType (when present)
+        # matches webm/matroska AND Matroska Segment + Cluster elements exist. Duration is then
+        # strictly enforced post-STT against max(container_duration, provider_duration).
+        if b"\x42\x82" in data[:128]:
+            dt_pos = data.find(b"\x42\x82", 0, 128)
+            dt_sz = _read_ebml_vint(data, dt_pos + 2, True)
+            if dt_sz is not None and dt_sz[1] + dt_sz[0] <= 256:
+                doc_type = data[dt_sz[1] : dt_sz[1] + dt_sz[0]].rstrip(b"\x00").lower()
+                if doc_type not in (b"webm", b"matroska"):
+                    raise AudioValidationError(
+                        "INVALID_WEBM_CONTAINER",
+                        "Uploaded EBML file is not a valid WebM or Matroska audio container.",
+                        400,
+                    )
         if b"\x18\x53\x80\x67" not in data or b"\x1f\x43\xb6\x75" not in data:
             raise AudioValidationError(
                 "INVALID_WEBM_CONTAINER",

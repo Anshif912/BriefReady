@@ -8,7 +8,7 @@ Readiness Delta, and human-controlled approval/restoration lifecycles.
 
 from typing import Dict, List, Literal, Optional
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 from app.schemas.contract import (
     AnalysisResult,
@@ -99,6 +99,86 @@ class ExtractedUpdateClause(BaseModel):
     suggestedMatchReqId: Optional[str] = None
     importanceWeight: int = Field(default=3, ge=1, le=5)
     conflictNote: Optional[str] = None
+
+    @field_validator("category", mode="before")
+    @classmethod
+    def _norm_category(cls, v: object) -> str:
+        s = str(v or "feature").strip().lower().replace("-", "_").replace(" ", "_")
+        aliases = {
+            "functional": "feature",
+            "non_functional": "constraint",
+            "nonfunctional": "constraint",
+            "budget": "commercial",
+            "cost": "commercial",
+            "pricing": "commercial",
+            "schedule": "timeline",
+            "deadline": "timeline",
+            "ui": "design",
+            "ux": "design",
+            "integration": "technical",
+            "security": "constraint",
+            "scope": "deliverable",
+        }
+        s = aliases.get(s, s)
+        allowed = {"deliverable", "feature", "design", "constraint", "timeline", "responsibility", "commercial", "operations", "technical"}
+        return s if s in allowed else "feature"
+
+    @field_validator("status", mode="before")
+    @classmethod
+    def _norm_status(cls, v: object) -> str:
+        s = str(v or "unclear").strip().lower()
+        if s in ("confirmed", "explicit"):
+            return "confirmed"
+        if s == "missing":
+            return "missing"
+        return "unclear"
+
+    @field_validator("scopeMembership", mode="before")
+    @classmethod
+    def _norm_membership(cls, v: object) -> str:
+        s = str(v or "active").strip().lower().replace("-", "_").replace(" ", "_")
+        aliases = {
+            "in_scope": "active",
+            "confirmed_active": "active",
+            "mandatory": "active",
+            "conditional": "conditional_active",
+            "out_of_scope": "excluded",
+            "exclude": "excluded",
+            "removed": "excluded",
+            "optional": "optional_unapproved",
+            "future": "future_phase",
+            "phase_two": "future_phase",
+            "phase_2": "future_phase",
+        }
+        s = aliases.get(s, s)
+        allowed = {"active", "conditional_active", "excluded", "optional_unapproved", "future_phase", "unresolved_membership"}
+        return s if s in allowed else "active"
+
+    @field_validator("importanceWeight", mode="before")
+    @classmethod
+    def _norm_weight(cls, v: object) -> int:
+        try:
+            n = int(round(float(v)))  # type: ignore[arg-type]
+        except Exception:
+            return 3
+        return max(1, min(5, n))
+
+    @field_validator("title", mode="before")
+    @classmethod
+    def _norm_title(cls, v: object) -> str:
+        s = str(v or "").strip()
+        return s[:180] if len(s) >= 2 else "Updated requirement"
+
+    @field_validator("description", mode="before")
+    @classmethod
+    def _norm_desc(cls, v: object) -> str:
+        s = str(v or "").strip()
+        return s[:800] if len(s) >= 2 else "Updated requirement details."
+
+    @field_validator("quote", mode="before")
+    @classmethod
+    def _norm_quote(cls, v: object) -> str:
+        return str(v or "").strip()[:500]
 
 
 class ScopeChangeCandidate(BaseModel):

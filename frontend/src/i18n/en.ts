@@ -231,7 +231,7 @@ export const en: TranslationDictionary = {
     modeType: 'Type request',
     modeRecord: 'Record voice',
     modeUpload: 'Upload audio',
-    englishOnlyNotice: 'Voice recognition supports English speech only (Indian English accents supported). Use Type request for Hindi, Tamil, or mixed-language text.',
+    englishOnlyNotice: 'Voice recognition supports English speech only (real human accent evaluation pending). Use Type request for Hindi, Tamil, or mixed-language text.',
     disabledNotice: 'Voice input is disabled on this server. Typed request review remains fully available.',
     consentLabel: 'I have permission to record and consent to sending this English audio to the external speech-to-text service.',
     consentDisclosure: 'Audio is sent to BriefReady’s FastAPI backend and forwarded to Groq Cloud Whisper for transcription. BriefReady does not permanently store raw audio by default; external provider processing policies may apply. Do not record confidential client data without authorization.',

@@ -255,7 +255,12 @@ class GroqSTTProvider(BaseSTTProvider):
             if isinstance(raw_dur, (int, float)) and math.isfinite(raw_dur) and raw_dur >= 0
             else None
         )
-        duration = known_duration_seconds or provider_duration
+        # Use the maximum of container-declared and provider-reported duration so a spoofed
+        # short streaming WebM Cluster timestamp cannot bypass max_duration_seconds.
+        if known_duration_seconds is not None and provider_duration is not None:
+            duration = max(known_duration_seconds, provider_duration)
+        else:
+            duration = known_duration_seconds if known_duration_seconds is not None else provider_duration
 
         if duration is not None and duration > max_duration_seconds + 1.5:
             raise ProviderError(

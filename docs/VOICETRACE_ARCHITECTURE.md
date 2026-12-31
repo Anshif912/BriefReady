@@ -1,7 +1,7 @@
 # BriefReady VoiceTrace — Architecture (Stage 6D.1)
 
 **Branch:** `develop/v2`  
-**Scope:** English spoken requests only (Indian English accents and conversational English). Multilingual text input (`en`, `hi`, `ta`, `hi-en`, `ta-en`), UI localization (`en`, `hi`, `ta`), and brief output translation remain independent and fully intact.
+**Scope:** English spoken requests **only** (`en`). Real human Indian English accent evaluation (`BLK-01`) is **deferred — human validation pending**. Multilingual text input (`en`, `hi`, `ta`, `hi-en`, `ta-en`), UI localization (`en`, `hi`, `ta`), and brief output translation remain independent and fully intact.
 
 ## 1. End-to-End Traceability Chain
 

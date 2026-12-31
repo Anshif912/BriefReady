@@ -1,27 +1,24 @@
 # BriefReady — Task-Based AI Gateway Architecture
 
 **Branch:** `develop/v2`  
+**Last Updated:** Stage 6E (December 31, 2026)  
 **Implementation:** [ai_gateway.py](file:///C:/BriefReady/backend/app/providers/ai_gateway.py)  
-**Note on Stage 6D.0 Prerequisite:** Stage 6D.0 was previously scoped as an architecture plan inside [INNOVATION_ARCHITECTURE_PLAN.md](INNOVATION_ARCHITECTURE_PLAN.md). During Stage 6D.1 prerequisite verification, the minimal executable `TaskGateway` was implemented directly in `backend/app/providers/ai_gateway.py` without breaking existing Stage 1–6C extraction or translation flows.
+**All Six Active Task Capabilities:** `requirement_extraction`, `content_translation`, `semantic_evidence_verification`, `speech_to_text`, `requirement_recommendation`, and `scope_change_interpretation` (explicit user trigger only).
 
 ## 1. Design Principle
 
 Separate **task capabilities** so audio transcription never gets forced through an LLM text interface, quotas and cooldowns remain observable and bounded, and **zero** multi-account rotation or frontend key exposure ever occurs.
 
-```
-FastAPI Routes (/api/v1/*)
-  ├── POST /api/v1/analyze             ──► requirement_extraction (Gemini → Groq → Deterministic Rules)
-  │                                        + semantic_evidence_verification (Layers A/C/D/E batched)
-  ├── POST /api/v1/translate           ──► content_translation (Gemini → Groq → Localized Passthrough)
-  ├── POST /api/v1/transcribe          ──► speech_to_text (dedicated GROQ_STT_API_KEY, Whisper, EN only)
-  ├── POST /api/v1/voicetrace/align    ──► Deterministic Audio Evidence Alignment Engine (0 AI calls)
-  ├── POST /api/v1/recommendations/generate ──► requirement_recommendation (dedicated GROQ_RECOMMENDATION_API_KEY → Gemini → domain rules)
-  ├── POST /api/v1/recommendations/{preview-scope,apply-scope} ──► Deterministic ReRPA / Scope Simulation Engine (0 AI calls)
-  ├── POST /api/v1/what-if/{simulate,plan,compare} ──► Deterministic MRG / DUC / Planner Engine (0 AI calls)
-  ├── POST /api/v1/scopeguard/interpret ──► scope_change_interpretation (Gemini → Groq → deterministic parser; explicit trigger only)
-  ├── POST /api/v1/scopeguard/{diff,preview,apply,compare,restore} ──► Deterministic SCE / DBR / Version Engine (0 AI calls)
-  └── POST /api/v1/resolve/recalculate ──► Deterministic BriefReady Resolve Engine (0 AI calls)
-```
+| # | Task ID | Route(s) | Primary → Secondary → Fallback | Credential Source |
+|---|---|---|---|---|
+| 1 | `requirement_extraction` | `POST /api/v1/analyze` | Gemini (`gemini-3.5-flash-lite`) → Groq (`openai/gpt-oss-20b`) → `deterministic_rules` | `GEMINI_API_KEY` / `GROQ_API_KEY` |
+| 2 | `content_translation` | `POST /api/v1/translate` | Gemini (`GEMINI_TRANSLATION_*` or inherited) → Groq → localized passthrough | Dedicated optional / inherited |
+| 3 | `semantic_evidence_verification` | Internally batched inside `/analyze` | Gemini (`GEMINI_VERIFICATION_*` or inherited) → conservative `unclear` | Dedicated optional / inherited |
+| 4 | `speech_to_text` | `POST /api/v1/transcribe` | Groq Whisper (`whisper-large-v3-turbo`, EN only) → preserve local audio + manual text | Dedicated `GROQ_STT_API_KEY` (or inherited) |
+| 5 | `requirement_recommendation` | `POST /api/v1/recommendations/generate` | Groq (`openai/gpt-oss-20b`) → Gemini → deterministic `_RULE_CATALOG` | Dedicated `GROQ_RECOMMENDATION_API_KEY` (or inherited) |
+| 6 | `scope_change_interpretation` | `POST /api/v1/scopeguard/interpret` | Gemini → Groq → `scopeguard-rules-v1` (explicit user action only) | `GEMINI_API_KEY` / `GROQ_API_KEY` |
+
+**Zero-AI Deterministic Endpoints:** `/resolve/recalculate`, `/voicetrace/align`, `/recommendations/{preview-scope,apply-scope}`, `/what-if/{simulate,plan,compare}`, `/scopeguard/{diff,preview,apply,compare,restore}` (dedicated `compute_rate_limiter`: `120 req/min`; AI routes: `12 req/min`).
 
 ## 2. Safeguards
 

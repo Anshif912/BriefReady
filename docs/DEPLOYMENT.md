@@ -73,6 +73,30 @@ User / Judge Browser (no login required)
 | `RATE_LIMIT_REQUESTS_PER_MINUTE` | `12` |
 | `MIN_REQUEST_CHARS` | `20` |
 | `MAX_REQUEST_CHARS` | `12000` |
+| `VOICETRACE_ENABLED` | `true` *(or `false` if releasing Option B pending `BLK-01`)* |
+| `GROQ_STT_API_KEY` | *(dedicated secret — set in Render dashboard; inherits `GROQ_API_KEY` if blank)* |
+| `GROQ_STT_MODEL` | `whisper-large-v3-turbo` |
+| `STT_ALLOW_KEY_INHERITANCE` | `true` |
+| `STT_LANGUAGE` | `en` |
+| `STT_MAX_AUDIO_DURATION_SECONDS` | `120` |
+| `STT_MAX_UPLOAD_BYTES` | `10485760` |
+| `STT_REQUEST_TIMEOUT_SECONDS` | `30` |
+| `STT_MAX_RETRIES` | `1` |
+| `STT_MAX_CONCURRENT_REQUESTS` | `2` |
+| `RECOMMEND_ENABLED` | `true` |
+| `GROQ_RECOMMENDATION_API_KEY` | *(dedicated secret — set in Render dashboard; inherits `GROQ_API_KEY` if blank)* |
+| `GROQ_RECOMMENDATION_MODEL` | `openai/gpt-oss-20b` |
+| `RECOMMEND_ALLOW_KEY_INHERITANCE` | `true` |
+| `RECOMMEND_MAX_CANDIDATES` | `10` |
+| `RECOMMEND_MAX_RESULTS` | `6` |
+| `RECOMMEND_REQUEST_TIMEOUT_SECONDS` | `25` |
+| `RECOMMEND_TOTAL_TIMEOUT_SECONDS` | `40` |
+| `RECOMMEND_MAX_RETRIES` | `1` |
+| `RECOMMEND_MAX_CONCURRENT_REQUESTS` | `2` |
+| `GEMINI_TRANSLATION_API_KEY` | *(optional override secret; inherits `GEMINI_API_KEY` if blank)* |
+| `GEMINI_TRANSLATION_MODEL` | *(optional override; defaults to `GEMINI_MODEL`)* |
+| `GEMINI_VERIFICATION_API_KEY` | *(optional override secret; inherits `GEMINI_API_KEY` if blank)* |
+| `GEMINI_VERIFICATION_MODEL` | *(optional override; defaults to `GEMINI_MODEL`)* |
 
 ### Vercel (Frontend)
 | Variable | Value |
