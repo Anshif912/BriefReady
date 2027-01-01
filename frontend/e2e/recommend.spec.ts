@@ -95,9 +95,12 @@ test('BriefReady Recommend: explicit generate, ReRPA breakdown, accept keeps PRS
     })
   })
 
-  // Direct route empty state first
+  // Direct route without active project redirects safely to /request (0 AI calls)
   await page.goto('/recommendations')
-  await expect(page.getByText('No active project for recommendations')).toBeVisible()
+  await expect(page).toHaveURL(/\/request/)
+  await expect(page.getByTestId('workspace-guard-notice')).toContainText(
+    'Submit a project request to unlock this workspace.',
+  )
   expect(generateCalls).toBe(0)
 
   // Submit request -> navigate to Recommend
@@ -183,13 +186,20 @@ test('BriefReady Recommend: explicit generate, ReRPA breakdown, accept keeps PRS
   )
   expect(overflow).toBe(false)
 
-  // Resetting workspace clears recommendations completely (no cross-project leakage!)
+  // Resetting workspace clears recommendations and locks project-dependent navigation again!
   await page.setViewportSize({ width: 1280, height: 800 })
   await page.getByRole('link', { name: 'Request', exact: true }).first().click()
   await expect(page).toHaveURL(/\/request/)
   await page.getByRole('button', { name: /Clear/ }).first().click()
-  await page.getByRole('link', { name: 'Recommend', exact: true }).first().click()
-  await expect(page.getByText('No active project for recommendations')).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Recommend', exact: true })).toHaveAttribute(
+    'aria-disabled',
+    'true',
+  )
+  await page.goto('/recommendations')
+  await expect(page).toHaveURL(/\/request/)
+  await expect(page.getByTestId('workspace-guard-notice')).toContainText(
+    'Submit a project request to unlock this workspace.',
+  )
 })
 
 test('BriefReady Recommend: provider failure shows honest error without mutating scope or PRS', async ({

@@ -11,13 +11,34 @@ const VIEWPORTS = [
   { width: 320, height: 640 },
 ]
 
+async function openSpaRoute(page: import('@playwright/test').Page, route: string) {
+  if (route === '/') {
+    await page.locator('header a[href="/"]').first().click()
+  } else {
+    const link = page.locator(`header nav a[href="${route}"]`)
+    if ((await link.count()) > 0 && (await link.first().isVisible())) {
+      await link.first().click()
+    } else {
+      const menuBtn = page.locator('header button[aria-controls="mobile-nav-panel"]')
+      if ((await menuBtn.count()) > 0 && (await menuBtn.first().isVisible())) {
+        await menuBtn.first().click()
+        await page.locator(`#mobile-nav-panel a[href="${route}"]`).first().click()
+      } else {
+        await page.goto(route)
+      }
+    }
+  }
+  await page.waitForSelector('main')
+  await page.waitForTimeout(80)
+}
+
 test('runs axe-core WCAG A/AA audit across primary routes', async ({ page }) => {
   await page.goto('/')
   await page.getByRole('button', { name: 'Explore a sample project' }).click()
   await expect(page).toHaveURL(/\/review/)
 
-  for (const route of ['/', '/request', '/review', '/intelligence', '/clarification', '/brief']) {
-    await page.goto(route)
+  for (const route of ['/request', '/review', '/intelligence', '/clarification', '/brief', '/']) {
+    await openSpaRoute(page, route)
     await page.waitForLoadState('networkidle')
     const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze()
     const serious = results.violations.filter((v) => v.impact === 'critical' || v.impact === 'serious')
@@ -25,20 +46,38 @@ test('runs axe-core WCAG A/AA audit across primary routes', async ({ page }) => 
       serious,
       `axe serious/critical violations on ${route}: ${JSON.stringify(serious.map((v) => ({ id: v.id, help: v.help, nodes: v.nodes.length })))}`,
     ).toEqual([])
+    if (route === '/') {
+      await page.locator('header a[href="/request"]').first().click()
+      await expect(page).toHaveURL(/\/request/)
+    }
   }
 })
 
 test('verifies zero horizontal overflow across all 7 responsive viewports', async ({ page }) => {
+  test.setTimeout(90_000)
+  await page.goto('/')
+  await page.getByRole('button', { name: 'Explore a sample project' }).click()
+  await expect(page).toHaveURL(/\/review/)
+
   for (const vp of VIEWPORTS) {
     await page.setViewportSize(vp)
-    for (const route of ['/', '/request', '/review', '/intelligence', '/clarification', '/brief']) {
-      await page.goto(route)
-      await page.waitForTimeout(120)
+    for (const route of ['/request', '/review', '/intelligence', '/clarification', '/brief', '/']) {
+      await openSpaRoute(page, route)
       const { sw, iw } = await page.evaluate(() => ({
         sw: document.documentElement.scrollWidth,
         iw: window.innerWidth,
       }))
       expect(sw, `Overflow on ${route} at ${vp.width}x${vp.height}: ${sw} > ${iw}`).toBeLessThanOrEqual(iw + 1)
+      if (route === '/') {
+        const cta = page.locator('header a[href="/request"]')
+        if ((await cta.count()) > 0 && (await cta.first().isVisible())) {
+          await cta.first().click()
+        } else {
+          await page.locator('header button[aria-controls="mobile-nav-panel"]').click()
+          await page.locator('#mobile-nav-panel a[href="/request"]').first().click()
+        }
+        await expect(page).toHaveURL(/\/request/)
+      }
     }
   }
 })

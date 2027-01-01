@@ -24,10 +24,10 @@ export function ModulesBento() {
     <div className="grid gap-4 lg:grid-cols-12">
       {/* Row 1, Left (7 cols) — Resolve flagship card */}
       <motion.div
-        initial={{ opacity: 1, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
+        initial={{ opacity: 0.92, y: 20, scale: 0.988 }}
+        whileInView={{ opacity: 1, y: 0, scale: 1 }}
         viewport={VIEWPORT_OPTS}
-        transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+        transition={{ duration: 0.54, ease: [0.16, 1, 0.3, 1] }}
         className="group lg:col-span-7"
       >
         <Link
@@ -86,10 +86,10 @@ export function ModulesBento() {
 
       {/* Row 1, Right (5 cols) — Selective Obsidian VoiceTrace studio card */}
       <motion.div
-        initial={{ opacity: 1, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
+        initial={{ opacity: 0.92, y: 20, scale: 0.988 }}
+        whileInView={{ opacity: 1, y: 0, scale: 1 }}
         viewport={VIEWPORT_OPTS}
-        transition={{ duration: 0.5, delay: 0.07, ease: [0.16, 1, 0.3, 1] }}
+        transition={{ duration: 0.54, delay: 0.06, ease: [0.16, 1, 0.3, 1] }}
         className="group lg:col-span-5"
       >
         <Link
@@ -143,10 +143,10 @@ export function ModulesBento() {
 
       {/* Row 2 — Three crisp light editorial cards */}
       <motion.div
-        initial={{ opacity: 1, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
+        initial={{ opacity: 0.92, y: 20, scale: 0.988 }}
+        whileInView={{ opacity: 1, y: 0, scale: 1 }}
         viewport={VIEWPORT_OPTS}
-        transition={{ duration: 0.5, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+        transition={{ duration: 0.5, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
         className="group lg:col-span-4"
       >
         <Link
@@ -188,8 +188,8 @@ export function ModulesBento() {
       </motion.div>
 
       <motion.div
-        initial={{ opacity: 1, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
+        initial={{ opacity: 0.92, y: 20, scale: 0.988 }}
+        whileInView={{ opacity: 1, y: 0, scale: 1 }}
         viewport={VIEWPORT_OPTS}
         transition={{ duration: 0.5, delay: 0.14, ease: [0.16, 1, 0.3, 1] }}
         className="group lg:col-span-4"
@@ -228,10 +228,10 @@ export function ModulesBento() {
       </motion.div>
 
       <motion.div
-        initial={{ opacity: 1, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
+        initial={{ opacity: 0.92, y: 20, scale: 0.988 }}
+        whileInView={{ opacity: 1, y: 0, scale: 1 }}
         viewport={VIEWPORT_OPTS}
-        transition={{ duration: 0.5, delay: 0.18, ease: [0.16, 1, 0.3, 1] }}
+        transition={{ duration: 0.5, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
         className="group lg:col-span-4"
       >
         <Link

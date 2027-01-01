@@ -5,6 +5,7 @@ import type {
   TranscriptionResponse,
   VoiceTraceCapabilities,
 } from '../types/voicetrace'
+import type { ServerFeatureCapabilities } from '../utils/workflowState'
 
 function getApiBaseUrl(): string {
   const configured = (import.meta.env.VITE_API_BASE_URL as string | undefined)?.trim() ?? ''
@@ -23,17 +24,40 @@ export const DEFAULT_VOICETRACE_CAPABILITIES: VoiceTraceCapabilities = {
   acceptedFormats: ['wav', 'mp3', 'm4a', 'mp4', 'webm', 'ogg', 'flac'],
 }
 
-export async function fetchVoiceTraceCapabilities(): Promise<VoiceTraceCapabilities | null> {
+export interface ServerHealthCapabilities {
+  speechToText: VoiceTraceCapabilities | null
+  featureFlags: ServerFeatureCapabilities
+}
+
+export async function fetchServerHealthCapabilities(): Promise<ServerHealthCapabilities | null> {
   try {
     const resp = await fetch(`${getApiBaseUrl()}/api/v1/health`)
     if (!resp.ok) return null
     const data = (await resp.json()) as {
-      capabilities?: { speechToText?: VoiceTraceCapabilities }
+      capabilities?: {
+        speechToText?: VoiceTraceCapabilities
+        recommendation?: { enabled?: boolean }
+        scopeGuard?: { enabled?: boolean }
+      }
     }
-    return data.capabilities?.speechToText ?? null
+    const caps = data.capabilities
+    const stt = caps?.speechToText ?? null
+    return {
+      speechToText: stt,
+      featureFlags: {
+        speechToTextEnabled: stt ? stt.enabled !== false : true,
+        recommendationEnabled: caps?.recommendation?.enabled !== false,
+        scopeGuardEnabled: caps?.scopeGuard?.enabled !== false,
+      },
+    }
   } catch {
     return null
   }
+}
+
+export async function fetchVoiceTraceCapabilities(): Promise<VoiceTraceCapabilities | null> {
+  const res = await fetchServerHealthCapabilities()
+  return res?.speechToText ?? null
 }
 
 export async function transcribeEnglishAudio(params: {

@@ -2,6 +2,7 @@ import { Suspense, lazy } from 'react'
 import { MotionConfig } from 'framer-motion'
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import { AppLayout } from './components/AppLayout'
+import { WorkspaceRouteGuard } from './components/WorkspaceRouteGuard'
 import { WorkspaceProvider } from './hooks/WorkspaceProvider'
 import { I18nProvider } from './i18n/I18nProvider'
 import { LandingPage } from './pages/LandingPage'
@@ -66,20 +67,88 @@ export function App() {
         <I18nProvider>
           <WorkspaceProvider>
             <AppLayout>
-              <Suspense fallback={<RouteLoadingFallback />}>
-                <Routes>
-                  <Route path="/" element={<LandingPage />} />
-                  <Route path="/request" element={<RequestPage />} />
-                  <Route path="/review" element={<ReviewPage />} />
-                  <Route path="/intelligence" element={<IntelligencePage />} />
-                  <Route path="/clarification" element={<ClarificationPage />} />
-                  <Route path="/recommendations" element={<RecommendationsPage />} />
-                  <Route path="/what-if" element={<WhatIfPage />} />
-                  <Route path="/scopeguard" element={<ScopeGuardPage />} />
-                  <Route path="/brief" element={<BriefPage />} />
-                  <Route path="*" element={<Navigate to="/" replace />} />
-                </Routes>
-              </Suspense>
+              <Routes>
+                <Route path="/" element={<LandingPage />} />
+                <Route
+                  path="/request"
+                  element={
+                    <Suspense fallback={<RouteLoadingFallback />}>
+                      <RequestPage />
+                    </Suspense>
+                  }
+                />
+                <Route
+                  path="/review"
+                  element={
+                    <WorkspaceRouteGuard routePath="/review">
+                      <Suspense fallback={<RouteLoadingFallback />}>
+                        <ReviewPage />
+                      </Suspense>
+                    </WorkspaceRouteGuard>
+                  }
+                />
+                <Route
+                  path="/intelligence"
+                  element={
+                    <WorkspaceRouteGuard routePath="/intelligence">
+                      <Suspense fallback={<RouteLoadingFallback />}>
+                        <IntelligencePage />
+                      </Suspense>
+                    </WorkspaceRouteGuard>
+                  }
+                />
+                <Route
+                  path="/clarification"
+                  element={
+                    <WorkspaceRouteGuard routePath="/clarification">
+                      <Suspense fallback={<RouteLoadingFallback />}>
+                        <ClarificationPage />
+                      </Suspense>
+                    </WorkspaceRouteGuard>
+                  }
+                />
+                <Route
+                  path="/recommendations"
+                  element={
+                    <WorkspaceRouteGuard routePath="/recommendations">
+                      <Suspense fallback={<RouteLoadingFallback />}>
+                        <RecommendationsPage />
+                      </Suspense>
+                    </WorkspaceRouteGuard>
+                  }
+                />
+                <Route
+                  path="/what-if"
+                  element={
+                    <WorkspaceRouteGuard routePath="/what-if">
+                      <Suspense fallback={<RouteLoadingFallback />}>
+                        <WhatIfPage />
+                      </Suspense>
+                    </WorkspaceRouteGuard>
+                  }
+                />
+                <Route
+                  path="/scopeguard"
+                  element={
+                    <WorkspaceRouteGuard routePath="/scopeguard">
+                      <Suspense fallback={<RouteLoadingFallback />}>
+                        <ScopeGuardPage />
+                      </Suspense>
+                    </WorkspaceRouteGuard>
+                  }
+                />
+                <Route
+                  path="/brief"
+                  element={
+                    <WorkspaceRouteGuard routePath="/brief">
+                      <Suspense fallback={<RouteLoadingFallback />}>
+                        <BriefPage />
+                      </Suspense>
+                    </WorkspaceRouteGuard>
+                  }
+                />
+                <Route path="*" element={<Navigate to="/" replace />} />
+              </Routes>
             </AppLayout>
           </WorkspaceProvider>
         </I18nProvider>

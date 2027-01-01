@@ -10,8 +10,9 @@ import {
   Save,
   Trash2,
   Upload,
+  X,
 } from 'lucide-react'
-import { useNavigate } from 'react-router-dom'
+import { useLocation, useNavigate } from 'react-router-dom'
 import { useWorkspace } from '../hooks/useWorkspace'
 import { useDocumentTitle } from '../hooks/useDocumentTitle'
 import { useI18n } from '../i18n/useI18n'
@@ -20,24 +21,21 @@ import { AudioUploadPanel } from '../features/voicetrace/AudioUploadPanel'
 import { TranscriptReviewWorkspace } from '../features/voicetrace/TranscriptReviewWorkspace'
 import { VoiceRecorderPanel } from '../features/voicetrace/VoiceRecorderPanel'
 import { AnalysisApiError } from '../services/analysisService'
-import {
-  DEFAULT_VOICETRACE_CAPABILITIES,
-  fetchVoiceTraceCapabilities,
-  transcribeEnglishAudio,
-} from '../services/voiceTraceService'
-import type { VoiceTraceCapabilities } from '../types/voicetrace'
+import { transcribeEnglishAudio } from '../services/voiceTraceService'
+import type { WorkspaceGuardLocationState } from '../components/WorkspaceRouteGuard'
 
 const MAX_RECOMMENDED_CHARS = 12000
 
 export function RequestPage() {
   useDocumentTitle('Project request workspace')
   const navigate = useNavigate()
+  const location = useLocation()
   const { t, inputLangHint, setInputLangHint } = useI18n()
   const errorSummaryRef = useRef<HTMLDivElement>(null)
   const [confirmClearDraft, setConfirmClearDraft] = useState(false)
   const [showColdStartHint, setShowColdStartHint] = useState(false)
+  const [dismissedGuardKey, setDismissedGuardKey] = useState<string | null>(null)
   const [inputMode, setInputMode] = useState<'type' | 'record' | 'upload'>('type')
-  const [voiceCaps, setVoiceCaps] = useState<VoiceTraceCapabilities>(DEFAULT_VOICETRACE_CAPABILITIES)
   const [voiceConsent, setVoiceConsent] = useState(false)
   const [voiceExt, setVoiceExt] = useState('.webm')
   const [voiceDisplayName, setVoiceDisplayName] = useState<string | null>(null)
@@ -49,6 +47,9 @@ export function RequestPage() {
     projectName,
     rawText,
     isSampleTextLoaded,
+    hasValidAnalysis,
+    voiceCapabilities: voiceCaps,
+    ensureCapabilitiesLoaded,
     isAnalyzing,
     analyzeError,
     draftPersistenceEnabled,
@@ -75,15 +76,25 @@ export function RequestPage() {
   } = useWorkspace()
 
   useEffect(() => {
-    let active = true
-    void fetchVoiceTraceCapabilities().then((caps) => {
-      if (active && caps) setVoiceCaps(caps)
-    })
+    ensureCapabilitiesLoaded()
     return () => {
-      active = false
       transcribeAbortRef.current?.abort()
     }
-  }, [])
+  }, [ensureCapabilitiesLoaded])
+
+  const guardState = location.state as WorkspaceGuardLocationState | null
+  const activeGuardReason =
+    guardState?.guardReason &&
+    dismissedGuardKey !== `${location.key}:${guardState.guardReason}` &&
+    !(guardState.guardReason === 'requires_project' && hasValidAnalysis)
+      ? guardState.guardReason
+      : null
+  const guardMessage =
+    activeGuardReason === 'feature_disabled'
+      ? t.nav.lockedFeatureDisabled
+      : activeGuardReason === 'requires_project'
+        ? t.nav.lockedRequiresProject
+        : null
 
   const handleModeSwitch = (next: 'type' | 'record' | 'upload') => {
     if (next === inputMode) return
@@ -251,6 +262,27 @@ export function RequestPage() {
       </div>
 
       <div className="mx-auto max-w-[1440px] px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
+      {guardMessage ? (
+        <div
+          role="status"
+          aria-live="polite"
+          data-testid="workspace-guard-notice"
+          className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-[10px] border border-border-strong bg-white px-4 py-3 text-[13.5px] text-ink shadow-[var(--shadow-sheet)]"
+        >
+          <div className="flex items-center gap-2.5">
+            <AlertCircle className="h-4 w-4 shrink-0 text-olive" strokeWidth={1.75} aria-hidden="true" />
+            <span>{guardMessage}</span>
+          </div>
+          <button
+            type="button"
+            onClick={() => setDismissedGuardKey(`${location.key}:${activeGuardReason ?? ''}`)}
+            aria-label={t.request.cancel}
+            className="inline-flex h-7 w-7 items-center justify-center rounded-full text-ink-secondary hover:bg-sage-soft hover:text-ink"
+          >
+            <X className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
+          </button>
+        </div>
+      ) : null}
       <div className="grid gap-8 lg:grid-cols-12">
         {/* Main document editor */}
         <div className="lg:col-span-8">
@@ -527,7 +559,7 @@ export function RequestPage() {
                 <button
                   type="button"
                   onClick={clearRequest}
-                  disabled={rawText.length === 0 && projectName.length === 0}
+                  disabled={rawText.length === 0 && projectName.length === 0 && !hasValidAnalysis}
                   className="inline-flex h-10 items-center gap-1.5 rounded-[8px] border border-transparent px-3 text-[13.5px] font-medium text-ink-secondary transition-colors duration-150 hover:bg-sage-soft hover:text-ink disabled:cursor-not-allowed disabled:opacity-45"
                 >
                   <Trash2 className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />

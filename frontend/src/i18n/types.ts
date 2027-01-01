@@ -47,6 +47,15 @@ export interface TranslationDictionary {
     reviewRequestCta: string
     editRequestCta: string
     draftSavedCta: string
+    publicProduct: string
+    publicIntelligence: string
+    publicHowItWorks: string
+    lockedRequiresProject: string
+    lockedFeatureDisabled: string
+    stageCompleted: string
+    stageCurrent: string
+    stageAvailable: string
+    stagePending: string
   }
   stages: {
     s1: string

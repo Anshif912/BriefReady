@@ -4,7 +4,7 @@ import type {
   CustomRequestNotice,
   QuestionResolutionStatus,
 } from '../types/briefready'
-import type { TranscriptionResponse, VoiceTraceSession } from '../types/voicetrace'
+import type { TranscriptionResponse, VoiceTraceCapabilities, VoiceTraceSession } from '../types/voicetrace'
 import type {
   GenerateRecommendationsResponse,
   RecommendationDecision,
@@ -13,6 +13,7 @@ import type {
 } from '../types/recommendations'
 import type { SavedScenarioDraft } from '../types/whatIf'
 import type { ProjectVersionSnapshot } from '../types/scopeguard'
+import type { ServerFeatureCapabilities, WorkspaceLogicalState } from '../utils/workflowState'
 
 export interface AnswerDraft {
   text: string
@@ -31,6 +32,11 @@ export interface WorkspaceContextValue {
   rawText: string
   isSampleTextLoaded: boolean
   analysis: AnalysisResult | null
+  hasValidAnalysis: boolean
+  workspaceState: WorkspaceLogicalState
+  serverCapabilities: ServerFeatureCapabilities
+  voiceCapabilities: VoiceTraceCapabilities
+  ensureCapabilitiesLoaded: () => void
   customNotice: CustomRequestNotice | null
   isAnalyzing: boolean
   analyzeError: string | null

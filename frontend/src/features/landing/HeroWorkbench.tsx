@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react'
-import { AnimatePresence, motion, useScroll, useTransform } from 'framer-motion'
+import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
 import {
   AlertTriangle,
   ArrowRight,
@@ -73,12 +73,13 @@ export function HeroWorkbench() {
   const activeItem = PREVIEW_ITEMS.find((item) => item.id === selectedId) ?? PREVIEW_ITEMS[1]!
 
   const frameRef = useRef<HTMLDivElement | null>(null)
+  const prefersReducedMotion = useReducedMotion()
   const { scrollYProgress } = useScroll({
     target: frameRef,
     offset: ['start end', 'end start'],
   })
-  const backdropY = useTransform(scrollYProgress, [0, 1], [-18, 18])
-  const sheetY = useTransform(scrollYProgress, [0, 1], [10, -10])
+  const backdropY = useTransform(scrollYProgress, [0, 1], prefersReducedMotion ? [0, 0] : [-18, 18])
+  const sheetY = useTransform(scrollYProgress, [0, 1], prefersReducedMotion ? [0, 0] : [10, -10])
 
   return (
     <div

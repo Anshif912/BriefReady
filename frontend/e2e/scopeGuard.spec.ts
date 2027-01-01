@@ -101,9 +101,12 @@ test('ScopeGuard: partial update, conflict review, real backend diff/preview/app
     })
   })
 
-  // Direct route empty state (0 AI calls)
+  // Direct route without active project redirects safely to /request (0 AI calls)
   await page.goto('/scopeguard')
-  await expect(page.getByText('No active project for ScopeGuard')).toBeVisible()
+  await expect(page).toHaveURL(/\/request/)
+  await expect(page.getByTestId('workspace-guard-notice')).toContainText(
+    'Submit a project request to unlock this workspace.',
+  )
   expect(interpretCalls).toBe(0)
 
   // Submit baseline project -> save a What-If scenario first to test cross-innovation stale detection!
@@ -188,10 +191,17 @@ test('ScopeGuard: partial update, conflict review, real backend diff/preview/app
     expect(overflow, `Overflow at ${vp.width}x${vp.height}`).toBe(false)
   }
 
-  // Workspace reset wipes version history completely!
+  // Workspace reset wipes version history and locks navigation!
   await page.setViewportSize({ width: 1280, height: 800 })
   await page.getByRole('link', { name: 'Request', exact: true }).first().click()
   await page.getByRole('button', { name: /Clear/ }).first().click()
-  await page.getByRole('link', { name: 'ScopeGuard', exact: true }).first().click()
-  await expect(page.getByText('No active project for ScopeGuard')).toBeVisible()
+  await expect(page.getByRole('button', { name: 'ScopeGuard', exact: true })).toHaveAttribute(
+    'aria-disabled',
+    'true',
+  )
+  await page.goto('/scopeguard')
+  await expect(page).toHaveURL(/\/request/)
+  await expect(page.getByTestId('workspace-guard-notice')).toContainText(
+    'Submit a project request to unlock this workspace.',
+  )
 })

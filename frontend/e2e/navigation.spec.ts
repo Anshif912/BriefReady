@@ -22,11 +22,12 @@ test('verifies full navigation, back/forward, direct route refresh, opt-in draft
   await page.reload()
   await expect(page.locator('#client-request-input')).toHaveValue('')
 
-  // Direct route navigation & browser back/forward
+  // Direct route navigation without active project redirects safely to /request (replace, no loop)
   await page.goto('/intelligence')
-  await expect(page.getByText('No intelligence view active')).toBeVisible()
+  await expect(page).toHaveURL(/\/request/)
+  await expect(page.getByTestId('workspace-guard-notice')).toContainText(
+    'Submit a project request to unlock this workspace.',
+  )
   await page.goBack()
   await expect(page).toHaveURL(/\/request/)
-  await page.goForward()
-  await expect(page).toHaveURL(/\/intelligence/)
 })

@@ -116,10 +116,11 @@ export function LandingPage() {
         </div>
 
         <motion.div
+          id="product"
           initial={{ opacity: 1, y: 24, scale: 0.982 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={{ duration: 0.72, delay: 0.16, ease: [0.16, 1, 0.3, 1] }}
-          className="mt-10 lg:mt-12"
+          className="mt-10 scroll-mt-[88px] lg:mt-12"
         >
           <HeroWorkbench />
         </motion.div>
@@ -127,10 +128,17 @@ export function LandingPage() {
 
       {/* 2. Asymmetric Bento Grid of all 5 intelligence layers */}
       <section
-        className="mx-auto max-w-[1440px] border-t border-border px-4 py-16 sm:px-6 lg:px-8 lg:py-22"
+        id="intelligence"
+        className="mx-auto max-w-[1440px] scroll-mt-[76px] border-t border-border px-4 py-16 sm:px-6 lg:px-8 lg:py-22"
         aria-labelledby="modules-heading"
       >
-        <div className="mb-10 grid gap-4 lg:grid-cols-12 lg:items-end">
+        <motion.div
+          initial={{ opacity: 0.92, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+          className="mb-10 grid gap-4 lg:grid-cols-12 lg:items-end"
+        >
           <div className="lg:col-span-6">
             <h2
               id="modules-heading"
@@ -144,7 +152,7 @@ export function LandingPage() {
               {t.landing.modulesBody}
             </p>
           </div>
-        </div>
+        </motion.div>
 
         <ModulesBento />
       </section>
@@ -152,7 +160,13 @@ export function LandingPage() {
       {/* 3. Interactive Before / After Transformation Proof Strip */}
       <section className="border-t border-border bg-desk/75">
         <div className="mx-auto max-w-[1440px] px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
-          <div className="mb-8 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+          <motion.div
+            initial={{ opacity: 0.92, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+            className="mb-8 flex flex-col gap-4 md:flex-row md:items-end md:justify-between"
+          >
             <div className="max-w-2xl">
               <h2 className="closing-headline text-ink">
                 {t.landing.sectionBody}
@@ -193,9 +207,15 @@ export function LandingPage() {
                 )
               })}
             </div>
-          </div>
+          </motion.div>
 
-          <div className="overflow-hidden rounded-[20px] border border-border-strong bg-white shadow-[var(--shadow-folio)]">
+          <motion.div
+            initial={{ opacity: 0.92, y: 20, scale: 0.99 }}
+            whileInView={{ opacity: 1, y: 0, scale: 1 }}
+            viewport={{ once: true, amount: 0.16 }}
+            transition={{ duration: 0.56, delay: 0.06, ease: [0.16, 1, 0.3, 1] }}
+            className="overflow-hidden rounded-[20px] border border-border-strong bg-white shadow-[var(--shadow-folio)]"
+          >
             <AnimatePresence mode="wait">
               {compareMode === 'before' ? (
                 <motion.div
@@ -250,17 +270,24 @@ export function LandingPage() {
                 </motion.div>
               )}
             </AnimatePresence>
-          </div>
+          </motion.div>
         </div>
       </section>
 
       {/* 4. Selective full-bleed Obsidian band — 6-stage workflow + deterministic equations */}
       <section
-        className="forest-band drafting-grid-dark bg-forest text-forest-ink"
+        id="how-it-works"
+        className="forest-band drafting-grid-dark scroll-mt-[76px] bg-forest text-forest-ink"
         aria-labelledby="workflow-heading"
       >
         <div className="mx-auto max-w-[1440px] px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <motion.div
+            initial={{ opacity: 0.92, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+            className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between"
+          >
             <div>
               <h2
                 id="workflow-heading"
@@ -281,12 +308,20 @@ export function LandingPage() {
               <span>{t.landing.workflowCta}</span>
               <ArrowRight className="h-3.5 w-3.5 text-brass-bright" strokeWidth={1.75} aria-hidden="true" />
             </button>
-          </div>
+          </motion.div>
 
           <ol className="mt-10 grid gap-px overflow-hidden rounded-[16px] border border-forest-line bg-forest-line sm:grid-cols-2 lg:grid-cols-6">
-            {stages.map((stage) => (
-              <li
+            {stages.map((stage, idx) => (
+              <motion.li
                 key={stage.step}
+                initial={{ opacity: 0.92, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{
+                  duration: 0.48,
+                  delay: idx * 0.055,
+                  ease: [0.16, 1, 0.3, 1],
+                }}
                 className="flex items-baseline gap-3 bg-forest p-5 lg:flex-col lg:gap-1.5"
               >
                 <span className="font-mono-data text-[12px] font-medium text-brass-bright">
@@ -295,7 +330,7 @@ export function LandingPage() {
                 <span className="text-[14.5px] font-semibold leading-snug text-white">
                   {stage.label}
                 </span>
-              </li>
+              </motion.li>
             ))}
           </ol>
 
@@ -303,13 +338,24 @@ export function LandingPage() {
             aria-label="Core deterministic equations"
             className="mt-8 grid gap-y-4 border-t border-forest-line pt-6 sm:grid-cols-2 lg:grid-cols-5"
           >
-            {FORMULA_LEDGER.map((item) => (
-              <div key={item.name} className="flex flex-col gap-0.5 lg:pr-4">
+            {FORMULA_LEDGER.map((item, idx) => (
+              <motion.div
+                key={item.name}
+                initial={{ opacity: 0.92, y: 12 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{
+                  duration: 0.44,
+                  delay: idx * 0.05,
+                  ease: [0.16, 1, 0.3, 1],
+                }}
+                className="flex flex-col gap-0.5 lg:pr-4"
+              >
                 <span className="font-mono-data text-[11.5px] font-medium text-brass-bright">
                   {item.name}
                 </span>
                 <span className="font-mono-data text-[12px] text-forest-muted">{item.expr}</span>
-              </div>
+              </motion.div>
             ))}
           </div>
         </div>
@@ -317,7 +363,13 @@ export function LandingPage() {
 
       {/* 5. Calm Gallery Closing CTA */}
       <section className="border-t border-border bg-white">
-        <div className="mx-auto flex max-w-[1440px] flex-col items-start justify-between gap-6 px-4 py-16 sm:px-6 lg:flex-row lg:items-center lg:px-8 lg:py-20">
+        <motion.div
+          initial={{ opacity: 0.92, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.54, ease: [0.16, 1, 0.3, 1] }}
+          className="mx-auto flex max-w-[1440px] flex-col items-start justify-between gap-6 px-4 py-16 sm:px-6 lg:flex-row lg:items-center lg:px-8 lg:py-20"
+        >
           <div className="max-w-2xl">
             <h2 className="closing-headline text-ink">{t.landing.sectionTitle}</h2>
             <p className="mt-2.5 text-[15px] leading-relaxed text-ink-secondary">
@@ -331,7 +383,7 @@ export function LandingPage() {
             <span>{t.nav.reviewRequestCta}</span>
             <ArrowRight className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
           </Link>
-        </div>
+        </motion.div>
       </section>
     </div>
   )

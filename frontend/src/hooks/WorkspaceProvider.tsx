@@ -3,7 +3,18 @@ import { createSampleBakeryAnalysis, SAMPLE_PROJECT_REQUEST } from '../data/samp
 import { useI18n } from '../i18n/useI18n'
 import { stopAllAudioPlayback } from '../features/voicetrace/audioPlaybackCoordinator'
 import { AnalysisApiError, getAnalysisService } from '../services/analysisService'
-import { alignAnalysisToAudio } from '../services/voiceTraceService'
+import {
+  DEFAULT_VOICETRACE_CAPABILITIES,
+  alignAnalysisToAudio,
+  fetchServerHealthCapabilities,
+} from '../services/voiceTraceService'
+import {
+  DEFAULT_SERVER_FEATURE_CAPABILITIES,
+  deriveWorkspaceLogicalState,
+  isValidAnalysisResult,
+  type ServerFeatureCapabilities,
+} from '../utils/workflowState'
+import type { VoiceTraceCapabilities } from '../types/voicetrace'
 import {
   applyScopeUpdate,
   generateRecommendations,
@@ -117,6 +128,13 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
   const [recalculateError, setRecalculateError] = useState<string | null>(null)
   const [recalculateSuccessMessage, setRecalculateSuccessMessage] = useState<string | null>(null)
   const [voiceSession, setVoiceSession] = useState<VoiceTraceSession | null>(null)
+  const [serverCapabilities, setServerCapabilities] = useState<ServerFeatureCapabilities>(
+    DEFAULT_SERVER_FEATURE_CAPABILITIES,
+  )
+  const [voiceCapabilities, setVoiceCapabilities] = useState<VoiceTraceCapabilities>(
+    DEFAULT_VOICETRACE_CAPABILITIES,
+  )
+  const capabilitiesRequestedRef = useRef(false)
   const [recommendations, setRecommendations] = useState<RecommendationItem[]>([])
   const [recommendMeta, setRecommendMeta] = useState<Omit<GenerateRecommendationsResponse, 'recommendations'> | null>(null)
   const [rejectedRecTitles, setRejectedRecTitles] = useState<string[]>([])
@@ -899,11 +917,51 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
     setRecalculateSuccessMessage(null)
   }, [])
 
+  const ensureCapabilitiesLoaded = useCallback(() => {
+    if (capabilitiesRequestedRef.current) return
+    capabilitiesRequestedRef.current = true
+    void fetchServerHealthCapabilities().then((result) => {
+      if (!result) return
+      setServerCapabilities(result.featureFlags)
+      if (result.speechToText) {
+        setVoiceCapabilities(result.speechToText)
+      }
+    })
+  }, [])
+
+  const hasValidAnalysis = useMemo(() => isValidAnalysisResult(analysis), [analysis])
+
+  const workspaceState = useMemo(
+    () =>
+      deriveWorkspaceLogicalState({
+        hasValidAnalysis,
+        isAnalyzing,
+        analyzeError,
+        rawText,
+        projectName,
+        hasVoiceActivity: Boolean(voiceSession?.audioBlob || voiceSession?.transcription),
+      }),
+    [
+      hasValidAnalysis,
+      isAnalyzing,
+      analyzeError,
+      rawText,
+      projectName,
+      voiceSession?.audioBlob,
+      voiceSession?.transcription,
+    ],
+  )
+
   const value: WorkspaceContextValue = {
     projectName,
     rawText,
     isSampleTextLoaded,
     analysis,
+    hasValidAnalysis,
+    workspaceState,
+    serverCapabilities,
+    voiceCapabilities,
+    ensureCapabilitiesLoaded,
     customNotice,
     isAnalyzing,
     analyzeError,

@@ -47,9 +47,12 @@ test('What-If Lab: real backend MRG/DUC simulation, excluded guard, Planner (exa
     })
   })
 
-  // Direct route empty state
+  // Direct route without active project redirects safely to /request
   await page.goto('/what-if')
-  await expect(page.getByText('No active project for simulation')).toBeVisible()
+  await expect(page).toHaveURL(/\/request/)
+  await expect(page.getByTestId('workspace-guard-notice')).toContainText(
+    'Submit a project request to unlock this workspace.',
+  )
   expect(analyzeCalls).toBe(0)
 
   // Submit project -> navigate to What-If Lab
@@ -118,12 +121,19 @@ test('What-If Lab: real backend MRG/DUC simulation, excluded guard, Planner (exa
   )
   expect(overflow).toBe(false)
 
-  // Resetting workspace wipes scenarios cleanly (no leakage!)
+  // Resetting workspace wipes scenarios cleanly and locks project-dependent navigation!
   await page.setViewportSize({ width: 1280, height: 800 })
   await page.getByRole('link', { name: 'Request', exact: true }).first().click()
   await page.getByRole('button', { name: /Clear/ }).first().click()
-  await page.getByRole('link', { name: 'What-If', exact: true }).first().click()
-  await expect(page.getByText('No active project for simulation')).toBeVisible()
+  await expect(page.getByRole('button', { name: 'What-If', exact: true })).toHaveAttribute(
+    'aria-disabled',
+    'true',
+  )
+  await page.goto('/what-if')
+  await expect(page).toHaveURL(/\/request/)
+  await expect(page.getByTestId('workspace-guard-notice')).toContainText(
+    'Submit a project request to unlock this workspace.',
+  )
 })
 
 test('What-If Lab: detects stale scenario after real clarification recalculation bumps revision', async ({

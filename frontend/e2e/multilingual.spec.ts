@@ -41,6 +41,30 @@ test('switches interface language across EN/HI/TA without triggering AI calls', 
 test('verifies Hindi & Tamil layouts have zero horizontal overflow and zero serious axe violations', async ({
   page,
 }) => {
+  test.setTimeout(90_000)
+
+  const openSpaRoute = async (route: string) => {
+    if (route === '/') {
+      await page.locator('header a[href="/"]').first().click()
+    } else {
+      const link = page.locator(`header nav a[href="${route}"]`)
+      if ((await link.count()) > 0 && (await link.first().isVisible())) {
+        await link.first().click()
+      } else {
+        // On mobile/tablet viewports, open the menu drawer for client-side navigation so sample stays loaded
+        const menuBtn = page.locator('header button[aria-controls="mobile-nav-panel"]')
+        if ((await menuBtn.count()) > 0 && (await menuBtn.first().isVisible())) {
+          await menuBtn.first().click()
+          await page.locator(`#mobile-nav-panel a[href="${route}"]`).first().click()
+        } else {
+          await page.goto(route)
+        }
+      }
+    }
+    await page.waitForSelector('main')
+    await page.waitForTimeout(80)
+  }
+
   await page.goto('/')
   await page.getByRole('button', { name: 'Explore a sample project' }).click()
   await expect(page).toHaveURL(/\/review/)
@@ -50,22 +74,25 @@ test('verifies Hindi & Tamil layouts have zero horizontal overflow and zero seri
     await page.locator('#lang-ui-select').selectOption(lang)
     await page.keyboard.press('Escape')
 
-    for (const route of ['/', '/request', '/review', '/intelligence', '/clarification', '/brief']) {
-      await page.goto(route)
-      await page.waitForSelector('main')
+    for (const route of ['/request', '/review', '/intelligence', '/clarification', '/brief', '/']) {
+      await openSpaRoute(route)
       const axe = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze()
       const serious = axe.violations.filter((v) => v.impact === 'critical' || v.impact === 'serious')
       expect(
         serious,
         `axe violation in ${lang} on ${route}: ${JSON.stringify(serious.map((v) => v.id))}`,
       ).toEqual([])
+      // Return to workspace after checking landing page
+      if (route === '/') {
+        await page.locator('header a[href="/request"]').first().click()
+        await expect(page).toHaveURL(/\/request/)
+      }
     }
 
     for (const vp of OVERFLOW_VIEWPORTS) {
       await page.setViewportSize(vp)
-      for (const route of ['/', '/request', '/review', '/brief']) {
-        await page.goto(route)
-        await page.waitForTimeout(80)
+      for (const route of ['/request', '/review', '/brief', '/']) {
+        await openSpaRoute(route)
         const { sw, iw } = await page.evaluate(() => ({
           sw: document.documentElement.scrollWidth,
           iw: window.innerWidth,
@@ -74,6 +101,17 @@ test('verifies Hindi & Tamil layouts have zero horizontal overflow and zero seri
           sw,
           `Overflow in ${lang} on ${route} at ${vp.width}x${vp.height}: ${sw} > ${iw}`,
         ).toBeLessThanOrEqual(iw + 1)
+        if (route === '/') {
+          // Return cleanly to /request via menu or CTA so next viewport keeps sample alive
+          const cta = page.locator('header a[href="/request"]')
+          if ((await cta.count()) > 0 && (await cta.first().isVisible())) {
+            await cta.first().click()
+          } else {
+            await page.locator('header button[aria-controls="mobile-nav-panel"]').click()
+            await page.locator('#mobile-nav-panel a[href="/request"]').first().click()
+          }
+          await expect(page).toHaveURL(/\/request/)
+        }
       }
     }
     await page.setViewportSize({ width: 1440, height: 900 })
