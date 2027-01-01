@@ -5,9 +5,13 @@ Preserves genuine provider segment timestamps only — NEVER fabricates word tim
 """
 
 from abc import ABC, abstractmethod
+from array import array
 import asyncio
 from dataclasses import dataclass
 import math
+import re
+import struct
+import sys
 import time
 from typing import Any, List, Optional
 
@@ -63,6 +67,117 @@ def _as_dict(obj: Any) -> dict:
     if hasattr(obj, "model_dump"):
         return obj.model_dump()
     return dict(getattr(obj, "__dict__", {}))
+
+
+_SILENCE_BOILERPLATE_PHRASES = frozenset(
+    {
+        "thank you",
+        "thanks for watching",
+        "thank you for watching",
+        "thanks for listening",
+        "thank you for listening",
+        "bye",
+        "bye bye",
+        "you",
+        "subtitles by",
+        "please subscribe",
+        "silence",
+    }
+)
+
+
+def _normalize_transcript_probe(text: str) -> str:
+    return re.sub(r"[^a-z0-9\s]+", " ", text.lower()).strip()
+
+
+def _is_silent_pcm_wav(audio_bytes: bytes) -> bool:
+    """Return True strictly for uncompressed PCM WAV clips that are pure/near-digital silence.
+
+    Conservatively returns False for compressed formats, non-PCM WAV, or any parse issue
+    so quiet real human speech is never dropped erroneously.
+    """
+    if len(audio_bytes) < 44 or audio_bytes[:4] != b"RIFF" or audio_bytes[8:12] != b"WAVE":
+        return False
+    try:
+        pos = 12
+        limit = len(audio_bytes)
+        audio_format: Optional[int] = None
+        bits_per_sample: Optional[int] = None
+        data_slice: Optional[bytes] = None
+        while pos + 8 <= limit:
+            chunk_id = audio_bytes[pos : pos + 4]
+            chunk_size = struct.unpack_from("<I", audio_bytes, pos + 4)[0]
+            pos += 8
+            if chunk_id == b"fmt " and chunk_size >= 16 and pos + 16 <= limit:
+                audio_format = struct.unpack_from("<H", audio_bytes, pos)[0]
+                bits_per_sample = struct.unpack_from("<H", audio_bytes, pos + 14)[0]
+            elif chunk_id == b"data":
+                end = min(pos + chunk_size, limit)
+                data_slice = audio_bytes[pos:end]
+                break
+            pos += chunk_size + (chunk_size & 1)
+
+        if audio_format != 1 or not data_slice:
+            return False
+
+        if bits_per_sample == 16 and len(data_slice) >= 2:
+            even_len = len(data_slice) - (len(data_slice) % 2)
+            samples = array("h")
+            samples.frombytes(data_slice[:even_len])
+            if sys.byteorder != "little":
+                samples.byteswap()
+            # Threshold 16 / 32768 (~ -66 dBFS) catches digital silence and dithering only.
+            max_abs = max((abs(s) for s in samples), default=0)
+            return max_abs <= 16
+
+        if bits_per_sample == 8:
+            max_dev = max((abs(b - 128) for b in data_slice), default=0)
+            return max_dev <= 1
+    except Exception:
+        return False
+    return False
+
+
+def _assess_no_speech_hallucination(
+    segments: List[TranscriptSegment],
+    transcript: str,
+) -> tuple[bool, Optional[str]]:
+    """Conservative check against Whisper silence hallucinations.
+
+    Returns (should_reject_as_no_speech, optional_reviewer_warning).
+    """
+    if not transcript.strip():
+        return True, None
+    if not segments:
+        return False, None
+
+    probs = [s.noSpeechProb for s in segments]
+    logps = [s.avgLogProb for s in segments]
+    all_have_prob = all(p is not None for p in probs)
+    all_have_logp = all(lp is not None for lp in logps)
+
+    if all_have_prob and all(p >= 0.75 for p in probs if p is not None):
+        return True, None
+
+    if (
+        all_have_prob
+        and all_have_logp
+        and all(p >= 0.55 for p in probs if p is not None)
+        and all(lp <= -0.85 for lp in logps if lp is not None)
+    ):
+        return True, None
+
+    norm = _normalize_transcript_probe(transcript)
+    is_boilerplate = norm in _SILENCE_BOILERPLATE_PHRASES or norm.startswith("thank you for watching")
+    if is_boilerplate:
+        if all_have_prob and all(p >= 0.45 for p in probs if p is not None):
+            return True, None
+        return (
+            False,
+            "Short boilerplate phrase detected — verify that the recording actually contains spoken project requirements before approving.",
+        )
+
+    return False, None
 
 
 def _build_canonical_segments(
@@ -189,6 +304,14 @@ class GroqSTTProvider(BaseSTTProvider):
         if not self.is_configured():
             raise ProviderError("groq", ProviderErrorCode.MISSING_CREDENTIALS)
 
+        if safe_ext == ".wav" and _is_silent_pcm_wav(audio_bytes):
+            raise ProviderError(
+                "groq",
+                ProviderErrorCode.MALFORMED_JSON,
+                retryable=False,
+                detail="empty_transcription",
+            )
+
         started = time.monotonic()
         # Safe synthetic upload filename — NEVER uses the user's original filename
         upload_tuple = (f"voicetrace_audio{safe_ext}", audio_bytes, safe_mime)
@@ -275,13 +398,16 @@ class GroqSTTProvider(BaseSTTProvider):
             raw_text,
             duration,
         )
-        if not transcript:
+        should_reject, review_warning = _assess_no_speech_hallucination(segments, transcript)
+        if should_reject:
             raise ProviderError(
                 "groq",
                 ProviderErrorCode.MALFORMED_JSON,
                 retryable=False,
                 detail="empty_transcription",
             )
+        if review_warning:
+            warnings = list(warnings) + [review_warning]
 
         return STTTranscriptionResult(
             provider="groq",

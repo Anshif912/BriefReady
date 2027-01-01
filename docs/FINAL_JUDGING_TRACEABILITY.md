@@ -9,8 +9,8 @@
 **Round:** Final Round (Round 2 — no Round 3)  
 **Submission Deadline:** January 2, 2027, 10:00 AM IST  
 **Proposal Verified Against:** [docs/BuildWithBold.pdf](BuildWithBold.pdf) (all 12 slides read visually)  
-**Last Updated:** Stage 6C (`develop/v2` branch; protected `v1.0.0` at `ae1b082` — December 31, 2026)  
-**Live URLs:** [Web App](https://brief-ready-sepia-six.vercel.app/) · [Backend API](https://briefready-backend-o47a.onrender.com) · [Health](https://briefready-backend-o47a.onrender.com/api/v1/health) · [GitHub](https://github.com/Anshif912/BriefReady)
+**Last Updated:** Stage 6E Final Production Closure (`main` v2.0 live; protected `v1.0.0` at `ae1b082` — January 1, 2027)  
+**Frozen Live URLs:** [Web App](https://brief-ready-sepia-six.vercel.app/) · [Backend API](https://briefready-v2-preview.onrender.com) · [Health](https://briefready-v2-preview.onrender.com/api/v1/health) · [GitHub](https://github.com/Anshif912/BriefReady)
 
 ## 1. Formula Alignment Audit (Round 1 PDF vs. Stage 4 Prompt Fallbacks)
 

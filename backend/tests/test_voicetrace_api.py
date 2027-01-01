@@ -10,7 +10,13 @@ from fastapi.testclient import TestClient
 from app.config import Settings
 from app.main import create_app
 from app.providers.base import ProviderError, ProviderErrorCode
-from app.providers.stt_provider import STTTranscriptionResult, _build_canonical_segments
+from app.providers.stt_provider import (
+    GroqSTTProvider,
+    STTTranscriptionResult,
+    _assess_no_speech_hallucination,
+    _build_canonical_segments,
+    _is_silent_pcm_wav,
+)
 from app.schemas.voicetrace import TranscriptSegment
 from app.utils.audio_validation import AudioValidationError, validate_audio_bytes
 from app.utils.wer import compute_wer
@@ -186,3 +192,115 @@ def test_wer_calculation_and_spoken_prompt_injection_resistance():
     body = res.json()
     assert body["metadata"]["injectionSignalsDetected"] >= 1
     assert body["voiceSource"]["transcriptionId"] == "TR-TEST01"
+
+
+@pytest.mark.asyncio
+async def test_silence_pcm_wav_rejected_without_hallucinating_text():
+    silent_wav = _make_valid_wav_bytes(1.0)
+    assert _is_silent_pcm_wav(silent_wav) is True
+
+    # Short non-silent PCM sine/square tone must NOT be classified as silence
+    buf = io.BytesIO()
+    with wave.open(buf, "wb") as wf:
+        wf.setnchannels(1)
+        wf.setsampwidth(2)
+        wf.setframerate(8000)
+        wf.writeframes((b"\x00\x10\x00\xf0") * 2000)  # +/-4096 amplitude
+    assert _is_silent_pcm_wav(buf.getvalue()) is False
+
+    # Provider rejects silent PCM WAV deterministically as empty_transcription (maps to HTTP 422)
+    provider = GroqSTTProvider(api_key="dummy-key")
+    with pytest.raises(ProviderError) as exc:
+        await provider.transcribe(
+            audio_bytes=silent_wav,
+            safe_ext=".wav",
+            safe_mime="audio/wav",
+            language="en",
+            timeout_seconds=10.0,
+            max_duration_seconds=120.0,
+            known_duration_seconds=1.0,
+        )
+    assert exc.value.detail == "empty_transcription"
+
+
+def test_no_speech_hallucination_guard_is_conservative():
+    # High no_speech_prob hallucination -> rejected
+    hallucinated = [
+        TranscriptSegment(
+            id="SEG-001",
+            startSeconds=0.0,
+            endSeconds=1.0,
+            text="Thank you.",
+            startUtf16=0,
+            endUtf16=10,
+            avgLogProb=-0.7,
+            noSpeechProb=0.88,
+        )
+    ]
+    reject, warn = _assess_no_speech_hallucination(hallucinated, "Thank you.")
+    assert reject is True and warn is None
+
+    # Boilerplate with medium no_speech_prob -> rejected
+    bp_mid = [
+        TranscriptSegment(
+            id="SEG-001",
+            startSeconds=0.0,
+            endSeconds=1.0,
+            text="Thank you.",
+            startUtf16=0,
+            endUtf16=10,
+            avgLogProb=-0.6,
+            noSpeechProb=0.52,
+        )
+    ]
+    assert _assess_no_speech_hallucination(bp_mid, "Thank you.")[0] is True
+
+    # Combined moderate no_speech_prob + low avgLogProb -> rejected
+    noisy = [
+        TranscriptSegment(
+            id="SEG-001",
+            startSeconds=0.0,
+            endSeconds=2.0,
+            text="Thank you for watching.",
+            startUtf16=0,
+            endUtf16=23,
+            avgLogProb=-1.1,
+            noSpeechProb=0.6,
+        )
+    ]
+    assert _assess_no_speech_hallucination(noisy, "Thank you for watching.")[0] is True
+
+    # Boilerplate with LOW no_speech_prob -> kept with explicit reviewer warning (never silently drop real speech!)
+    low_prob_bp = [
+        TranscriptSegment(
+            id="SEG-001",
+            startSeconds=0.0,
+            endSeconds=0.8,
+            text="Thank you.",
+            startUtf16=0,
+            endUtf16=10,
+            avgLogProb=-0.2,
+            noSpeechProb=0.1,
+        )
+    ]
+    reject_bp, warn_bp = _assess_no_speech_hallucination(low_prob_bp, "Thank you.")
+    assert reject_bp is False and warn_bp is not None
+
+    # Real spoken English project request -> ALWAYS kept cleanly with zero warning!
+    real = [
+        TranscriptSegment(
+            id="SEG-001",
+            startSeconds=0.0,
+            endSeconds=4.0,
+            text="Thank you, we need an online store with Razorpay checkout.",
+            startUtf16=0,
+            endUtf16=58,
+            avgLogProb=-0.25,
+            noSpeechProb=0.05,
+        )
+    ]
+    reject_real, warn_real = _assess_no_speech_hallucination(
+        real, "Thank you, we need an online store with Razorpay checkout."
+    )
+    assert reject_real is False and warn_real is None
+

@@ -1,7 +1,8 @@
 # BriefReady v2.0 — Release Candidate Manifest
 
 **Team:** Supreme Quads (`Anshif H`, `Dhanuja V`, `Jeevanraj S S`, `Gayathri P`)  
-**Branch:** `develop/v2` *(isolated — `main` and tag `v1.0.0` remain protected at `ae1b082`)*  
+**Branch:** `main` *(v2.0 promoted from `develop/v2`; tag `v1.0.0` remains protected at `ae1b082`)*  
+**Frozen Production URLs:** https://brief-ready-sepia-six.vercel.app/ ↔ https://briefready-v2-preview.onrender.com  
 **Pre-UI Refinement Backup Bundle:** `C:\BriefReady-backups\briefready-v2-pre-ui-e743513.bundle` (`15,818,012 bytes`, `git bundle verify` OK)  
 **Pre-6E Backup Bundle:** `C:\BriefReady-backups\briefready-v2-pre6e-17f70a7.bundle` (`13,396,921 bytes`, `git bundle verify` OK)  
 **Protected v1.0.0 Bundle:** `C:\BriefReady-backups\briefready-v1.0.0.bundle` (`6,488,105 bytes`, `git bundle verify` OK)  

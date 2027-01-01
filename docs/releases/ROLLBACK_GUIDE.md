@@ -1,60 +1,62 @@
-# BriefReady — Production Rollback Guide (v1.0.0 Stable)
+# BriefReady — Production Rollback Guide (v2.0 Live → v1.0.0 Stable)
 
-**Protected Release:** Tag `v1.0.0` → Commit `ae1b082`  
-**Development Branch:** `develop/v2` (isolated — **never** auto-deploys to stable Render service)
+**Current Production Release (v2.0):** Branch `main` (frozen authoritative URLs below)  
+**Protected Fallback Release (v1.0.0):** Tag **`v1.0.0`** (`9303abd`) → Commit **`ae1b082aa40aaa08eee8e83d2d065638cde3c3b8`**
 
-## 1. Platform Configuration Snapshot (No Secret Values)
-
-### Backend — Render (`briefready-backend`)
-- **URL:** https://briefready-backend-o47a.onrender.com
-- **Branch:** `main` (manual/auto deploy from `main` ONLY — do **not** change Production Branch to `develop/v2`)
-- **Root Directory:** `backend`
-- **Runtime:** Python `3.11.7` (`backend/runtime.txt`)
-- **Build Command:** `pip install -r requirements.txt`
-- **Start Command:** `uvicorn app.main:app --host 0.0.0.0 --port $PORT --workers 1`
-- **Health Check Path:** `/api/v1/health`
-- **Environment Variable Names:** `PYTHON_VERSION`, `GEMINI_API_KEY` *(secret)*, `GEMINI_MODEL`, `GROQ_API_KEY` *(secret)*, `GROQ_MODEL`, `ALLOWED_ORIGINS`, `TRUST_PROXY_HEADERS`, `AI_REQUEST_TIMEOUT_SECONDS`, `AI_TOTAL_TIMEOUT_SECONDS`, `AI_MAX_RETRIES`, `AI_PROVIDER_COOLDOWN_SECONDS`, `AI_MAX_CONCURRENT_REQUESTS`, `AI_MAX_OUTPUT_TOKENS`, `AI_FALLBACK_ENABLED`, `RATE_LIMIT_REQUESTS_PER_MINUTE`, `MIN_REQUEST_CHARS`, `MAX_REQUEST_CHARS`.
+## 1. Frozen Authoritative Production Endpoints (No Secret Values)
 
 ### Frontend — Vercel (`brief-ready-sepia-six`)
-- **URL:** https://brief-ready-sepia-six.vercel.app/
+- **Authoritative URL:** https://brief-ready-sepia-six.vercel.app/
 - **Production Branch:** `main`
-- **Root Directory:** `frontend`
-- **Build Command:** `npm run build` · **Output:** `dist`
-- **Environment Variable Names:** `VITE_API_BASE_URL` *(set to `https://briefready-backend-o47a.onrender.com`; zero AI keys)*.
-- **Warning for Vercel Preview Deployments:** If Vercel automatically builds previews for `develop/v2`, preview frontends calling the stable v1.0 Render backend **must** stay backward-compatible (e.g., gracefully handle `404` on new v2 endpoints like `/api/v1/translate`, falling back without crashing v1.0!). Do **not** point `main` or production `VITE_API_BASE_URL` at an experimental backend.
+- **Root Directory:** `frontend` · **Install:** `npm ci` · **Build:** `npm run build` · **Output:** `dist`
+- **Environment Variable:** `VITE_API_BASE_URL=https://briefready-v2-preview.onrender.com` *(no trailing slash; zero AI keys)*
 
-## 2. Hosting Rollback Procedures
+### Backend — Render (`briefready-v2-preview`)
+- **Authoritative URL:** https://briefready-v2-preview.onrender.com
+- **Branch:** `main` *(single worker required)*
+- **Root Directory:** `backend` · **Runtime:** Python `3.11.7` (`backend/runtime.txt`)
+- **Build:** `pip install -r requirements.txt`
+- **Start:** `uvicorn app.main:app --host 0.0.0.0 --port $PORT --workers 1`
+- **Health Check Path:** `/api/v1/health`
+- **Environment Variable Names:** `PYTHON_VERSION`, `ALLOWED_ORIGINS=https://brief-ready-sepia-six.vercel.app`, `TRUST_PROXY_HEADERS=true`, `GEMINI_API_KEY` *(secret)*, `GEMINI_MODEL`, `GROQ_API_KEY` *(secret)*, `GROQ_MODEL`, `GROQ_STT_API_KEY` *(dedicated secret)*, `GROQ_STT_MODEL`, `GROQ_RECOMMENDATION_API_KEY` *(dedicated secret)*, `GROQ_RECOMMENDATION_MODEL`, `VOICETRACE_ENABLED`, `RECOMMEND_ENABLED`, `AI_FALLBACK_ENABLED`, `STT_ALLOW_KEY_INHERITANCE`, `RECOMMEND_ALLOW_KEY_INHERITANCE`, `GEMINI_TRANSLATION_API_KEY` *(optional)*, `GEMINI_VERIFICATION_API_KEY` *(optional)*, plus timeout/rate-limit variables documented in `docs/releases/V2_PREVIEW_ENVIRONMENT.md`.
 
-### A. Vercel Frontend Instant Rollback
-1. Open **Vercel Dashboard → `brief-ready-sepia-six` → Deployments**.
-2. Locate the verified deployment built from commit **`ae1b082`** (or `9e34a63` if checking code only).
-3. Click **`⋯` → Instant Rollback** (promotes that immutable build immediately with zero rebuild wait).
-4. Verify `https://brief-ready-sepia-six.vercel.app/` returns `HTTP 200` and `/request` loads cleanly.
+### Legacy v1.0.0 Backend Reference (`briefready-backend-o47a`)
+- **Legacy URL:** https://briefready-backend-o47a.onrender.com *(no longer linked from `brief-ready-sepia-six.vercel.app`)*
+- Retained strictly for historical reference / `v1.0.0` rollback compatibility (`ALLOWED_ORIGINS=https://brief-ready-sepia-six.vercel.app`).
 
-### B. Render Backend Rollback
-1. Open **Render Dashboard → `briefready-backend` → Events / Deploys**.
-2. Locate the last verified live deploy from commit **`ae1b082`** (or `9e34a63`).
-3. On Render's web dashboard, click **Rollback to this deploy** (note: **Render Free Tier** does not always retain unlimited historical rollbacks; if unavailable, follow Option C below using Git).
-4. Verify `https://briefready-backend-o47a.onrender.com/api/v1/health` returns `HTTP 200` (`status: ok`).
+## 2. Verified External Backups (Zero Secrets Stored)
+| Bundle Path | Verified State |
+|---|---|
+| `C:\BriefReady-backups\briefready-v1.0.0.bundle` (`6,488,105 bytes`) | `git bundle verify` OK (`v1.0.0` → `ae1b082`) |
+| `C:\BriefReady-backups\briefready-pre-merge-main-f0ee930.bundle` | `git bundle verify` OK (all 7 refs prior to v2 merge) |
+| `C:\BriefReady-backups\briefready-v2-pre-preview-523984b.bundle` | `git bundle verify` OK |
+| `C:\BriefReady-backups\briefready-v2-pre-6e1e-bf644f8.bundle` | `git bundle verify` OK |
 
-### C. Git Rollback (Universal — Works on Free Plans)
-If a bad commit ever reached `main`:
+## 3. Non-Destructive Rollback Procedure (Target: `v1.0.0` at `ae1b082`)
+
+> Do **not** force-push `main` and do **not** move or delete tag `v1.0.0`. Always roll back frontend and backend as a compatible pair.
+
+### Step 1 — Git Revert (Universal, Free-Tier Safe)
 ```powershell
 cd C:\BriefReady
 git checkout main
-git revert --no-commit <bad-commit>..HEAD   # Non-destructive revert (never force-push shared history)
-git commit -m "revert: restore BriefReady v1.0.0 stable state"
+git revert --no-commit ae1b082..HEAD
+git commit -m "revert: restore BriefReady v1.0.0 stable state (ae1b082)"
 git push origin main
 ```
-Or restore from the verified external local bundle:
-```powershell
-git clone C:\BriefReady-backups\briefready-v1.0.0.bundle C:\BriefReady-recovered
-cd C:\BriefReady-recovered
-git checkout v1.0.0
-```
-*(Remember to re-add `backend/.env` locally from your secure password manager — secrets are never stored in the bundle.)*
+*(Offline recovery option: `git clone C:\BriefReady-backups\briefready-v1.0.0.bundle C:\BriefReady-recovered` and `git checkout v1.0.0`.)*
 
-## 3. Version 2.0 Isolation Checklist
-- All Stage 6C+ work lives strictly on `develop/v2`.
-- Never merge `develop/v2` into `main` until regression tests, multilingual QA, and live preview verification pass.
-- Never move or delete tag `v1.0.0`.
+### Step 2 — Vercel Rollback (`brief-ready-sepia-six`)
+1. Open **Vercel Dashboard → `brief-ready-sepia-six` → Deployments**.
+2. Locate the verified `ae1b082` deployment and click **`⋯` → Instant Rollback**.
+3. If restoring the legacy `v1.0.0` backend as well, set **`VITE_API_BASE_URL=https://briefready-backend-o47a.onrender.com`** (zero AI keys) and redeploy `ae1b082` so `v1.0.0` frontend points to a compatible `v1.0.0` backend.
+
+### Step 3 — Render Rollback (`briefready-v2-preview` or `briefready-backend-o47a`)
+1. On **Render**, roll back `briefready-v2-preview` (or `briefready-backend-o47a`) to commit `ae1b082`, OR allow the non-destructive `git revert` push on `main` to redeploy `ae1b082`.
+2. Confirm exact `ALLOWED_ORIGINS=https://brief-ready-sepia-six.vercel.app`, `TRUST_PROXY_HEADERS=true`, `GEMINI_API_KEY`, `GROQ_API_KEY`, and `--workers 1`.
+
+### Step 4 — Post-Rollback Verification
+- `https://brief-ready-sepia-six.vercel.app/` returns `HTTP 200` with `0` console errors.
+- Active backend `/api/v1/health` returns `HTTP 200` (`status: ok`).
+- Exact CORS preflight succeeds for `https://brief-ready-sepia-six.vercel.app` and rejects `https://evil.example.com`.
+- Typed `/analyze` → `/review` → `/brief` → PDF workflow completes cleanly.
