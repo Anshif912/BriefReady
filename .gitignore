@@ -19,13 +19,14 @@ frontend/.env
 *.pem
 *.key
 
-# Python / future backend
+# Python / backend
 __pycache__/
 *.py[cod]
 *$py.class
 .venv/
 venv/
 env/
+backend/.venv/
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
@@ -36,6 +37,7 @@ yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 *.log
+*.tmp
 .DS_Store
 Thumbs.db
 *.swp
@@ -45,17 +47,27 @@ Thumbs.db
 !.vscode/settings.json
 .idea/
 
-# Test and screenshot artifacts
+# Test, coverage, and debugging artifacts
 coverage/
+frontend/coverage/
 playwright-report/
 frontend/playwright-report/
 test-results/
 frontend/test-results/
 unslop-story/
-docs/qa/evidence/tc-01_gemini_fail_raw.txt
-docs/qa/evidence/tc-06_pdf_page_*.png
-docs/qa/evidence/tc-06_stage6_p*.png
-docs/qa/evidence/tc-06_tamil_multipage_brief.pdf
+docs/qa/playwright-report/
+
+# Private voice recordings, raw evaluation data, and local archives
+# (Scoped strictly by directory so legitimate app assets and test fixtures stay tracked)
+/VoiceTrace-Human-Validation/
+/private-evaluation/
+/local-archive/
+/docs/submission-private/
+/docs/submission/
+/docs/qa/*
+!/docs/qa/production/
+/docs/qa/production/*
+!/docs/qa/production/prod_scenario_a.json
 
 # Local-only third-party agent skills (kept locally on disk; attributed in README.md)
 .agents/
